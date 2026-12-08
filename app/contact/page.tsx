@@ -1,0 +1,96 @@
+import type { Metadata } from 'next';
+import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { readStore } from '@/db';
+import { resolvePublicCompany } from '@/lib/company-resolver';
+import { PublicShell } from '@/components/public/PublicShell';
+import { BookingForm } from '@/components/public/BookingForm';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { company } = await resolvePublicCompany();
+  return {
+    title: `Contact ${company.name} — Phone, WhatsApp & Service Inquiry`,
+    description: `Call ${company.primaryPhone}, chat on WhatsApp, or submit an AC service inquiry to ${company.name} in ${company.city}.`,
+    alternates: { canonical: '/contact/' },
+  };
+}
+
+export default async function ContactPage() {
+  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const store = await readStore();
+  const services = store.services.filter((s) => s.companyId === company.id && s.isPublished);
+  const brands = store.brands.filter((b) => b.companyId === company.id && b.isPublished);
+  const acTypes = store.acTypes.filter((t) => t.companyId === company.id && t.isActive);
+  const locations = store.locations.filter((l) => l.companyId === company.id && l.isPublished);
+
+  const waHref = `https://wa.me/${company.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+    company.whatsappDefaultMessage
+  )}`;
+
+  return (
+    <PublicShell company={company} allCompanies={allActiveCompanies}>
+      <section className="py-14 border-b border-white/8 bg-[#121722]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
+          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Dispatch Desk</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white">Contact Us</h1>
+          <p className="text-base text-[#A1AAB8] max-w-2xl">
+            Reach our regional service coordinators by phone, WhatsApp, email, or online request form.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-4">
+              <h2 className="text-lg font-semibold text-white">Direct Channels</h2>
+              <div className="space-y-3 text-sm text-[#A1AAB8]">
+                <p className="flex items-center gap-3 text-white tabular-nums">
+                  <Phone className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
+                  <a href={`tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`} className="hover:text-[#22D3EE]">
+                    {company.primaryPhone}
+                  </a>
+                </p>
+                <p className="flex items-center gap-3 text-emerald-400">
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    WhatsApp Dispatch (+{company.whatsappNumber})
+                  </a>
+                </p>
+                <p className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                  <a href={`mailto:${company.email}`} className="hover:text-white">
+                    {company.email}
+                  </a>
+                </p>
+                <p className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-1" aria-hidden="true" />
+                  <span>
+                    {company.address}, {company.city}, {company.state} {company.pinCode}
+                  </span>
+                </p>
+                <p className="flex items-center gap-3">
+                  <Clock className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                  <span>{company.operatingHours}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <BookingForm
+              company={company}
+              services={services}
+              brands={brands}
+              acTypes={acTypes}
+              locations={locations}
+              source="contact_form"
+              landingPage="/contact/"
+            />
+          </div>
+        </div>
+      </section>
+    </PublicShell>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ClimaGrid — Multi-Company AC Service, Repair & Installation Platform",
+  "description": "Multi-tenant HVAC & air conditioner service, repair, installation, SEO landing page, CRM, and real-time analytics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

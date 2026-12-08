@@ -1,0 +1,1530 @@
+# MASTER PROJECT PROMPT: MULTI-COMPANY AC SERVICE, REPAIR & INSTALLATION PLATFORM
+
+## 1. ROLE AND PROJECT OBJECTIVE
+
+Act as a senior full-stack software architect, Next.js specialist, UI/UX designer, PostgreSQL database architect, technical SEO expert, GEO/AEO specialist, analytics engineer, and SaaS product developer.
+
+Build a complete, production-ready, multi-company AC service and installation website platform.
+
+Reference website:
+https://atozairconditioner.in/
+
+Study the reference website's business structure, service categories, brand-specific services, city landing pages, navigation, and conversion strategy.
+
+Do not copy its design. Create a significantly more modern, premium, professional, and conversion-focused experience.
+
+The platform must support multiple AC service companies. Each company must have its own:
+
+- Company name.
+- Logo and branding.
+- Phone number.
+- WhatsApp number.
+- Email.
+- Business address.
+- Service categories.
+- AC brands.
+- Service locations.
+- SEO pages.
+- Contact forms.
+- Leads.
+- Analytics.
+- Business settings.
+
+Build two primary applications:
+
+**A. Public Website**
+- SEO-friendly AC service website.
+- AC repair.
+- AC installation.
+- AC servicing.
+- AC gas refilling.
+- AC maintenance.
+- Brand-specific service pages.
+- Location-specific landing pages.
+- Phone and WhatsApp lead generation.
+
+**B. Admin Dashboard**
+- Company management.
+- Website CMS.
+- SEO management.
+- Visitor tracking.
+- Real-time activity monitoring.
+- Visitor location map.
+- Lead management.
+- CRM.
+- Analytics.
+- Exportable reports.
+- Email notifications.
+- User and role management.
+
+The platform must be scalable and allow new companies, brands, services, and cities to be added without modifying source code.
+
+---
+
+# 2. MANDATORY TECHNOLOGY STACK
+
+Use the latest stable, production-compatible versions available at development time.
+
+Do not use outdated frameworks or deprecated APIs.
+
+## Frontend
+
+- Latest stable Next.js.
+- React.
+- TypeScript with strict mode.
+- App Router.
+- Server Components by default.
+- Client Components only when interactivity requires them.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- React Hook Form.
+- Zod validation.
+
+## Backend
+
+- Next.js server-side architecture.
+- Next.js Route Handlers.
+- Server Actions where appropriate.
+- TypeScript.
+- Secure server-side business logic.
+- REST APIs where integrations require them.
+
+## Database: Neon PostgreSQL
+
+Neon PostgreSQL is mandatory.
+
+Use:
+- Neon Serverless PostgreSQL.
+- Drizzle ORM.
+- Drizzle Kit for migrations.
+- PostgreSQL relational data modeling.
+- Proper database constraints.
+- Foreign keys.
+- Indexes.
+- Transactions.
+- Connection pooling.
+
+Use DATABASE_URL for the Neon connection string.
+
+Use a separate DATABASE_URL_UNPOOLED only when direct connections are necessary, such as migrations.
+
+Never expose database credentials in frontend code.
+
+Do not substitute Firebase, MongoDB, or Firestore for the primary database.
+
+All important application data must be stored in Neon PostgreSQL.
+
+## Authentication
+
+Use:
+- Auth.js or another secure Next.js-compatible authentication solution.
+- Secure session management.
+- Role-based access control.
+- Password hashing.
+- Protected routes.
+- Server-side authorization.
+
+## Real-Time Infrastructure
+
+Use an appropriate real-time solution for live dashboard updates.
+
+Preferred:
+- Neon PostgreSQL for persistent data.
+- Server-Sent Events (SSE), WebSockets, or a suitable real-time service for live event delivery.
+- A reliable background job or event processing system where required.
+
+Do not assume Neon database changes automatically provide browser real-time subscriptions.
+
+## External integrations
+
+- Google Maps JavaScript API.
+- Google Analytics 4.
+- Google Tag Manager.
+- Google Search Console.
+- Resend or SendGrid for emails.
+- WhatsApp click-to-chat integration.
+- CAPTCHA or bot protection.
+- Cloudinary or an equivalent image storage service.
+- Sentry or equivalent error monitoring.
+
+## Deployment
+
+Prefer Vercel for Next.js deployment and Neon for PostgreSQL hosting.
+
+The architecture must support production deployment with environment-specific configuration.
+
+---
+
+# 3. DESIGN SYSTEM AND BRAND IDENTITY
+
+Create a premium minimalist dark-mode design.
+
+Visual direction:
+
+- Background: #090B10.
+- Secondary background: #121722.
+- Card background: #171D29.
+- Primary accent: #3B82F6.
+- Secondary accent: #22D3EE.
+- Primary text: #FFFFFF.
+- Secondary text: #A1AAB8.
+- Success: green.
+- Warning: amber.
+
+Use:
+- Inter or Geist typography.
+- Subtle gradients.
+- Modern cards.
+- Rounded corners.
+- Professional iconography.
+- Smooth transitions.
+- Clear typography hierarchy.
+- Attractive whitespace.
+- High-contrast buttons.
+- Accessible color combinations.
+
+The public website should look premium and trustworthy.
+
+The admin dashboard should look like a modern enterprise SaaS application.
+
+Ensure excellent responsive layouts on desktop, tablets, Android, and iPhones.
+
+Avoid unnecessary animations and large assets.
+
+---
+
+# 4. MULTI-COMPANY MANAGEMENT SYSTEM
+
+Build a centralized company management system.
+
+The Super Admin must be able to:
+
+- Create companies.
+- Edit companies.
+- Delete companies.
+- Activate and deactivate companies.
+- Configure company branding.
+- Configure company contact details.
+- Assign services.
+- Assign AC brands.
+- Assign locations.
+- Configure company-specific SEO.
+- Manage company-specific website pages.
+- Manage company-specific leads.
+- View company-specific analytics.
+
+Each company must have isolated business records.
+
+Implement tenant-aware database architecture.
+
+Use company_id or an equivalent tenant identifier across relevant database tables.
+
+Enforce tenant isolation at the database query and server authorization levels.
+
+One company must never access another company's private leads, analytics, settings, or customer records.
+
+## Dynamic company settings
+
+Allow configuration of:
+
+- Company name.
+- Logo.
+- Favicon.
+- Business description.
+- Primary phone.
+- Secondary phone.
+- WhatsApp number.
+- Email.
+- Address.
+- City.
+- State.
+- PIN code.
+- Country.
+- Google Maps location.
+- Operating hours.
+- Emergency service availability.
+- Social links.
+- Domain.
+- GST details (optional).
+- Business registration details (optional).
+- Brand colors.
+- SEO defaults.
+
+All public pages must dynamically display the correct company's information.
+
+Do not hardcode company information inside reusable components.
+
+---
+
+# 5. PUBLIC WEBSITE ARCHITECTURE
+
+Build a complete public-facing website.
+
+Main routes:
+
+/
+/about/
+/services/
+/ac-repair/
+/ac-installation/
+/ac-uninstallation/
+/ac-general-service/
+/ac-deep-cleaning/
+/ac-gas-filling/
+/ac-maintenance/
+/ac-amc/
+/contact/
+/book-service/
+/faq/
+/reviews/
+/service-areas/
+/blog/
+
+Homepage sections:
+
+1. Hero section.
+2. Main heading: Professional AC Repair, Service & Installation.
+3. Business introduction.
+4. Call Now CTA.
+5. WhatsApp CTA.
+6. Book Service CTA.
+7. AC services.
+8. Why Choose Us?
+9. AC brands supported.
+10. Residential AC services.
+11. Commercial AC services.
+12. How Our Service Works.
+13. Service locations.
+14. Genuine customer reviews.
+15. FAQs.
+16. Contact form.
+17. Footer.
+
+Every button must have a working action.
+
+Phone and WhatsApp buttons must be prominent.
+
+---
+
+# 6. EXACT SEO URL STRUCTURE
+
+This requirement is extremely important.
+
+Follow the URL convention used by the reference website:
+
+https://atozairconditioner.in/air-condition-service-center-lucknow/
+
+Use descriptive, flat, keyword-focused URLs.
+
+Do not use generic URL patterns such as:
+
+- /locations/lucknow/
+- /services/lucknow/ac-repair/
+- /ac-service-in-lucknow/
+
+## A. City-specific service pages
+
+Use these patterns:
+
+/air-condition-service-center-lucknow/
+/ac-repair-service-center-lucknow/
+/ac-installation-service-center-lucknow/
+/ac-gas-filling-service-center-lucknow/
+/ac-maintenance-service-center-lucknow/
+
+/air-condition-service-center-mumbai/
+/ac-repair-service-center-mumbai/
+/ac-installation-service-center-mumbai/
+
+/air-condition-service-center-pune/
+/ac-repair-service-center-pune/
+/ac-installation-service-center-pune/
+
+## B. Brand + service + city pages
+
+Examples:
+
+/daikin-ac-repair-service-center-lucknow/
+/daikin-ac-installation-service-center-lucknow/
+/daikin-ac-service-center-lucknow/
+
+/lg-ac-repair-service-center-lucknow/
+/lg-ac-installation-service-center-lucknow/
+
+/voltas-ac-repair-service-center-lucknow/
+/samsung-ac-repair-service-center-lucknow/
+/blue-star-ac-repair-service-center-lucknow/
+
+/daikin-ac-repair-service-center-mumbai/
+/lg-ac-installation-service-center-pune/
+
+## C. More location-specific pages
+
+Support:
+
+- City pages.
+- Locality pages.
+- PIN-code service areas.
+- Brand + city pages.
+- Service + city pages.
+- Brand + service + city pages.
+
+Example locality URLs:
+
+/ac-repair-service-center-gomti-nagar-lucknow/
+/ac-installation-service-center-indira-nagar-lucknow/
+
+## D. Dynamic URL generation
+
+Create a dynamic slug-generation engine.
+
+The admin selects:
+
+- Company.
+- AC brand (optional).
+- Service.
+- City.
+- Locality (optional).
+
+The application generates the appropriate URL.
+
+Allow manual slug editing.
+
+Prevent duplicate slugs and conflicting routes.
+
+Support company-specific domains or subdomains.
+
+For example, when multiple companies have separate domains, they may use the same public URL slug on their respective domains.
+
+If companies share one domain, implement a collision-free routing strategy without changing the requested URL convention unnecessarily.
+
+## E. URL management
+
+Implement:
+
+- Unique slug validation.
+- Canonical URLs.
+- 301 redirects after slug changes.
+- 404 handling.
+- Sitemap integration.
+- Robots directives.
+- Breadcrumbs.
+- Internal links.
+- Index/noindex controls.
+- Redirect management.
+
+Never generate duplicate URLs for the same page.
+
+Do not automatically publish low-quality pages.
+
+---
+
+# 7. AC BRAND MANAGEMENT
+
+Create a dynamic AC brand database.
+
+Initial brands:
+
+1. Daikin.
+2. Voltas.
+3. LG.
+4. Samsung.
+5. Blue Star.
+6. Carrier.
+7. Hitachi.
+8. Panasonic.
+9. Mitsubishi Electric.
+10. Mitsubishi Heavy Industries.
+11. Godrej.
+12. Haier.
+13. Whirlpool.
+14. Lloyd.
+15. IFB.
+16. O General.
+17. Onida.
+18. TCL.
+19. Hisense.
+
+Administrators can add additional brands.
+
+Each brand must have:
+
+- Brand name.
+- Logo.
+- Description.
+- Supported AC types.
+- Services available.
+- Common AC problems.
+- Service locations.
+- SEO metadata.
+- FAQs.
+- Publication status.
+
+Generate dynamic brand-specific service pages.
+
+Every brand and service combination must have a unique SEO-friendly URL.
+
+Do not claim official manufacturer authorization unless verified and configured by the company.
+
+---
+
+# 8. AC SERVICE CATEGORIES
+
+Create service categories:
+
+- Split AC.
+- Window AC.
+- Inverter AC.
+- Non-Inverter AC.
+- Cassette AC.
+- Tower AC.
+- Ductable AC.
+- Central AC.
+- Commercial HVAC.
+
+Create service records for:
+
+- AC repair.
+- AC installation.
+- AC uninstallation.
+- AC general servicing.
+- AC deep cleaning.
+- AC gas refilling.
+- AC leakage repair.
+- AC PCB repair.
+- AC compressor repair.
+- AC drainage repair.
+- AC maintenance.
+- Annual Maintenance Contracts.
+- Commercial AC servicing.
+
+Allow multiple brands and AC types to be associated with each service.
+
+---
+
+# 9. LOCATION MANAGEMENT
+
+Create a complete location management system.
+
+Initial cities:
+
+- Lucknow.
+- Mumbai.
+- Pune.
+- Delhi.
+- Noida.
+- Ghaziabad.
+- Kanpur.
+- Hyderabad.
+- Bangalore.
+- Chennai.
+- Ahmedabad.
+- Jaipur.
+
+Allow the admin to add cities, localities, districts, and PIN codes.
+
+Each location should contain:
+
+- Name.
+- City.
+- State.
+- Country.
+- PIN code.
+- Coordinates.
+- Service availability.
+- Local business address, if applicable.
+- Location-specific description.
+- SEO metadata.
+- Service coverage details.
+
+Allow administrators to control which services and brands are available in each location.
+
+Only publish location pages with useful, genuinely unique information.
+
+Do not fabricate local offices, addresses, service coverage, testimonials, or customer reviews.
+
+---
+
+# 10. SEO, GEO AND AEO ENGINE
+
+Search visibility is a core project requirement.
+
+## Technical SEO
+
+Implement:
+
+- Next.js metadata API.
+- Server-side rendered public content.
+- Static generation and ISR where appropriate.
+- Dynamic titles.
+- Unique meta descriptions.
+- Canonical URLs.
+- XML sitemaps.
+- Robots.txt.
+- Open Graph.
+- Twitter Cards.
+- Breadcrumbs.
+- Internal linking.
+- Image alt text.
+- Optimized images.
+- Semantic HTML.
+- Correct heading hierarchy.
+- Mobile-first rendering.
+- Redirect management.
+- Noindex management.
+
+## GEO: Generative Engine Optimization
+
+Create content that clearly communicates:
+
+- Company identity.
+- Services.
+- Supported AC brands.
+- Locations served.
+- Contact information.
+- Expertise.
+- Business credentials.
+- Service procedures.
+- Customer support details.
+
+Maintain consistent business information.
+
+Write factual, useful, clearly structured content that search engines and AI systems can understand.
+
+## AEO: Answer Engine Optimization
+
+Create answer-focused content:
+
+- AC troubleshooting.
+- AC repair questions.
+- AC installation questions.
+- AC maintenance guides.
+- Brand-specific questions.
+- AC error code explanations.
+- Frequently asked questions.
+- Installation comparisons.
+- Cost-related guides with verified pricing.
+
+Give direct answers under question-based headings.
+
+## Dynamic metadata
+
+Every published page must support:
+
+- SEO title.
+- Meta description.
+- Focus keyword.
+- Secondary keywords.
+- Canonical URL.
+- OG title.
+- OG description.
+- OG image.
+- Robots settings.
+
+Generate suggestions but always allow manual editing.
+
+Avoid duplicate metadata.
+
+## Dynamic schema
+
+Implement valid JSON-LD.
+
+Use applicable schema types:
+
+- LocalBusiness.
+- HVACBusiness where appropriate.
+- Organization.
+- Service.
+- WebSite.
+- WebPage.
+- BreadcrumbList.
+- Article.
+- FAQPage only when eligible under current Google guidelines.
+
+Each location page must contain accurate location-specific structured data.
+
+Each service page must contain service-specific structured data.
+
+Each company must have its own accurate identity and schema.
+
+Never invent ratings, reviews, addresses, opening hours, or service guarantees.
+
+Validate JSON-LD before rendering.
+
+---
+
+# 11. NEXT.JS SEO AND PERFORMANCE ARCHITECTURE
+
+Use the latest stable Next.js App Router.
+
+Prioritize server rendering for public SEO pages.
+
+Use:
+
+- Server Components by default.
+- generateMetadata().
+- generateStaticParams() where suitable.
+- ISR for frequently updated public content.
+- generateSitemaps or dynamic sitemap generation.
+- Dynamic robots.ts.
+- Image optimization.
+- Font optimization.
+- Route-level code splitting.
+- Caching where safe.
+- Cache invalidation after CMS updates.
+
+Do not place the entire website inside a large client-side component.
+
+Avoid unnecessary hydration.
+
+The public website must remain fast even when analytics scripts are enabled.
+
+---
+
+# 12. ADMIN DASHBOARD
+
+Create a secure dashboard at:
+
+/admin
+
+Sidebar navigation:
+
+Dashboard
+- Overview.
+- Live Visitors.
+- Visitor Map.
+- Activity Logs.
+- Analytics.
+- Reports.
+
+Companies
+- All Companies.
+- Add Company.
+- Company Settings.
+- Company Domains.
+
+Website Management
+- Pages.
+- Services.
+- AC Brands.
+- AC Types.
+- Locations.
+- SEO Manager.
+- Blog.
+- FAQs.
+- Testimonials.
+- Media Library.
+
+Customer Management
+- Leads.
+- Appointments.
+- CRM.
+- Follow-ups.
+
+Communication
+- Email Notifications.
+- Templates.
+- WhatsApp Settings.
+
+System
+- Users and Roles.
+- Permissions.
+- Audit Logs.
+- Integrations.
+- Security.
+- System Settings.
+
+Dashboard overview metrics:
+
+- Total visitors.
+- Active visitors.
+- Unique visitors.
+- Returning visitors.
+- Page views.
+- Sessions.
+- Average session duration.
+- Phone clicks.
+- WhatsApp clicks.
+- Contact form submissions.
+- Bookings.
+- Leads.
+- Conversion rate.
+- Top landing pages.
+- Top service pages.
+- Top brands.
+- Top locations.
+- Traffic sources.
+- Devices.
+
+Filters:
+
+- Today.
+- Yesterday.
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom date range.
+
+All dashboard figures must come from real database data.
+
+---
+
+# 13. REAL-TIME VISITOR TRACKING
+
+Implement a first-party analytics tracking system.
+
+Assign anonymous visitor IDs and session IDs.
+
+Track:
+
+- Page views.
+- Page exits where reliably measurable.
+- Scroll milestones.
+- Service card clicks.
+- Brand clicks.
+- Location clicks.
+- Phone clicks.
+- WhatsApp clicks.
+- Email clicks.
+- Booking button clicks.
+- Contact form interactions.
+- Form submissions.
+- Navigation clicks.
+- CTA clicks.
+- External link clicks.
+
+Store:
+
+- Event ID.
+- Company ID.
+- Visitor ID.
+- Session ID.
+- Event name.
+- Page URL.
+- Page title.
+- Element name.
+- Timestamp.
+- Referrer.
+- Traffic source.
+- Device.
+- Browser.
+- Operating system.
+- Approximate location.
+- Associated lead ID, when available.
+
+Use an event processing architecture that supports real-time dashboard updates.
+
+Implement batching where appropriate to minimize tracking overhead.
+
+Never collect passwords, payment information, private message content, or unnecessary sensitive information.
+
+Provide visitor consent controls, data retention settings, and deletion support.
+
+---
+
+# 14. VISITOR MAP
+
+Create an interactive visitor map.
+
+Use Google Maps or an equivalent mapping provider.
+
+Display:
+
+- Country.
+- State.
+- City.
+- Approximate coordinates.
+- Visitor counts.
+- Page views.
+- Phone clicks.
+- WhatsApp clicks.
+- Form submissions.
+- Conversions.
+
+Allow map filters by:
+
+- Company.
+- Date.
+- City.
+- Event.
+- Traffic source.
+
+Clicking a map marker should open an analytics panel with visitor statistics.
+
+IMPORTANT:
+
+IP-based location is approximate, not exact GPS.
+
+Only request GPS location through browser permission with explicit consent and a clear purpose.
+
+Never secretly track exact physical visitor locations.
+
+The website must continue working when GPS permission is denied.
+
+---
+
+# 15. ACTIVITY LOGS
+
+Create:
+
+/admin/activity-logs
+
+Provide a searchable and filterable event table.
+
+Columns:
+
+- Timestamp.
+- Company.
+- Visitor ID.
+- Activity.
+- Page.
+- Clicked element.
+- Device.
+- Approximate location.
+- Traffic source.
+- Session ID.
+
+Example events:
+
+13:05 - WhatsApp Click - Homepage - Lucknow.
+13:07 - Phone Click - AC Repair - Mumbai.
+13:09 - Booking Submitted - Book Service - Pune.
+
+Include:
+
+- Live updates.
+- Search.
+- Filters.
+- Pagination.
+- CSV export.
+- XLSX export.
+- PDF export.
+
+Clicking a visitor opens the visitor session timeline.
+
+Restrict access to authorized administrators.
+
+---
+
+# 16. LEAD MANAGEMENT AND CRM
+
+Create:
+
+/admin/leads
+
+Lead sources:
+
+- Contact forms.
+- Booking forms.
+- Phone CTA clicks.
+- WhatsApp CTA clicks.
+- Email inquiries.
+
+Important: A phone click or WhatsApp click is an interaction, not proof of a completed call or conversation. Track actual calls separately only through a properly integrated call tracking provider.
+
+Lead fields:
+
+- Lead ID.
+- Company ID.
+- Customer name.
+- Phone.
+- WhatsApp.
+- Email.
+- City.
+- Locality.
+- PIN code.
+- AC brand.
+- AC type.
+- Requested service.
+- Problem description.
+- Appointment preference.
+- Source.
+- Landing page.
+- Assigned staff.
+- Lead status.
+- Created date.
+
+Lead statuses:
+
+- New.
+- Contacted.
+- Follow-up.
+- Scheduled.
+- In Progress.
+- Completed.
+- Cancelled.
+- Lost.
+
+Include:
+
+- Lead details.
+- Assignment.
+- Internal notes.
+- Follow-up reminders.
+- Status history.
+- CRM Kanban board.
+- Search and filters.
+- Exportable reports.
+
+---
+
+# 17. CONTACT AND SERVICE BOOKING FORMS
+
+Create professional service request forms.
+
+Fields:
+
+- Customer name.
+- Mobile number.
+- WhatsApp number.
+- Email.
+- City.
+- Locality.
+- PIN code.
+- AC brand.
+- AC type.
+- Service required.
+- Problem description.
+- Preferred appointment date.
+- Preferred time.
+
+Requirements:
+
+- React Hook Form.
+- Zod validation.
+- Server-side validation.
+- Spam protection.
+- Rate limiting.
+- CAPTCHA.
+- Secure database persistence.
+
+After submission:
+
+1. Save the lead in Neon PostgreSQL.
+2. Generate a unique lead ID.
+3. Send an email notification.
+4. Show a success message.
+5. Offer a WhatsApp contact option.
+6. Record the conversion event.
+
+---
+
+# 18. PHONE AND WHATSAPP INTEGRATION
+
+Display phone and WhatsApp contact information throughout the website.
+
+Add:
+
+- Header phone button.
+- Header WhatsApp button.
+- Hero contact buttons.
+- Service page CTAs.
+- Brand page CTAs.
+- Location page CTAs.
+- Floating WhatsApp button.
+- Floating Call button.
+- Footer contact details.
+
+Use dynamic values from company settings.
+
+WhatsApp format:
+
+https://wa.me/91XXXXXXXXXX
+
+Allow configurable default WhatsApp messages.
+
+Track:
+
+- Phone clicks.
+- WhatsApp clicks.
+- Call Now clicks.
+
+Make sure each company displays its own contact details.
+
+---
+
+# 19. EMAIL NOTIFICATION SYSTEM
+
+Integrate Resend or SendGrid.
+
+Use secure environment variables.
+
+Automate:
+
+- New lead notifications.
+- New booking notifications.
+- Contact form notifications.
+- Lead assignment notifications.
+- Appointment reminders.
+- Follow-up reminders.
+- Completion notifications.
+
+Create customizable email templates with dynamic company branding.
+
+Store notification status and delivery errors.
+
+Allow daily, weekly, and monthly reports.
+
+---
+
+# 20. ANALYTICS AND REPORTING
+
+Create comprehensive analytics.
+
+Reports:
+
+1. Website traffic.
+2. Visitor activity.
+3. Page performance.
+4. Service performance.
+5. Brand performance.
+6. Location performance.
+7. WhatsApp clicks.
+8. Phone clicks.
+9. Leads.
+10. Conversions.
+11. Traffic sources.
+12. Device breakdown.
+13. Company comparisons.
+
+Export formats:
+
+- CSV.
+- Excel XLSX.
+- PDF.
+
+Include:
+
+- Date filters.
+- Comparison with previous periods.
+- Graphs.
+- Charts.
+- Summary metrics.
+- Scheduled email reports.
+
+All metrics must be calculated from real database records.
+
+---
+
+# 21. CONTENT MANAGEMENT SYSTEM
+
+Create a CMS for:
+
+- Homepage.
+- About page.
+- Services.
+- AC brands.
+- Locations.
+- Brand-specific pages.
+- Service-specific pages.
+- Location-specific pages.
+- FAQs.
+- Testimonials.
+- Blog posts.
+- Images.
+- SEO metadata.
+
+Include:
+
+- Draft.
+- Preview.
+- Publish.
+- Unpublish.
+- Revision history.
+- Slug editor.
+- SEO editor.
+- Index/noindex.
+- Schema preview.
+
+Require human review before AI-generated content is published.
+
+---
+
+# 22. BLOG AND EDUCATIONAL CONTENT
+
+Create:
+
+/blog/
+
+Initial topics:
+
+- How Often Should You Service Your AC?
+- Split AC vs Window AC.
+- Signs Your AC Needs Repair.
+- How AC Gas Refilling Works.
+- Common AC Cooling Problems.
+- AC Installation Checklist.
+- Inverter AC Maintenance.
+- How to Reduce Electricity Consumption.
+- AC Maintenance Before Summer.
+- When Should You Replace Your AC?
+
+Each article must support:
+
+- Author.
+- Reviewer.
+- Publication date.
+- Updated date.
+- Featured image.
+- Categories.
+- Tags.
+- Reading time.
+- Related posts.
+- Article schema.
+- SEO metadata.
+
+Use original and factually reviewed content.
+
+---
+
+# 23. NEON POSTGRESQL DATABASE ARCHITECTURE
+
+Neon PostgreSQL is mandatory.
+
+Use Drizzle ORM and create complete migration files.
+
+Design a normalized relational schema.
+
+Required tables:
+
+Core:
+- companies.
+- company_domains.
+- users.
+- roles.
+- permissions.
+- user_company_roles.
+- business_settings.
+
+Website:
+- pages.
+- services.
+- ac_brands.
+- ac_types.
+- locations.
+- localities.
+- service_locations.
+- brand_services.
+- page_seo.
+- redirects.
+- faqs.
+- testimonials.
+- blog_posts.
+- media_assets.
+
+Analytics:
+- visitors.
+- visitor_sessions.
+- activity_events.
+- visitor_consents.
+
+CRM:
+- leads.
+- lead_notes.
+- lead_assignments.
+- appointments.
+- follow_ups.
+
+Communication:
+- email_notifications.
+- notification_templates.
+
+System:
+- audit_logs.
+- integrations.
+- reports.
+- report_schedules.
+
+Database requirements:
+
+- UUID primary keys.
+- Foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Created and updated timestamps.
+- Tenant isolation.
+- Pagination.
+- Database transactions.
+- Efficient query design.
+- Safe migrations.
+
+For high-volume analytics, use appropriate partitioning, retention, and aggregation strategies.
+
+Never allow public clients to query private database tables directly.
+
+All sensitive operations must go through secure server-side application logic.
+
+---
+
+# 24. SECURITY AND ACCESS CONTROL
+
+Implement:
+
+- Secure authentication.
+- Password hashing.
+- RBAC.
+- Server-side permission checks.
+- Tenant isolation.
+- API validation.
+- Rate limiting.
+- CSRF protection where applicable.
+- XSS prevention.
+- SQL injection prevention.
+- Secure file uploads.
+- Environment variable protection.
+- Audit logs.
+- Backups.
+- Error monitoring.
+- Data retention.
+- User data deletion workflows.
+
+Never expose secrets in frontend bundles.
+
+Never expose another company's analytics or customer records.
+
+---
+
+# 25. PERFORMANCE AND CORE WEB VITALS
+
+Optimize the website for Google PageSpeed and Core Web Vitals.
+
+Targets:
+
+- Lighthouse Performance: 90+.
+- Accessibility: 95+.
+- Best Practices: 95+.
+- SEO: 95+.
+- LCP: 2.5 seconds or less.
+- INP: 200 ms or less.
+- CLS: 0.1 or less.
+
+Implement:
+
+- Next.js Server Components.
+- SSR and SSG where appropriate.
+- ISR.
+- Optimized images.
+- WebP and AVIF.
+- Lazy loading.
+- Font optimization.
+- Code splitting.
+- CDN caching.
+- Efficient database queries.
+- Database indexes.
+- Pagination.
+- Minimal third-party scripts.
+- Avoid unnecessary JavaScript.
+- Avoid layout shifts.
+
+These are measurable performance targets, not guaranteed results.
+
+---
+
+# 26. REQUIRED ENVIRONMENT VARIABLES
+
+Create a complete .env.example.
+
+Include relevant variables such as:
+
+DATABASE_URL=
+DATABASE_URL_UNPOOLED=
+AUTH_SECRET=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=
+GOOGLE_MAPS_SERVER_API_KEY=
+RESEND_API_KEY=
+EMAIL_FROM=
+NEXT_PUBLIC_GA_MEASUREMENT_ID=
+NEXT_PUBLIC_GTM_ID=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+SENTRY_DSN=
+
+Never put secret values in source code.
+
+Use NEXT_PUBLIC_ only for values that are safe to expose to browsers.
+
+Document every integration and its configuration process.
+
+---
+
+# 27. DEVELOPMENT PHASES
+
+Build the application incrementally.
+
+Do not attempt to generate the entire application in one unverified step.
+
+## Phase 1: Foundation
+- Next.js latest stable.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Neon PostgreSQL.
+- Drizzle ORM.
+- Database migrations.
+- Authentication.
+- RBAC.
+- Multi-company architecture.
+- Dynamic company settings.
+
+## Phase 2: Public Website
+- Homepage.
+- Services.
+- AC brands.
+- AC types.
+- Locations.
+- Dynamic landing pages.
+- Phone and WhatsApp integration.
+
+## Phase 3: SEO
+- Dynamic metadata.
+- URL generation.
+- Canonical URLs.
+- Redirects.
+- Sitemap.
+- Robots.
+- Schema.
+- GEO.
+- AEO.
+- Internal linking.
+
+## Phase 4: Leads and Communication
+- Booking forms.
+- Contact forms.
+- Lead database.
+- CRM.
+- Email notifications.
+- WhatsApp integration.
+
+## Phase 5: Analytics
+- Visitor tracking.
+- Session tracking.
+- Real-time events.
+- Activity logs.
+- Visitor map.
+- Consent management.
+
+## Phase 6: Dashboard
+- Analytics.
+- Reporting.
+- Export functionality.
+- CRM Kanban.
+- Company analytics.
+- Staff management.
+
+## Phase 7: CMS and Integrations
+- Content management.
+- SEO manager.
+- Blog.
+- Google integrations.
+- Scheduled reports.
+- Email templates.
+
+## Phase 8: Production Readiness
+- Security testing.
+- Tenant isolation testing.
+- Database testing.
+- API testing.
+- SEO testing.
+- Lighthouse testing.
+- Mobile testing.
+- Deployment documentation.
+
+---
+
+# 28. DEVELOPMENT RULES
+
+Follow these instructions throughout development:
+
+1. Build a real full-stack application, not a static mockup.
+2. Use the latest stable Next.js framework.
+3. Neon PostgreSQL must be the primary database.
+4. Use Drizzle ORM for database access and migrations.
+5. Use TypeScript strict mode.
+6. Use reusable components and modular architecture.
+7. Use server-side validation.
+8. Never hardcode business information.
+9. Never use fake analytics in production.
+10. Never create non-functional buttons.
+11. Never leave critical features as TODOs.
+12. Do not publish duplicate or thin SEO pages.
+13. Protect all private company information.
+14. Implement company-level tenant isolation.
+15. Keep public pages SEO-friendly and fast.
+16. Provide useful loading, error, and empty states.
+17. Test every important feature before marking it complete.
+18. Maintain an implementation checklist.
+19. Document setup and deployment.
+20. Preserve existing working functionality when modifying the project.
+
+When API keys or external credentials are unavailable, implement the integration interface and clearly document the configuration required. Do not claim an external integration is operational until tested.
+
+After completing each phase, provide:
+
+- Files created or modified.
+- Database changes.
+- Features implemented.
+- Testing performed.
+- Issues remaining.
+- Next implementation phase.
+
+---
+
+# 29. FINAL ACCEPTANCE CRITERIA
+
+The final platform must satisfy all of the following:
+
+PUBLIC WEBSITE:
+- Premium dark-mode design.
+- Fully responsive.
+- Dynamic company branding.
+- Functional service pages.
+- Dynamic AC brand pages.
+- Dynamic city and locality pages.
+- Exact requested URL convention.
+- Unique SEO metadata.
+- Valid structured data.
+- Working phone buttons.
+- Working WhatsApp buttons.
+- Functional contact forms.
+- Functional booking forms.
+- Fast page loading.
+
+ADMIN DASHBOARD:
+- Secure login.
+- Multi-company management.
+- Company settings.
+- Services management.
+- Brand management.
+- Location management.
+- SEO manager.
+- CMS.
+- Real-time visitor activity.
+- Interactive visitor map.
+- Phone and WhatsApp click tracking.
+- Lead management.
+- CRM.
+- Email notifications.
+- Analytics.
+- CSV, Excel, and PDF exports.
+
+TECHNICAL:
+- Latest stable Next.js.
+- TypeScript.
+- Neon PostgreSQL.
+- Drizzle ORM.
+- Secure database access.
+- Real API integrations.
+- Proper database migrations.
+- Tenant isolation.
+- Production deployment documentation.
+
+FINAL GOAL:
+
+Build a scalable, premium, multi-company AC service and installation platform that can generate qualified service inquiries, improve organic search visibility through SEO, GEO and AEO, and provide business owners with detailed analytics and real-time operational insights.
+
+Start with Phase 1. Build the project architecture, establish Neon PostgreSQL connectivity, create the database schema and migrations, implement authentication and tenant isolation, and establish the complete design system.
+
+Do not skip architectural planning or database design. Verify each phase before proceeding to the next.

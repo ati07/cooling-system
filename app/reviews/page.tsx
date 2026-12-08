@@ -1,0 +1,57 @@
+import type { Metadata } from 'next';
+import { Star } from 'lucide-react';
+import { readStore } from '@/db';
+import { resolvePublicCompany } from '@/lib/company-resolver';
+import { PublicShell } from '@/components/public/PublicShell';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { company } = await resolvePublicCompany();
+  return {
+    title: `Verified Customer Reviews | ${company.name}`,
+    description: `Read verified homeowner and commercial client reviews for ${company.name} AC repair and servicing.`,
+    alternates: { canonical: '/reviews/' },
+  };
+}
+
+export default async function ReviewsPage() {
+  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const store = await readStore();
+  const reviews = store.testimonials.filter((r) => r.companyId === company.id && r.isPublished);
+
+  return (
+    <PublicShell company={company} allCompanies={allActiveCompanies}>
+      <section className="py-14 border-b border-white/8 bg-[#121722]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
+          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Client Feedback</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white">Customer Reviews</h1>
+          <p className="text-base text-[#A1AAB8] max-w-2xl">
+            Verified post-service feedback from residential and commercial air conditioner owners.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {reviews.map((rev) => (
+            <div key={rev.id} className="rounded-xl bg-[#171D29] border border-white/8 p-6 flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center gap-1 text-amber-400">
+                  {Array.from({ length: rev.rating }).map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-amber-400" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="text-sm text-[#E2E8F0] leading-relaxed">&ldquo;{rev.quote}&rdquo;</p>
+              </div>
+              <div className="pt-4 border-t border-white/8 text-xs text-[#A1AAB8]">
+                <p className="font-semibold text-white">{rev.customerName}</p>
+                <p className="mt-0.5">{rev.customerRole} · {rev.city} · {rev.serviceName}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </PublicShell>
+  );
+}
