@@ -285,7 +285,7 @@ export function AdminWorkspace({
     NAV_GROUPS.flatMap((g) => g.items).find((i) => i.key === activeTab)?.label || 'Overview';
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-white flex">
+    <div className="h-screen overflow-hidden bg-[#090B10] text-white flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[#121722] border-r border-white/8">
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/8">
@@ -350,7 +350,7 @@ export function AdminWorkspace({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {quotaExceeded && (
           <div
             role="alert"
@@ -473,7 +473,7 @@ export function AdminWorkspace({
         )}
 
         {/* Viewport */}
-        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           {!data ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, i) => (
