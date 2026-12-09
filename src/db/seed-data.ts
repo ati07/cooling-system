@@ -25,6 +25,21 @@ function daysAgoIso(daysAgo: number, hoursOffset = 0): string {
   return d.toISOString();
 }
 
+/** Deterministic UUID (v4-flavored) from a string seed — required for uuid columns. */
+function mkid(seed: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  const p = (n: number) => (n >>> 0).toString(16).padStart(8, '0');
+  const a = p(h);
+  const b = p(Math.imul(h, 0xdeadbeef) >>> 0);
+  const c = p((h ^ 0xcafebabe) >>> 0);
+  const d = p(Math.imul(h, 0x9e3779b9) >>> 0);
+  return `${a}-${b.slice(0, 4)}-4${b.slice(5, 8)}-${(8 | (parseInt(c[0], 16) & 3)).toString(16)}${c.slice(1, 4)}-${c.slice(4)}${d}`;
+}
+
 const COMPANY_IDS = {
   coolcraft: '11111111-1111-4111-8111-111111111101',
   metrochill: '22222222-2222-4222-8222-222222222202',
@@ -598,7 +613,7 @@ export function buildInitialDataset(): PlatformDataset {
     // 1. AC Types
     for (const t of AC_TYPES_BASE) {
       acTypes.push({
-        id: `${company.id.slice(0, 8)}-type-${t.slug}`,
+        id: mkid(`${company.id}:type:${t.slug}`),
         companyId: company.id,
         name: t.name,
         slug: t.slug,
@@ -611,7 +626,7 @@ export function buildInitialDataset(): PlatformDataset {
     // 2. Services
     SERVICES_BASE.forEach((s, idx) => {
       services.push({
-        id: `${company.id.slice(0, 8)}-svc-${s.slug}`,
+        id: mkid(`${company.id}:svc:${s.slug}`),
         companyId: company.id,
         name: s.name,
         slug: s.slug,
@@ -632,7 +647,7 @@ export function buildInitialDataset(): PlatformDataset {
     for (const brandName of BRANDS_BASE) {
       const bSlug = slugify(brandName);
       brands.push({
-        id: `${company.id.slice(0, 8)}-brand-${bSlug}`,
+        id: mkid(`${company.id}:brand:${bSlug}`),
         companyId: company.id,
         name: brandName,
         slug: bSlug,
@@ -653,7 +668,7 @@ export function buildInitialDataset(): PlatformDataset {
     // 4. Locations & Localities (all 12 cities)
     for (const loc of CITIES_BASE) {
       const lSlug = slugify(loc.city);
-      const locId = `${company.id.slice(0, 8)}-loc-${lSlug}`;
+      const locId = mkid(`${company.id}:loc:${lSlug}`);
       locations.push({
         id: locId,
         companyId: company.id,
@@ -675,7 +690,7 @@ export function buildInitialDataset(): PlatformDataset {
       for (const area of loc.localities) {
         const areaSlug = slugify(area.name);
         localities.push({
-          id: `${company.id.slice(0, 8)}-area-${lSlug}-${areaSlug}`,
+          id: mkid(`${company.id}:area:${lSlug}:${areaSlug}`),
           companyId: company.id,
           locationId: locId,
           name: area.name,
@@ -1180,7 +1195,7 @@ export function buildInitialDataset(): PlatformDataset {
         ? `${generatedCopy.bodyMarkdown}\n\n### Neighbourhood Landmarks & Routes\n${tpl.localHighlights}`
         : generatedCopy.bodyMarkdown;
 
-      const pageId = `${company.id.slice(0, 8)}-page-${tpl.slug}`;
+      const pageId = mkid(`${company.id}:page:${tpl.slug}`);
       const primaryKw = tpl.primaryKeyword || tpl.slug.replace(/-/g, ' ');
       const secondaryKws = tpl.secondaryKeywords || [
         `${cityLabel} AC repair`,
@@ -1232,7 +1247,7 @@ export function buildInitialDataset(): PlatformDataset {
       // Seed structured seo_keywords entries (1 primary + secondary + related per page)
       const kwCreatedAt = daysAgoIso(30);
       seoKeywords.push({
-        id: `${company.id.slice(0, 8)}-kw-p-${tpl.slug}`,
+        id: mkid(`${company.id}:kw:p:${tpl.slug}`),
         companyId: company.id,
         keyword: primaryKw,
         keywordType: 'primary',
@@ -1250,7 +1265,7 @@ export function buildInitialDataset(): PlatformDataset {
 
       secondaryKws.forEach((sec, sIdx) => {
         seoKeywords.push({
-          id: `${company.id.slice(0, 8)}-kw-s-${tpl.slug}-${sIdx}`,
+          id: mkid(`${company.id}:kw:s:${tpl.slug}:${sIdx}`),
           companyId: company.id,
           keyword: sec,
           keywordType: 'secondary',
@@ -1269,7 +1284,7 @@ export function buildInitialDataset(): PlatformDataset {
 
       relatedKws.forEach((rel, rIdx) => {
         seoKeywords.push({
-          id: `${company.id.slice(0, 8)}-kw-r-${tpl.slug}-${rIdx}`,
+          id: mkid(`${company.id}:kw:r:${tpl.slug}:${rIdx}`),
           companyId: company.id,
           keyword: rel,
           keywordType: 'related',
@@ -1317,7 +1332,7 @@ export function buildInitialDataset(): PlatformDataset {
     ];
     companyFaqs.forEach((f, idx) => {
       faqs.push({
-        id: `${company.id.slice(0, 8)}-faq-${idx + 1}`,
+        id: mkid(`${company.id}:faq:${idx + 1}`),
         companyId: company.id,
         category: f.category,
         question: f.question,
@@ -1358,7 +1373,7 @@ export function buildInitialDataset(): PlatformDataset {
     ];
     companyTestimonials.forEach((t, idx) => {
       testimonials.push({
-        id: `${company.id.slice(0, 8)}-rev-${idx + 1}`,
+        id: mkid(`${company.id}:rev:${idx + 1}`),
         companyId: company.id,
         customerName: t.customerName,
         customerRole: t.customerRole,
@@ -1375,7 +1390,7 @@ export function buildInitialDataset(): PlatformDataset {
     // 8. Blog Posts (all 10 topics)
     BLOG_TOPICS.forEach((b, idx) => {
       blogPosts.push({
-        id: `${company.id.slice(0, 8)}-blog-${idx + 1}`,
+        id: mkid(`${company.id}:blog:${idx + 1}`),
         companyId: company.id,
         slug: b.slug,
         title: b.title,
@@ -1398,7 +1413,7 @@ export function buildInitialDataset(): PlatformDataset {
     // 9. Notification Templates
     notificationTemplates.push(
       {
-        id: `${company.id.slice(0, 8)}-tpl-new-lead`,
+        id: mkid(`${company.id}:tpl:new-lead`),
         companyId: company.id,
         eventKey: 'new_lead',
         subject: `[{{companyName}}] New Service Inquiry {{leadCode}} — {{city}}`,
@@ -1406,7 +1421,7 @@ export function buildInitialDataset(): PlatformDataset {
         isActive: true,
       },
       {
-        id: `${company.id.slice(0, 8)}-tpl-booking`,
+        id: mkid(`${company.id}:tpl:booking`),
         companyId: company.id,
         eventKey: 'new_booking',
         subject: `[{{companyName}}] Booking Confirmed {{leadCode}} for {{preferredDate}}`,
@@ -1958,7 +1973,7 @@ export function buildInitialDataset(): PlatformDataset {
     searchConsoleMetrics: [],
     redirects: [
       {
-        id: 'redir-1',
+        id: mkid('coolcraft:redir:1'),
         companyId: COMPANY_IDS.coolcraft,
         fromSlug: 'ac-service-lucknow',
         toSlug: 'air-condition-service-center-lucknow',
@@ -1966,7 +1981,7 @@ export function buildInitialDataset(): PlatformDataset {
         createdAt: daysAgoIso(30),
       },
       {
-        id: 'redir-2',
+        id: mkid('coolcraft:redir:2'),
         companyId: COMPANY_IDS.coolcraft,
         fromSlug: 'ac-deep-cleaning-service-center-lucknow',
         toSlug: 'ac-cleaning-service-center-lucknow',
@@ -1985,7 +2000,7 @@ export function buildInitialDataset(): PlatformDataset {
     users: [], // Initial Super Admin is claimed cleanly via /admin/login bootstrap or ADMIN_PASSCODE
     auditLogs: [
       {
-        id: 'audit-init-1',
+        id: mkid('system:audit:init:1'),
         companyId: null,
         actorEmail: 'system@climacare-platform',
         action: 'PLATFORM_SEEDED',
@@ -1997,7 +2012,7 @@ export function buildInitialDataset(): PlatformDataset {
     ],
     reportSchedules: [
       {
-        id: 'sched-1',
+        id: mkid('coolcraft:sched:1'),
         companyId: COMPANY_IDS.coolcraft,
         reportType: 'Weekly Leads & Conversion Summary',
         frequency: 'weekly',

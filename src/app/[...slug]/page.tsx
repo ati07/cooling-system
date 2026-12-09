@@ -107,7 +107,7 @@ export default async function FlatSeoOrServicePage({
 
   const rawSlug = normalizeSlug(segments[0]);
   const mappedServiceSlug = SERVICE_ALIAS_MAP[rawSlug] || rawSlug;
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
 
@@ -200,7 +200,7 @@ export default async function FlatSeoOrServicePage({
       .slice(0, 10);
 
     return (
-      <PublicShell company={company} allCompanies={allActiveCompanies}>
+      <PublicShell company={company}>
         <JsonLdScript schemas={schemas} />
 
         {/* Breadcrumbs + Hero */}
@@ -405,7 +405,7 @@ export default async function FlatSeoOrServicePage({
     });
 
     return (
-      <PublicShell company={company} allCompanies={allActiveCompanies}>
+      <PublicShell company={company}>
         <JsonLdScript schemas={schemas} />
 
         <section className="py-12 lg:py-16 border-b border-white/8 bg-[#121722]">

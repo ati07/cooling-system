@@ -44,7 +44,7 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
   const post = store.blogPosts.find(
     (b) => b.companyId === company.id && b.slug === slug && b.status === 'published'
@@ -69,7 +69,7 @@ export default async function BlogDetailPage({
   };
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <JsonLdScript schemas={[articleSchema]} />
       <article className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">

@@ -4,10 +4,10 @@ import { resolvePublicCompany } from '@/lib/company-resolver';
 import { PublicShell } from '@/components/public/PublicShell';
 
 export default async function NotFound() {
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <section className="py-24 px-4 sm:px-6 max-w-3xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#171D29] border border-white/10 text-[#22D3EE]">
           <Wrench className="w-6 h-6" aria-hidden="true" />

@@ -22,13 +22,8 @@ import { JsonLdScript } from '@/components/public/JsonLdScript';
 
 export const dynamic = 'force-dynamic';
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ company?: string }>;
-}) {
-  const sp = await searchParams;
-  const { company, allActiveCompanies } = await resolvePublicCompany(sp.company);
+export default async function HomePage() {
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
 
   const services = store.services.filter((s) => s.companyId === company.id && s.isPublished);
@@ -51,7 +46,7 @@ export default async function HomePage({
   });
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <JsonLdScript schemas={schemas} />
 
       {/* 1–6. Hero Section */}

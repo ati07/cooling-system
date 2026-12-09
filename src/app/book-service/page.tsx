@@ -21,7 +21,7 @@ export default async function BookServicePage({
   searchParams: Promise<{ service?: string; brand?: string; city?: string }>;
 }) {
   const sp = await searchParams;
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
 
   const services = store.services.filter((s) => s.companyId === company.id && s.isPublished);
@@ -30,7 +30,7 @@ export default async function BookServicePage({
   const locations = store.locations.filter((l) => l.companyId === company.id && l.isPublished);
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <section className="py-14 border-b border-white/8 bg-[#121722]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-3">
           <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Online Scheduling</p>

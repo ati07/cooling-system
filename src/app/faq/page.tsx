@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FaqPage() {
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
   const faqs = store.faqs.filter((f) => f.companyId === company.id && f.isPublished);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
@@ -33,7 +33,7 @@ export default async function FaqPage() {
   });
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <JsonLdScript schemas={schemas} />
       <section className="py-14 border-b border-white/8 bg-[#121722]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-3">

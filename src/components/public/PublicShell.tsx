@@ -5,11 +5,9 @@ import { SiteFooter } from './SiteFooter';
 
 export function PublicShell({
   company,
-  allCompanies,
   children,
 }: {
   company: CompanyRecord;
-  allCompanies: CompanyRecord[];
   children: React.ReactNode;
 }) {
   return (
@@ -17,7 +15,7 @@ export function PublicShell({
       <AnalyticsTracker companyId={company.id} />
       <SiteHeader company={company} />
       <main className="flex-1">{children}</main>
-      <SiteFooter company={company} allCompanies={allCompanies} />
+      <SiteFooter company={company} />
     </div>
   );
 }

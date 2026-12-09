@@ -84,16 +84,16 @@ export async function POST(req: NextRequest) {
       // Provision initial AC types, services, brands, and locations for the new tenant
       if (templateCompany) {
         for (const t of data.acTypes.filter((x) => x.companyId === templateCompany.id)) {
-          data.acTypes.push({ ...t, id: `${newId.slice(0, 8)}-type-${t.slug}`, companyId: newId });
+          data.acTypes.push({ ...t, id: crypto.randomUUID(), companyId: newId });
         }
         for (const s of data.services.filter((x) => x.companyId === templateCompany.id)) {
-          data.services.push({ ...s, id: `${newId.slice(0, 8)}-svc-${s.slug}`, companyId: newId });
+          data.services.push({ ...s, id: crypto.randomUUID(), companyId: newId });
         }
         for (const b of data.brands.filter((x) => x.companyId === templateCompany.id)) {
-          data.brands.push({ ...b, id: `${newId.slice(0, 8)}-brand-${b.slug}`, companyId: newId });
+          data.brands.push({ ...b, id: crypto.randomUUID(), companyId: newId });
         }
         for (const l of data.locations.filter((x) => x.companyId === templateCompany.id)) {
-          data.locations.push({ ...l, id: `${newId.slice(0, 8)}-loc-${l.slug}`, companyId: newId });
+          data.locations.push({ ...l, id: crypto.randomUUID(), companyId: newId });
         }
       }
 

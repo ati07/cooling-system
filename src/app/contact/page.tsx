@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const { company, allActiveCompanies } = await resolvePublicCompany();
+  const { company } = await resolvePublicCompany();
   const store = await readStore();
   const services = store.services.filter((s) => s.companyId === company.id && s.isPublished);
   const brands = store.brands.filter((b) => b.companyId === company.id && b.isPublished);
@@ -29,7 +29,7 @@ export default async function ContactPage() {
   )}`;
 
   return (
-    <PublicShell company={company} allCompanies={allActiveCompanies}>
+    <PublicShell company={company}>
       <section className="py-14 border-b border-white/8 bg-[#121722]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
           <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Dispatch Desk</p>

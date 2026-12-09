@@ -1,32 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Phone, MessageCircle, Mail, MapPin, Clock, Building2 } from 'lucide-react';
+import { Phone, MessageCircle, Mail, MapPin, Clock } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
 
-export function SiteFooter({
-  company,
-  allCompanies,
-}: {
-  company: CompanyRecord;
-  allCompanies: CompanyRecord[];
-}) {
-  const router = useRouter();
+export function SiteFooter({ company }: { company: CompanyRecord }) {
   const telHref = `tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`;
   const waHref = `https://wa.me/${company.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     company.whatsappDefaultMessage
   )}`;
-
-  async function handleSwitchCompany(slug: string) {
-    await fetch('/api/company/switch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug }),
-    });
-    router.refresh();
-  }
 
   return (
     <footer className="bg-[#090B10] border-t border-white/8 pt-14 pb-20 md:pb-12">
@@ -128,29 +111,6 @@ export function SiteFooter({
               </a>
             </div>
 
-            {allCompanies.length > 1 && (
-              <div className="pt-3 border-t border-white/8">
-                <label
-                  htmlFor="footer-company-switch"
-                  className="flex items-center gap-1.5 text-xs text-[#A1AAB8] mb-1.5"
-                >
-                  <Building2 className="w-3.5 h-3.5 text-[#3B82F6]" aria-hidden="true" />
-                  <span>Active Regional Company</span>
-                </label>
-                <select
-                  id="footer-company-switch"
-                  value={company.slug}
-                  onChange={(e) => handleSwitchCompany(e.target.value)}
-                  className="w-full h-9 rounded-lg bg-[#121722] border border-white/12 px-2.5 text-xs text-white focus:outline-none focus:border-[#3B82F6]"
-                >
-                  {allCompanies.map((c) => (
-                    <option key={c.id} value={c.slug}>
-                      {c.name} ({c.city})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
           </div>
         </div>
 
