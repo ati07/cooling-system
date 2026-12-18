@@ -18,7 +18,14 @@ import {
   validateSeoSlug,
 } from '@/lib/seo-engine';
 import { seoKeywordSchema, seoPageCreateSchema } from '@/lib/validation';
-import type { SearchIntent, SeoKeywordRecord, SeoPageRecord } from '@/lib/types';
+import type {
+  SearchIntent,
+  SeoKeywordRecord,
+  SeoPageRecord,
+  ServiceJobRecord,
+  ServiceJobStatus,
+  ServiceJobPaymentStatus,
+} from '@/lib/types';
 
 function syncPageKeywordsFromArray(
   data: { seoKeywords: SeoKeywordRecord[] },
@@ -1073,6 +1080,66 @@ export async function POST(req: NextRequest) {
         if (action === 'delete') {
           data.reportSchedules = data.reportSchedules.filter(
             (r) => !(r.id === payload.id && r.companyId === companyId)
+          );
+          return { deleted: true };
+        }
+        return null;
+      });
+      return NextResponse.json({ ok: true, item: updated });
+    }
+
+    if (entity === 'service_job') {
+      const updated = await mutateStore((data) => {
+        if (action === 'create') {
+          const count = data.serviceJobs.filter((j) => j.companyId === companyId).length + 1;
+          const item: ServiceJobRecord = {
+            id: crypto.randomUUID(),
+            companyId,
+            jobCode: `JOB-${String(count).padStart(4, '0')}`,
+            customerName: String(payload.customerName || '').trim(),
+            customerPhone: String(payload.customerPhone || '').trim(),
+            customerEmail: String(payload.customerEmail || '').trim(),
+            customerAddress: String(payload.customerAddress || '').trim(),
+            acBrand: String(payload.acBrand || '').trim(),
+            acModel: String(payload.acModel || '').trim(),
+            issueDescription: String(payload.issueDescription || '').trim(),
+            servicePerformed: String(payload.servicePerformed || '').trim(),
+            technicianName: String(payload.technicianName || 'Unassigned').trim(),
+            chargeAmountInr: Number(payload.chargeAmountInr || 0),
+            paymentStatus: (payload.paymentStatus as ServiceJobPaymentStatus) || 'unpaid',
+            jobDate: String(payload.jobDate || nowIso.slice(0, 10)),
+            status: (payload.status as ServiceJobStatus) || 'Pending',
+            notes: String(payload.notes || '').trim(),
+            createdAt: nowIso,
+            updatedAt: nowIso,
+          };
+          data.serviceJobs.unshift(item);
+          return item;
+        }
+        if (action === 'update') {
+          const item = data.serviceJobs.find((j) => j.id === payload.id && j.companyId === companyId);
+          if (item) {
+            if (payload.customerName !== undefined) item.customerName = String(payload.customerName);
+            if (payload.customerPhone !== undefined) item.customerPhone = String(payload.customerPhone);
+            if (payload.customerEmail !== undefined) item.customerEmail = String(payload.customerEmail);
+            if (payload.customerAddress !== undefined) item.customerAddress = String(payload.customerAddress);
+            if (payload.acBrand !== undefined) item.acBrand = String(payload.acBrand);
+            if (payload.acModel !== undefined) item.acModel = String(payload.acModel);
+            if (payload.issueDescription !== undefined) item.issueDescription = String(payload.issueDescription);
+            if (payload.servicePerformed !== undefined) item.servicePerformed = String(payload.servicePerformed);
+            if (payload.technicianName !== undefined) item.technicianName = String(payload.technicianName);
+            if (payload.chargeAmountInr !== undefined) item.chargeAmountInr = Number(payload.chargeAmountInr);
+            if (payload.paymentStatus !== undefined) item.paymentStatus = payload.paymentStatus as ServiceJobPaymentStatus;
+            if (payload.jobDate !== undefined) item.jobDate = String(payload.jobDate);
+            if (payload.status !== undefined) item.status = payload.status as ServiceJobStatus;
+            if (payload.notes !== undefined) item.notes = String(payload.notes);
+            item.updatedAt = nowIso;
+          }
+          return item;
+        }
+        if (action === 'delete') {
+          data.serviceJobs = data.serviceJobs.filter(
+            (j) => !(j.id === payload.id && j.companyId === companyId)
           );
           return { deleted: true };
         }

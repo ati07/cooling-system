@@ -35,11 +35,11 @@ export default async function FaqPage() {
   return (
     <PublicShell company={company}>
       <JsonLdScript schemas={schemas} />
-      <section className="py-14 border-b border-white/8 bg-[#121722]">
+      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-3">
-          <p className="text-xs font-medium text-[#22D3EE]">Answer Engine &amp; Troubleshooting</p>
+          <p className="text-xs font-medium text-[var(--accent-secondary)]">Answer Engine &amp; Troubleshooting</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white">Frequently Asked Questions</h1>
-          <p className="text-base text-[#A1AAB8]">
+          <p className="text-base text-[var(--text-secondary)]">
             Clear technical answers about AC servicing intervals, refrigerant leaks, inverter PCBs, and installation standards.
           </p>
         </div>

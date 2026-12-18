@@ -11,7 +11,7 @@ export function PublicShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090B10] text-white">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <AnalyticsTracker companyId={company.id} />
       <SiteHeader company={company} />
       <main className="flex-1">{children}</main>

@@ -741,6 +741,37 @@ export const reports = pgTable('reports', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
+export const serviceJobs = pgTable(
+  'service_jobs',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    companyId: uuid('company_id')
+      .references(() => companies.id, { onDelete: 'cascade' })
+      .notNull(),
+    jobCode: text('job_code').notNull().unique(),
+    customerName: text('customer_name').notNull(),
+    customerPhone: text('customer_phone').notNull(),
+    customerEmail: text('customer_email').default(''),
+    customerAddress: text('customer_address').notNull(),
+    acBrand: text('ac_brand').default(''),
+    acModel: text('ac_model').default(''),
+    issueDescription: text('issue_description').notNull(),
+    servicePerformed: text('service_performed').default(''),
+    technicianName: text('technician_name').default('Unassigned'),
+    chargeAmountInr: integer('charge_amount_inr').notNull().default(0),
+    paymentStatus: text('payment_status').notNull().default('unpaid'), // unpaid | partial | paid
+    jobDate: text('job_date').notNull(),
+    status: text('status').notNull().default('Pending'), // Pending | In Progress | Completed | Cancelled
+    notes: text('notes').default(''),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  },
+  (table) => [
+    index('service_jobs_company_status_idx').on(table.companyId, table.status),
+    index('service_jobs_created_idx').on(table.createdAt),
+  ]
+);
+
 export const reportSchedules = pgTable('report_schedules', {
   id: uuid('id').defaultRandom().primaryKey(),
   companyId: uuid('company_id')

@@ -19,6 +19,7 @@ import { HeroCtaRow, TrackedLink } from '@/components/public/TrackedCta';
 import { BookingForm } from '@/components/public/BookingForm';
 import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
+import { TENANT } from '@/config/tenant.config';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,23 +46,25 @@ export default async function HomePage() {
     faqs: faqs.map((f) => ({ question: f.question, answer: f.answer })),
   });
 
+  const WHY_US_ICONS = [ShieldCheck, Wrench, Clock, CheckCircle2];
+
   return (
     <PublicShell company={company}>
       <JsonLdScript schemas={schemas} />
 
       {/* 1–6. Hero Section */}
-      <section className="border-b border-white/8 bg-gradient-to-b from-[#121722] to-[#090B10]">
+      <section className="border-b border-white/8 bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg-primary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
               <div className="space-y-5">
-                <p className="text-xs font-medium text-[#22D3EE] tracking-wide">
+                <p className="text-xs font-medium text-[var(--accent-secondary)] tracking-wide">
                   {company.name} · {company.city}, {company.state} · {company.operatingHours}
                 </p>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.12] text-balance">
-                  Professional AC Repair, Service &amp; Installation
+                  {TENANT.pageContent.homeH1}
                 </h1>
-                <p className="text-base sm:text-lg text-[#A1AAB8] leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
                   {company.description}
                 </p>
               </div>
@@ -71,25 +74,25 @@ export default async function HomePage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/8">
                   <div>
                     <p className="font-mono text-lg font-semibold text-white tabular-nums">19+</p>
-                    <p className="text-xs text-[#A1AAB8] mt-0.5">AC Brands Supported</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">AC Brands Supported</p>
                   </div>
                   <div>
-                    <p className="font-mono text-lg font-semibold text-white tabular-nums">12</p>
-                    <p className="text-xs text-[#A1AAB8] mt-0.5">Service Cities</p>
+                    <p className="font-mono text-lg font-semibold text-white tabular-nums">10+</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">Lucknow Localities</p>
                   </div>
                   <div>
                     <p className="font-mono text-lg font-semibold text-white tabular-nums">30–90 Days</p>
-                    <p className="text-xs text-[#A1AAB8] mt-0.5">Workmanship Warranty</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">Workmanship Warranty</p>
                   </div>
                   <div>
                     <p className="font-mono text-lg font-semibold text-white tabular-nums">Same Day</p>
-                    <p className="text-xs text-[#A1AAB8] mt-0.5">Diagnostic Dispatch</p>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">Diagnostic Dispatch</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[420px] rounded-xl overflow-hidden border border-white/10 bg-[#171D29]">
+            <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[420px] rounded-xl overflow-hidden border border-white/10 bg-[var(--bg-card)]">
               <Image
                 src="/images/hero-ac-technician.jpg"
                 alt="HVAC technician inspecting a modern dark split air conditioner"
@@ -102,7 +105,7 @@ export default async function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#090B10]/85 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 text-xs text-white">
                 <span>Certified Multi-Brand HVAC Diagnostics</span>
-                <span className="font-mono text-[#22D3EE] tabular-nums">R32 · R410A · VRF</span>
+                <span className="font-mono text-[var(--accent-secondary)] tabular-nums">R32 · R410A · VRF</span>
               </div>
             </div>
           </div>
@@ -115,15 +118,15 @@ export default async function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <h2 className="text-2xl sm:text-3xl font-bold text-white text-balance">
-                Complete AC Repair, Servicing &amp; Installation Solutions
+                {TENANT.pageContent.servicesH2}
               </h2>
-              <p className="text-sm sm:text-base text-[#A1AAB8]">
-                Every service follows calibrated pressure, electrical safety, and post-repair cooling checks.
+              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+                {TENANT.pageContent.servicesSubtext}
               </p>
             </div>
             <Link
               href="/services/"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#22D3EE] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-secondary)] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               <span>View All {services.length} Services</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -140,24 +143,24 @@ export default async function HomePage() {
                   companyId={company.id}
                   eventName="service_click"
                   elementName={svc.name}
-                  className="group rounded-xl bg-[#171D29] border border-white/8 hover:border-[#3B82F6]/60 p-6 flex flex-col justify-between gap-5 transition-colors"
+                  className="group rounded-xl bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 p-6 flex flex-col justify-between gap-5 transition-colors"
                 >
                   <div className="space-y-2.5">
-                    <p className="font-mono text-xs text-[#7D8796] tabular-nums">
+                    <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
                       0{idx + 1}. {svc.category === 'commercial' ? 'Commercial' : 'Residential'}
                     </p>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-[#22D3EE] transition-colors">
+                    <h3 className="text-lg font-semibold text-white group-hover:text-[var(--accent-secondary)] transition-colors">
                       {svc.name}
                     </h3>
-                    <p className="text-sm text-[#A1AAB8] leading-relaxed">
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                       {svc.shortDescription}
                     </p>
                   </div>
-                  <div className="pt-4 border-t border-white/8 flex items-center justify-between text-xs text-[#A1AAB8]">
+                  <div className="pt-4 border-t border-white/8 flex items-center justify-between text-xs text-[var(--text-secondary)]">
                     <span className="font-mono tabular-nums text-white">
                       {svc.startingPriceInr ? `From ₹${svc.startingPriceInr}` : 'Custom Estimate'}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[#3B82F6] group-hover:translate-x-0.5 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-transform">
                       Details <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </div>
@@ -169,49 +172,31 @@ export default async function HomePage() {
       </section>
 
       {/* 8. Why Choose Us */}
-      <section className="py-16 bg-[#121722] border-b border-white/8">
+      <section className="py-16 bg-[var(--bg-secondary)] border-b border-white/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-white text-balance">
               Why Homeowners &amp; Facility Managers Choose {company.name}
             </h2>
-            <p className="text-sm sm:text-base text-[#A1AAB8]">
-              Practical engineering standards instead of guesswork or unverified add-ons.
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+              {TENANT.pageContent.whyUsSubtext}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                icon: ShieldCheck,
-                title: 'Nitrogen Leak Testing First',
-                text: 'We pressurize and isolate leaks before refilling R32 or R410A refrigerant—never blind top-ups.',
-              },
-              {
-                icon: Wrench,
-                title: 'Upfront Written Estimates',
-                text: 'Technicians inspect electrical draw, capacitors, and coil pressures and share costs prior to repair.',
-              },
-              {
-                icon: Clock,
-                title: 'Same-Day Slot Dispatch',
-                text: `Active coverage across ${locations.length} cities with punctual 2-hour arrival windows.`,
-              },
-              {
-                icon: CheckCircle2,
-                title: '30–90 Day Workmanship Cover',
-                text: 'Every repair, installation, and refrigerant seal includes documented warranty protection.',
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-3"
-              >
-                <item.icon className="w-5 h-5 text-[#22D3EE]" aria-hidden="true" />
-                <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                <p className="text-sm text-[#A1AAB8] leading-relaxed">{item.text}</p>
-              </div>
-            ))}
+            {TENANT.pageContent.whyUsCards.map((card, i) => {
+              const Icon = WHY_US_ICONS[i];
+              return (
+                <div
+                  key={card.title}
+                  className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-3"
+                >
+                  <Icon className="w-5 h-5 text-[var(--accent-secondary)]" aria-hidden="true" />
+                  <h3 className="text-base font-semibold text-white">{card.title}</h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{card.text}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -224,13 +209,13 @@ export default async function HomePage() {
               <h2 className="text-2xl sm:text-3xl font-bold text-white text-balance">
                 19+ AC Brands Supported by Multi-Brand Specialists
               </h2>
-              <p className="text-sm sm:text-base text-[#A1AAB8]">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
                 Independent repair, PCB diagnostics, installation, and servicing for leading inverter and fixed-speed units.
               </p>
             </div>
             <Link
               href="/book-service/"
-              className="text-sm font-medium text-[#22D3EE] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="text-sm font-medium text-[var(--accent-secondary)] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Book Brand Inspection
             </Link>
@@ -249,10 +234,10 @@ export default async function HomePage() {
                   companyId={company.id}
                   eventName="brand_click"
                   elementName={brand.name}
-                  className="rounded-lg bg-[#171D29] border border-white/8 hover:border-[#3B82F6]/60 px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-medium text-white transition-colors"
+                  className="rounded-lg bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-medium text-white transition-colors"
                 >
                   <span className="truncate">{brand.name}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#7D8796] shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
                 </TrackedLink>
               );
             })}
@@ -261,9 +246,9 @@ export default async function HomePage() {
       </section>
 
       {/* 10 & 11. Residential vs Commercial AC Services */}
-      <section className="py-16 bg-[#121722] border-b border-white/8">
+      <section className="py-16 bg-[var(--bg-secondary)] border-b border-white/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="rounded-xl bg-[#171D29] border border-white/8 overflow-hidden flex flex-col">
+          <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 overflow-hidden flex flex-col">
             <div className="relative h-56 w-full">
               <Image
                 src="/images/service-ac-installation.jpg"
@@ -277,15 +262,15 @@ export default async function HomePage() {
             </div>
             <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
+                <div className="flex items-center gap-2 text-xs font-medium text-[var(--accent-secondary)]">
                   <ThermometerSnowflake className="w-4 h-4" aria-hidden="true" />
                   <span>Residential Cooling</span>
                 </div>
                 <h3 className="text-xl font-bold text-white">Home &amp; Apartment AC Services</h3>
-                <p className="text-sm text-[#A1AAB8] leading-relaxed">
-                  Clean, mess-free foam-jet servicing, copper line installations, inverter PCB repair, and noise reduction for bedrooms and living rooms.
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {TENANT.pageContent.residentialDesc}
                 </p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[#A1AAB8] pt-1">
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[var(--text-secondary)] pt-1">
                   {residentialTypes.map((t, i) => (
                     <span key={t.id}>
                       {t.name}
@@ -296,14 +281,14 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/ac-deep-cleaning/"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3B82F6] hover:text-[#22D3EE] transition-colors pt-2"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] transition-colors pt-2"
               >
                 Explore Home AC Care <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#171D29] border border-white/8 overflow-hidden flex flex-col">
+          <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 overflow-hidden flex flex-col">
             <div className="relative h-56 w-full">
               <Image
                 src="/images/commercial-hvac-system.jpg"
@@ -317,15 +302,15 @@ export default async function HomePage() {
             </div>
             <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
+                <div className="flex items-center gap-2 text-xs font-medium text-[var(--accent-secondary)]">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
                   <span>Commercial HVAC</span>
                 </div>
                 <h3 className="text-xl font-bold text-white">Office, Clinic &amp; Retail HVAC</h3>
-                <p className="text-sm text-[#A1AAB8] leading-relaxed">
-                  Preventive AMC plans, VRF/VRV diagnostics, AHU balancing, and after-hours servicing for offices, showrooms, hospitals, and hospitality spaces.
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {TENANT.pageContent.commercialDesc}
                 </p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[#A1AAB8] pt-1">
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[var(--text-secondary)] pt-1">
                   {commercialTypes.map((t, i) => (
                     <span key={t.id}>
                       {t.name}
@@ -336,7 +321,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/ac-amc/"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3B82F6] hover:text-[#22D3EE] transition-colors pt-2"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] transition-colors pt-2"
               >
                 View Commercial AMC Plans <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
@@ -350,23 +335,23 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">How Our Service Works</h2>
-            <p className="text-sm sm:text-base text-[#A1AAB8]">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
               Four transparent steps from service request to verified cooling performance.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { step: '01', title: 'Book Online or Call', desc: 'Select your city, AC type, and preferred 2-hour slot via web form, phone, or WhatsApp.' },
+              { step: '01', title: 'Book Online or Call', desc: TENANT.pageContent.howItWorksStep1Desc },
               { step: '02', title: 'Diagnostic Inspection', desc: 'A background-verified technician checks electrical draw, airflow, and refrigerant pressure.' },
               { step: '03', title: 'Approve Clear Quote', desc: 'Review itemized labor and spare part charges before any repair or gas recharge begins.' },
               { step: '04', title: 'Test & Warranty Sign-Off', desc: 'We log supply-air cooling temperature and issue a 30–90 day workmanship warranty.' },
             ].map((item) => (
-              <div key={item.step} className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-3">
-                <span className="font-mono text-sm font-semibold text-[#22D3EE] tabular-nums">
+              <div key={item.step} className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-3">
+                <span className="font-mono text-sm font-semibold text-[var(--accent-secondary)] tabular-nums">
                   {item.step}.
                 </span>
                 <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                <p className="text-sm text-[#A1AAB8] leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -374,18 +359,18 @@ export default async function HomePage() {
       </section>
 
       {/* 13. Service Locations */}
-      <section className="py-16 bg-[#121722] border-b border-white/8">
+      <section className="py-16 bg-[var(--bg-secondary)] border-b border-white/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                Service Locations Across 12 Major Cities
+                {TENANT.pageContent.serviceAreasH2}
               </h2>
-              <p className="text-sm sm:text-base text-[#A1AAB8]">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
                 Local technician coverage with dedicated city and locality landing pages.
               </p>
             </div>
-            <Link href="/service-areas/" className="text-sm font-medium text-[#22D3EE] hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <Link href="/service-areas/" className="text-sm font-medium text-[var(--accent-secondary)] hover:text-white transition-colors whitespace-nowrap shrink-0">
               View All Localities
             </Link>
           </div>
@@ -407,14 +392,14 @@ export default async function HomePage() {
                   companyId={company.id}
                   eventName="location_click"
                   elementName={loc.city}
-                  className="rounded-xl bg-[#171D29] border border-white/8 hover:border-[#3B82F6]/60 p-5 space-y-2 transition-colors"
+                  className="rounded-xl bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 p-5 space-y-2 transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-base font-semibold text-white">{loc.city}</h3>
-                    <MapPin className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                    <MapPin className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                   </div>
-                  <p className="text-xs text-[#7D8796]">{loc.state} · PIN {loc.pinCode}</p>
-                  <p className="text-xs text-[#A1AAB8] line-clamp-2">{loc.serviceCoverage}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{loc.state} · PIN {loc.pinCode}</p>
+                  <p className="text-xs text-[var(--text-secondary)] line-clamp-2">{loc.serviceCoverage}</p>
                 </TrackedLink>
               );
             })}
@@ -428,26 +413,26 @@ export default async function HomePage() {
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-2">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">Verified Customer Reviews</h2>
-              <p className="text-sm sm:text-base text-[#A1AAB8]">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
                 Feedback recorded after completed residential and commercial visits.
               </p>
             </div>
-            <Link href="/reviews/" className="text-sm font-medium text-[#22D3EE] hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <Link href="/reviews/" className="text-sm font-medium text-[var(--accent-secondary)] hover:text-white transition-colors whitespace-nowrap shrink-0">
               All Reviews
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {reviews.map((rev) => (
-              <div key={rev.id} className="rounded-xl bg-[#171D29] border border-white/8 p-6 flex flex-col justify-between gap-5">
+              <div key={rev.id} className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 flex flex-col justify-between gap-5">
                 <div className="space-y-3">
                   <div className="flex items-center gap-1 text-amber-400" aria-label={`${rev.rating} out of 5 stars`}>
                     {Array.from({ length: rev.rating }).map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-amber-400" aria-hidden="true" />
                     ))}
                   </div>
-                  <p className="text-sm text-[#E2E8F0] leading-relaxed">&ldquo;{rev.quote}&rdquo;</p>
+                  <p className="text-sm text-[var(--text-primary)] leading-relaxed">&ldquo;{rev.quote}&rdquo;</p>
                 </div>
-                <div className="pt-4 border-t border-white/8 text-xs text-[#A1AAB8]">
+                <div className="pt-4 border-t border-white/8 text-xs text-[var(--text-secondary)]">
                   <p className="font-semibold text-white">{rev.customerName}</p>
                   <p className="mt-0.5">
                     {rev.customerRole} · {rev.city} · {rev.serviceName}
@@ -460,11 +445,11 @@ export default async function HomePage() {
       </section>
 
       {/* 15. FAQs */}
-      <section className="py-16 bg-[#121722] border-b border-white/8">
+      <section className="py-16 bg-[var(--bg-secondary)] border-b border-white/8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-2 text-center">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">Frequently Asked Questions</h2>
-            <p className="text-sm sm:text-base text-[#A1AAB8]">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
               Clear answers on diagnostics, refrigerant charging, warranty, and scheduling.
             </p>
           </div>
@@ -479,7 +464,7 @@ export default async function HomePage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Schedule an AC Technician Visit
             </h2>
-            <p className="text-sm sm:text-base text-[#A1AAB8]">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
               Submit your AC brand, city, and problem details for prompt confirmation by {company.name}.
             </p>
           </div>

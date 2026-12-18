@@ -952,7 +952,7 @@ export function SeoCmsSection({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <Input
-                placeholder="City Name (e.g. Kanpur) *"
+                placeholder="City Name (e.g. Lucknow) *"
                 value={newCityName}
                 onChange={(e) => setNewCityName(e.target.value)}
                 required

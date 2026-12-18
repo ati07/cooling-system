@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { readStore } from '@/db';
 import { resolvePublicCompany } from '@/lib/company-resolver';
+import { TENANT } from '@/config/tenant.config';
 import { PublicShell } from '@/components/public/PublicShell';
 
 export const dynamic = 'force-dynamic';
@@ -24,14 +25,14 @@ export default async function ServicesDirectoryPage() {
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[#121722]">
+      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
-          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Service Catalog</p>
+          <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Service Catalog</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white text-balance">
-            Air Conditioner Services &amp; Supported System Types
+            {TENANT.pageContent.servicesPageH1}
           </h1>
-          <p className="text-base text-[#A1AAB8] max-w-2xl">
-            Complete diagnostic, installation, and preventive maintenance workflows for residential and commercial air conditioning units.
+          <p className="text-base text-[var(--text-secondary)] max-w-2xl">
+            {TENANT.pageContent.servicesPageSubtext}
           </p>
         </div>
       </section>
@@ -43,18 +44,18 @@ export default async function ServicesDirectoryPage() {
             return (
               <div
                 key={svc.id}
-                className="rounded-xl bg-[#171D29] border border-white/8 p-6 flex flex-col justify-between gap-5"
+                className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
-                  <p className="font-mono text-xs text-[#7D8796] tabular-nums">
+                  <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}. {svc.category === 'commercial' ? 'Commercial' : 'Residential'} · {svc.estimatedDuration}
                   </p>
                   <h2 className="text-lg font-semibold text-white">{svc.name}</h2>
-                  <p className="text-sm text-[#A1AAB8] leading-relaxed">{svc.fullDescription}</p>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{svc.fullDescription}</p>
                   <ul className="space-y-1.5 pt-2">
                     {svc.checklist.slice(0, 3).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-[#CBD5E1]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -67,7 +68,7 @@ export default async function ServicesDirectoryPage() {
                   </span>
                   <Link
                     href={`/${routeSlug}/`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3B82F6] hover:text-[#22D3EE] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] transition-colors"
                   >
                     <span>View Service</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -79,17 +80,17 @@ export default async function ServicesDirectoryPage() {
         </div>
       </section>
 
-      <section className="py-14 bg-[#121722]">
+      <section className="py-14 bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <h2 className="text-2xl font-bold text-white">Supported AC Categories</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {acTypes.map((t) => (
-              <div key={t.id} className="rounded-xl bg-[#171D29] border border-white/8 p-5 space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#22D3EE]">
+              <div key={t.id} className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-5 space-y-2">
+                <div className="flex items-center justify-between text-xs text-[var(--accent-secondary)]">
                   <span>{t.category === 'commercial' ? 'Commercial HVAC' : 'Residential AC'}</span>
                 </div>
                 <h3 className="text-base font-semibold text-white">{t.name}</h3>
-                <p className="text-xs text-[#A1AAB8] leading-relaxed">{t.description}</p>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{t.description}</p>
               </div>
             ))}
           </div>

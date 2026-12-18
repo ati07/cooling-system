@@ -398,6 +398,31 @@ export interface AuditLogRecord {
   createdAt: string;
 }
 
+export type ServiceJobStatus = 'Pending' | 'In Progress' | 'Completed' | 'Cancelled';
+export type ServiceJobPaymentStatus = 'unpaid' | 'partial' | 'paid';
+
+export interface ServiceJobRecord {
+  id: string;
+  companyId: string;
+  jobCode: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  customerAddress: string;
+  acBrand: string;
+  acModel: string;
+  issueDescription: string;
+  servicePerformed: string;
+  technicianName: string;
+  chargeAmountInr: number;
+  paymentStatus: ServiceJobPaymentStatus;
+  jobDate: string;
+  status: ServiceJobStatus;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface ReportScheduleRecord {
   id: string;
   companyId: string;
@@ -431,4 +456,5 @@ export interface PlatformDataset {
   users: UserRecord[];
   auditLogs: AuditLogRecord[];
   reportSchedules: ReportScheduleRecord[];
+  serviceJobs: ServiceJobRecord[];
 }

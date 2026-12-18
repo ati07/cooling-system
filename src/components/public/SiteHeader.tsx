@@ -14,67 +14,48 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
   )}`;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090B10]/90 backdrop-blur-md border-b border-white/8">
+    <header className="sticky top-0 z-40 bg-[var(--bg-primary)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element wordmark */}
+        {/* Zone 1: Wordmark */}
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+          className="text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
           {company.name}
         </Link>
 
-        {/* Zone 2: Concise single-line nav links */}
+        {/* Zone 2: Nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#A1AAB8]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]"
         >
-          <Link
-            href="/services/"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
+          <Link href="/services/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
             Services
           </Link>
-          <Link
-            href="/service-areas/"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
+          <Link href="/service-areas/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
             Service Areas
           </Link>
-          <Link
-            href="/reviews/"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
+          <Link href="/reviews/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
             Reviews
           </Link>
-          <Link
-            href="/blog/"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
+          <Link href="/blog/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
             Blog
           </Link>
-          <Link
-            href="/contact/"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
+          <Link href="/contact/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
             Contact
           </Link>
         </nav>
 
-        {/* Zone 3: Contact & Primary CTA */}
+        {/* Zone 3: Contact & CTA */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href={telHref}
             onClick={() =>
-              trackClientEvent({
-                companyId: company.id,
-                eventName: 'phone_click',
-                elementName: 'Header Call Button',
-              })
+              trackClientEvent({ companyId: company.id, eventName: 'phone_click', elementName: 'Header Call Button' })
             }
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-white/12 bg-[#121722] text-xs font-medium text-white hover:border-[#3B82F6] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors whitespace-nowrap shrink-0"
           >
-            <Phone className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <Phone className="w-3.5 h-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
             <span className="tabular-nums">{company.primaryPhone}</span>
           </a>
           <a
@@ -82,11 +63,7 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
-              trackClientEvent({
-                companyId: company.id,
-                eventName: 'whatsapp_click',
-                elementName: 'Header WhatsApp Button',
-              })
+              trackClientEvent({ companyId: company.id, eventName: 'whatsapp_click', elementName: 'Header WhatsApp Button' })
             }
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-emerald-600/90 hover:bg-emerald-600 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
           >
@@ -96,13 +73,9 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
           <Link
             href="/book-service/"
             onClick={() =>
-              trackClientEvent({
-                companyId: company.id,
-                eventName: 'booking_cta',
-                elementName: 'Header Book Service',
-              })
+              trackClientEvent({ companyId: company.id, eventName: 'booking_cta', elementName: 'Header Book Service' })
             }
-            className="inline-flex items-center h-9 px-4 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center h-9 px-4 rounded-lg bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-dk)] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
           >
             Book Service
           </Link>
@@ -114,37 +87,38 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 text-white hover:bg-white/5"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-white/5"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/8 bg-[#121722] px-4 py-4 space-y-3">
+        <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-4 space-y-3">
           <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2 text-sm">
-            <Link href="/services/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              Services
-            </Link>
-            <Link href="/service-areas/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              Service Areas
-            </Link>
-            <Link href="/about/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              About Us
-            </Link>
-            <Link href="/faq/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              FAQs
-            </Link>
-            <Link href="/reviews/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              Reviews
-            </Link>
-            <Link href="/blog/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              Blog
-            </Link>
-            <Link href="/contact/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg hover:bg-white/5 text-[#A1AAB8] hover:text-white">
-              Contact
-            </Link>
-            <Link href="/book-service/" onClick={() => setMobileOpen(false)} className="py-2 px-3 rounded-lg bg-[#3B82F6] text-white font-medium text-center">
+            {[
+              { href: '/services/', label: 'Services' },
+              { href: '/service-areas/', label: 'Service Areas' },
+              { href: '/about/', label: 'About Us' },
+              { href: '/faq/', label: 'FAQs' },
+              { href: '/reviews/', label: 'Reviews' },
+              { href: '/blog/', label: 'Blog' },
+              { href: '/contact/', label: 'Contact' },
+            ].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMobileOpen(false)}
+                className="py-2 px-3 rounded-lg hover:bg-white/5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                {label}
+              </Link>
+            ))}
+            <Link
+              href="/book-service/"
+              onClick={() => setMobileOpen(false)}
+              className="py-2 px-3 rounded-lg bg-[var(--accent-primary)] text-white font-medium text-center"
+            >
               Book Service
             </Link>
           </nav>

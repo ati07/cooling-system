@@ -11,7 +11,7 @@ export function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-white/8 rounded-xl bg-[#171D29] border border-white/8">
+    <div className="divide-y divide-white/8 rounded-xl bg-[var(--bg-card)] border border-white/8">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -24,14 +24,14 @@ export function FaqAccordion({
             >
               <span className="text-sm sm:text-base font-medium text-white">{item.question}</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#A1AAB8] shrink-0 transition-transform duration-150 ${
-                  isOpen ? 'rotate-180 text-[#22D3EE]' : ''
+                className={`w-4 h-4 text-[var(--text-secondary)] shrink-0 transition-transform duration-150 ${
+                  isOpen ? 'rotate-180 text-[var(--accent-secondary)]' : ''
                 }`}
                 aria-hidden="true"
               />
             </button>
             {isOpen && (
-              <div className="pb-5 pr-8 text-sm text-[#A1AAB8] leading-relaxed">
+              <div className="pb-5 pr-8 text-sm text-[var(--text-secondary)] leading-relaxed">
                 {item.answer}
               </div>
             )}

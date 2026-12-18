@@ -31,11 +31,11 @@ export default async function BookServicePage({
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[#121722]">
+      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-3">
-          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Online Scheduling</p>
+          <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Online Scheduling</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white">Book AC Service</h1>
-          <p className="text-base text-[#A1AAB8]">
+          <p className="text-base text-[var(--text-secondary)]">
             Choose your service, AC brand, and city slot. Receive an instant booking reference and WhatsApp confirmation option.
           </p>
         </div>

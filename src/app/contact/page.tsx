@@ -30,11 +30,11 @@ export default async function ContactPage() {
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[#121722]">
+      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
-          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Dispatch Desk</p>
+          <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Dispatch Desk</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white">Contact Us</h1>
-          <p className="text-base text-[#A1AAB8] max-w-2xl">
+          <p className="text-base text-[var(--text-secondary)] max-w-2xl">
             Reach our regional service coordinators by phone, WhatsApp, email, or online request form.
           </p>
         </div>
@@ -43,12 +43,12 @@ export default async function ContactPage() {
       <section className="py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-4">
+            <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-4">
               <h2 className="text-lg font-semibold text-white">Direct Channels</h2>
-              <div className="space-y-3 text-sm text-[#A1AAB8]">
+              <div className="space-y-3 text-sm text-[var(--text-secondary)]">
                 <p className="flex items-center gap-3 text-white tabular-nums">
-                  <Phone className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
-                  <a href={`tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`} className="hover:text-[#22D3EE]">
+                  <Phone className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <a href={`tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`} className="hover:text-[var(--accent-secondary)]">
                     {company.primaryPhone}
                   </a>
                 </p>
@@ -59,19 +59,19 @@ export default async function ContactPage() {
                   </a>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                   <a href={`mailto:${company.email}`} className="hover:text-white">
                     {company.email}
                   </a>
                 </p>
                 <p className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-1" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[var(--accent-secondary)] shrink-0 mt-1" aria-hidden="true" />
                   <span>
                     {company.address}, {company.city}, {company.state} {company.pinCode}
                   </span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                   <span>{company.operatingHours}</span>
                 </p>
               </div>

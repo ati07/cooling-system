@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { readStore } from '@/db';
 import { resolvePublicCompany } from '@/lib/company-resolver';
+import { TENANT } from '@/config/tenant.config';
 import { PublicShell } from '@/components/public/PublicShell';
 
 export const dynamic = 'force-dynamic';
@@ -24,12 +25,12 @@ export default async function BlogIndexPage() {
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[#121722]">
+      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
-          <p className="text-xs font-medium text-[#22D3EE]">{company.name} · Knowledge Base</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white">AC Care &amp; Troubleshooting Guides</h1>
-          <p className="text-base text-[#A1AAB8] max-w-2xl">
-            Technically reviewed guides covering servicing intervals, split vs window systems, inverter PCB care, and energy optimization.
+          <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Knowledge Base</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white">{TENANT.pageContent.blogPageH1}</h1>
+          <p className="text-base text-[var(--text-secondary)] max-w-2xl">
+            {TENANT.pageContent.blogPageSubtext}
           </p>
         </div>
       </section>
@@ -40,10 +41,10 @@ export default async function BlogIndexPage() {
             <Link
               key={post.id}
               href={`/blog/${post.slug}/`}
-              className="group rounded-xl bg-[#171D29] border border-white/8 hover:border-[#3B82F6]/60 overflow-hidden flex flex-col justify-between transition-colors"
+              className="group rounded-xl bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 overflow-hidden flex flex-col justify-between transition-colors"
             >
               <div>
-                <div className="relative h-44 w-full bg-[#121722]">
+                <div className="relative h-44 w-full bg-[var(--bg-secondary)]">
                   <Image
                     src={post.featuredImage || '/images/service-deep-cleaning.jpg'}
                     alt={post.title}
@@ -53,20 +54,20 @@ export default async function BlogIndexPage() {
                   />
                 </div>
                 <div className="p-6 space-y-2.5">
-                  <p className="text-xs text-[#7D8796]">
+                  <p className="text-xs text-[var(--text-muted)]">
                     {post.category} · {post.readingMinutes} min read
                   </p>
-                  <h2 className="text-lg font-semibold text-white group-hover:text-[#22D3EE] transition-colors">
+                  <h2 className="text-lg font-semibold text-white group-hover:text-[var(--accent-secondary)] transition-colors">
                     {post.title}
                   </h2>
-                  <p className="text-sm text-[#A1AAB8] leading-relaxed line-clamp-3">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
                     {post.excerpt}
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-5 pt-3 border-t border-white/8 flex items-center justify-between text-xs text-[#A1AAB8]">
+              <div className="px-6 pb-5 pt-3 border-t border-white/8 flex items-center justify-between text-xs text-[var(--text-secondary)]">
                 <span>By {post.authorName}</span>
-                <span className="inline-flex items-center gap-1 text-[#3B82F6]">
+                <span className="inline-flex items-center gap-1 text-[var(--accent-primary)]">
                   Read Guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </div>

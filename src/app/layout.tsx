@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { TENANT, getAccentColors } from '@/config/tenant.config';
 import './globals.css';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -24,37 +25,43 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000'),
+  metadataBase: new URL(TENANT.siteUrl),
   title: {
-    default: 'ClimaGrid — Professional AC Repair, Service & Installation',
+    default: `${TENANT.companyName} — Professional AC Repair, Service & Installation in ${TENANT.city}`,
     template: '%s',
   },
-  description:
-    'Multi-city air conditioner repair, installation, deep cleaning, gas refilling, and AMC services for residential and commercial HVAC systems.',
+  description: TENANT.description,
   openGraph: {
-    title: 'ClimaGrid — Professional AC Repair, Service & Installation',
-    description:
-      'Multi-city air conditioner repair, installation, deep cleaning, gas refilling, and AMC services for residential and commercial HVAC systems.',
+    title: `${TENANT.companyName} — AC Repair & Service in ${TENANT.city}`,
+    description: TENANT.description,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ClimaGrid — Professional AC Repair, Service & Installation',
-    description:
-      'Multi-city air conditioner repair, installation, deep cleaning, gas refilling, and AMC services.',
+    title: `${TENANT.companyName} — AC Repair & Service in ${TENANT.city}`,
+    description: TENANT.tagline,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const { primary, secondary } = getAccentColors();
+
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${dmSans.variable} ${jetbrains.variable} dark`}
+      data-theme={TENANT.theme}
+      className={`${jakarta.variable} ${dmSans.variable} ${jetbrains.variable}`}
     >
+      {/* Inject tenant accent overrides as CSS variables at runtime */}
+      <style>{`
+        :root {
+          --accent-primary: ${primary};
+          --accent-secondary: ${secondary};
+        }
+      `}</style>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#090B10] text-white antialiased selection:bg-[#3B82F6]/30 selection:text-white"
+        className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-primary)]/30 selection:text-[var(--text-primary)]"
       >
         {children}
       </body>

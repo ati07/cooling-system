@@ -46,6 +46,7 @@ import type {
   SearchConsoleMetricRecord,
   SeoKeywordRecord,
   SeoPageRecord,
+  ServiceJobRecord,
   ServiceRecord,
   VisitorSessionRecord,
 } from '@/lib/types';
@@ -61,6 +62,7 @@ import { SeoCmsSection } from './SeoCmsSection';
 import { SeoKeywordManager } from './SeoKeywordManager';
 import { SearchConsoleSection } from './SearchConsoleSection';
 import { CommsSystemSection, type SafeUserItem } from './CommsSystemSection';
+import { ServiceJobsSection } from './ServiceJobsSection';
 import { GMP_QUOTA_EXCEEDED_EVENT, installGmpQuotaListeners } from '@/lib/gmp-quota';
 
 export type AdminTabKey =
@@ -79,6 +81,7 @@ export type AdminTabKey =
   | 'blog'
   | 'faqs'
   | 'leads'
+  | 'service-jobs'
   | 'communications'
   | 'users'
   | 'system';
@@ -114,6 +117,7 @@ interface OverviewPayload {
   emailNotifications: EmailNotificationRecord[];
   notificationTemplates: NotificationTemplateRecord[];
   reportSchedules: ReportScheduleRecord[];
+  serviceJobs: ServiceJobRecord[];
   users: SafeUserItem[];
   auditLogs: AuditLogRecord[];
 }
@@ -151,7 +155,10 @@ const NAV_GROUPS: Array<{
   },
   {
     title: 'Customer Management',
-    items: [{ key: 'leads', label: 'Leads & CRM', icon: Users }],
+    items: [
+      { key: 'leads', label: 'Leads & CRM', icon: Users },
+      { key: 'service-jobs', label: 'Service Jobs', icon: Wrench },
+    ],
   },
   {
     title: 'Communication & System',
@@ -549,6 +556,14 @@ export function AdminWorkspace({
                   companies={data.companies}
                   effectiveCompanyId={data.effectiveCompanyId}
                   onLeadUpdated={fetchOverview}
+                />
+              )}
+
+              {activeTab === 'service-jobs' && (
+                <ServiceJobsSection
+                  jobs={data.serviceJobs}
+                  companyId={data.effectiveCompanyId === 'all' ? (data.companies[0]?.id ?? '') : data.effectiveCompanyId}
+                  onChanged={fetchOverview}
                 />
               )}
 

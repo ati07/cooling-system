@@ -1,10 +1,13 @@
 import { readStore } from '@/db';
+import { TENANT } from '@/config/tenant.config';
 import type { CompanyRecord } from '@/lib/types';
 
 export async function resolvePublicCompany(): Promise<{ company: CompanyRecord }> {
   const store = await readStore();
-  const activeCompanies = store.companies.filter((c) => c.isActive);
   const company =
-    activeCompanies.find((c) => c.isDefault) || activeCompanies[0] || store.companies[0];
+    store.companies.find((c) => c.id === TENANT.companyId && c.isActive) ||
+    store.companies.find((c) => c.isDefault && c.isActive) ||
+    store.companies.find((c) => c.isActive) ||
+    store.companies[0];
   return { company };
 }

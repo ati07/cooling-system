@@ -103,19 +103,19 @@ export function BookingForm({
 
   if (submittedResult) {
     return (
-      <div className="rounded-xl bg-[#171D29] border border-emerald-500/30 p-6 sm:p-8 space-y-5">
+      <div className="rounded-xl bg-[var(--bg-card)] border border-emerald-500/30 p-6 sm:p-8 space-y-5">
         <div className="flex items-start gap-3">
           <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <h3 className="text-lg font-semibold text-white">Service Request Confirmed</h3>
-            <p className="text-sm text-[#A1AAB8] mt-1">
+            <p className="text-sm text-[var(--text-secondary)] mt-1">
               Thank you, {submittedResult.customerName}. Your inquiry has been logged for {company.name}.
             </p>
           </div>
         </div>
-        <div className="rounded-lg bg-[#121722] border border-white/8 p-4 flex items-center justify-between gap-4">
-          <span className="text-xs text-[#A1AAB8]">Reference ID</span>
-          <span className="font-mono text-sm font-semibold text-[#22D3EE] tabular-nums">
+        <div className="rounded-lg bg-[var(--bg-secondary)] border border-white/8 p-4 flex items-center justify-between gap-4">
+          <span className="text-xs text-[var(--text-secondary)]">Reference ID</span>
+          <span className="font-mono text-sm font-semibold text-[var(--accent-secondary)] tabular-nums">
             {submittedResult.leadCode}
           </span>
         </div>
@@ -141,7 +141,7 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-xl bg-[#171D29] border border-white/10 p-6 sm:p-8 space-y-5"
+      className="rounded-xl bg-[var(--bg-card)] border border-white/10 p-6 sm:p-8 space-y-5"
     >
       <input type="hidden" {...register('companyId')} />
       <input type="hidden" {...register('source')} />
@@ -151,7 +151,7 @@ export function BookingForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="bf-name" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-name" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Customer Name *
           </label>
           <Input id="bf-name" placeholder="e.g. Rajesh Verma" {...register('customerName')} />
@@ -161,7 +161,7 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-phone" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-phone" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Mobile Number *
           </label>
           <Input id="bf-phone" type="tel" placeholder="+91 98390 19280" {...register('phone')} />
@@ -171,14 +171,14 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-whatsapp" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-whatsapp" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             WhatsApp Number
           </label>
           <Input id="bf-whatsapp" type="tel" placeholder="Same as mobile if blank" {...register('whatsapp')} />
         </div>
 
         <div>
-          <label htmlFor="bf-email" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-email" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Email Address
           </label>
           <Input id="bf-email" type="email" placeholder="you@example.com" {...register('email')} />
@@ -188,7 +188,7 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-city" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-city" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             City *
           </label>
           <Select id="bf-city" {...register('city')}>
@@ -205,13 +205,13 @@ export function BookingForm({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="bf-locality" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+            <label htmlFor="bf-locality" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               Locality
             </label>
             <Input id="bf-locality" placeholder="e.g. Gomti Nagar" {...register('locality')} />
           </div>
           <div>
-            <label htmlFor="bf-pin" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+            <label htmlFor="bf-pin" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               PIN Code
             </label>
             <Input id="bf-pin" placeholder="226010" {...register('pinCode')} />
@@ -222,7 +222,7 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-service" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-service" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Service Required *
           </label>
           <Select id="bf-service" {...register('requestedService')}>
@@ -236,7 +236,7 @@ export function BookingForm({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="bf-brand" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+            <label htmlFor="bf-brand" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               AC Brand
             </label>
             <Select id="bf-brand" {...register('acBrand')}>
@@ -249,7 +249,7 @@ export function BookingForm({
             </Select>
           </div>
           <div>
-            <label htmlFor="bf-type" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+            <label htmlFor="bf-type" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               AC Type
             </label>
             <Select id="bf-type" {...register('acType')}>
@@ -263,14 +263,14 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-date" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-date" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Preferred Date
           </label>
           <Input id="bf-date" type="date" {...register('preferredDate')} />
         </div>
 
         <div>
-          <label htmlFor="bf-time" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+          <label htmlFor="bf-time" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Preferred Time Slot
           </label>
           <Select id="bf-time" {...register('preferredTime')}>
@@ -283,7 +283,7 @@ export function BookingForm({
       </div>
 
       <div>
-        <label htmlFor="bf-problem" className="block text-xs font-medium text-[#A1AAB8] mb-1.5">
+        <label htmlFor="bf-problem" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
           Problem Description
         </label>
         <Textarea
@@ -298,9 +298,9 @@ export function BookingForm({
         <div className="max-w-xs">
           <label
             htmlFor="bf-captcha"
-            className="flex items-center gap-1.5 text-xs font-medium text-[#A1AAB8] mb-1.5"
+            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] mb-1.5"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
             <span>Security Check: What is {challenge.a} + {challenge.b}? *</span>
           </label>
           <Input

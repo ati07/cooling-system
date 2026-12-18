@@ -204,9 +204,9 @@ export default async function FlatSeoOrServicePage({
         <JsonLdScript schemas={schemas} />
 
         {/* Breadcrumbs + Hero */}
-        <section className="py-12 lg:py-16 border-b border-white/8 bg-[#121722]">
+        <section className="py-12 lg:py-16 border-b border-white/8 bg-[var(--bg-secondary)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#A1AAB8]">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               <Link href="/service-areas/" className="hover:text-white transition-colors">Service Areas</Link>
@@ -216,7 +216,7 @@ export default async function FlatSeoOrServicePage({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-7 space-y-6 flex flex-col justify-center">
-                <p className="text-xs font-medium text-[#22D3EE]">
+                <p className="text-xs font-medium text-[var(--accent-secondary)]">
                   {company.name}
                   {linkedLocality ? ` · ${linkedLocality.name} (${linkedLocality.pinCode})` : ''}
                   {linkedLocation ? ` · ${linkedLocation.city}, ${linkedLocation.state}` : ''}
@@ -225,7 +225,7 @@ export default async function FlatSeoOrServicePage({
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight text-balance">
                   {seoPage.h1}
                 </h1>
-                <p className="text-base text-[#A1AAB8] leading-relaxed">{seoPage.summary}</p>
+                <p className="text-base text-[var(--text-secondary)] leading-relaxed">{seoPage.summary}</p>
                 <HeroCtaRow company={company} pageUrl={`/${seoPage.slug}/`} />
               </div>
 
@@ -253,16 +253,16 @@ export default async function FlatSeoOrServicePage({
               </div>
 
               {linkedLocation && (
-                <div className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-3">
+                <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <MapPin className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                    <MapPin className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                     <span>
                       {linkedLocality
                         ? `${linkedLocality.name}, ${linkedLocation.city} Dispatch Info`
                         : `${linkedLocation.city} Coverage Areas`}
                     </span>
                   </div>
-                  <p className="text-sm text-[#A1AAB8] leading-relaxed">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                     {linkedLocality
                       ? `${linkedLocality.description} Also serving nearby zones across ${linkedLocation.serviceCoverage}.`
                       : linkedLocation.serviceCoverage}
@@ -271,21 +271,21 @@ export default async function FlatSeoOrServicePage({
               )}
 
               {linkedBrand && (
-                <div className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-3">
+                <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <ShieldCheck className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                    <ShieldCheck className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                     <span>Common {linkedBrand.name} AC Issues Resolved</span>
                   </div>
                   <ul className="space-y-2">
                     {linkedBrand.commonProblems.map((prob) => (
                       <li key={prob} className="flex items-start gap-2 text-sm text-[#CBD5E1]">
-                        <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{prob}</span>
                       </li>
                     ))}
                   </ul>
                   {!linkedBrand.officialAuthorized && (
-                    <p className="text-xs text-[#7D8796] pt-2">
+                    <p className="text-xs text-[var(--text-muted)] pt-2">
                       Independent multi-brand service disclosure: {company.name} is not an OEM-authorized manufacturer center unless explicitly noted.
                     </p>
                   )}
@@ -305,7 +305,7 @@ export default async function FlatSeoOrServicePage({
               {(relatedBrandPages.length > 0 || relatedLocalityPages.length > 0) && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
                   {relatedBrandPages.length > 0 && (
-                    <div className="rounded-xl bg-[#171D29] border border-white/8 p-5 space-y-3">
+                    <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-5 space-y-3">
                       <h3 className="text-sm font-semibold text-white">
                         Brand AC Service in {linkedLocation?.city || company.city}
                       </h3>
@@ -314,7 +314,7 @@ export default async function FlatSeoOrServicePage({
                           <Link
                             key={bp.id}
                             href={`/${bp.slug}/`}
-                            className="flex items-center justify-between text-xs text-[#A1AAB8] hover:text-[#22D3EE] transition-colors"
+                            className="flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] transition-colors"
                           >
                             <span className="truncate">{bp.h1}</span>
                             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -325,7 +325,7 @@ export default async function FlatSeoOrServicePage({
                   )}
 
                   {relatedLocalityPages.length > 0 && (
-                    <div className="rounded-xl bg-[#171D29] border border-white/8 p-5 space-y-3">
+                    <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-5 space-y-3">
                       <h3 className="text-sm font-semibold text-white">
                         Localities Served in {linkedLocation?.city || company.city}
                       </h3>
@@ -334,7 +334,7 @@ export default async function FlatSeoOrServicePage({
                           <Link
                             key={lp.id}
                             href={`/${lp.slug}/`}
-                            className="flex items-center justify-between text-xs text-[#A1AAB8] hover:text-[#22D3EE] transition-colors"
+                            className="flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] transition-colors"
                           >
                             <span className="truncate">{lp.h1}</span>
                             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -362,7 +362,7 @@ export default async function FlatSeoOrServicePage({
                 />
 
                 {relatedServicePages.length > 0 && (
-                  <div className="rounded-xl bg-[#171D29] border border-white/8 p-5 space-y-3">
+                  <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-5 space-y-3">
                     <h3 className="text-sm font-semibold text-white">
                       Related AC Services in {linkedLocation?.city || company.city}
                     </h3>
@@ -371,7 +371,7 @@ export default async function FlatSeoOrServicePage({
                         <Link
                           key={rp.id}
                           href={`/${rp.slug}/`}
-                          className="flex items-center justify-between text-xs text-[#A1AAB8] hover:text-[#22D3EE] transition-colors"
+                          className="flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] transition-colors"
                         >
                           <span className="truncate">{rp.h1}</span>
                           <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -408,9 +408,9 @@ export default async function FlatSeoOrServicePage({
       <PublicShell company={company}>
         <JsonLdScript schemas={schemas} />
 
-        <section className="py-12 lg:py-16 border-b border-white/8 bg-[#121722]">
+        <section className="py-12 lg:py-16 border-b border-white/8 bg-[var(--bg-secondary)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#A1AAB8]">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               <Link href="/services/" className="hover:text-white transition-colors">Services</Link>
@@ -420,13 +420,13 @@ export default async function FlatSeoOrServicePage({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-7 space-y-6 flex flex-col justify-center">
-                <p className="text-xs font-medium text-[#22D3EE]">
+                <p className="text-xs font-medium text-[var(--accent-secondary)]">
                   {company.name} · {service.estimatedDuration} · {service.warrantyText}
                 </p>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white text-balance">
                   {service.name}
                 </h1>
-                <p className="text-base text-[#A1AAB8] leading-relaxed">{service.fullDescription}</p>
+                <p className="text-base text-[var(--text-secondary)] leading-relaxed">{service.fullDescription}</p>
                 <div className="flex items-center gap-4 text-sm">
                   <span className="font-mono font-semibold text-white tabular-nums">
                     {service.startingPriceInr ? `Starting ₹${service.startingPriceInr}` : 'Custom Inspection Quote'}
@@ -454,10 +454,10 @@ export default async function FlatSeoOrServicePage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 space-y-6">
               <h2 className="text-2xl font-bold text-white">Inspection &amp; Service Checklist</h2>
-              <div className="rounded-xl bg-[#171D29] border border-white/8 p-6 space-y-3">
+              <div className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-3">
                 {service.checklist.map((item) => (
                   <div key={item} className="flex items-start gap-3 text-sm text-[#CBD5E1]">
-                    <CheckCircle2 className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-secondary)] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}

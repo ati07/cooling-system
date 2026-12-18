@@ -33,6 +33,7 @@ if (!DB_URL) {
 const MIGRATIONS = [
   'drizzle/0001_initial.sql',
   'drizzle/0002_seo_keywords_and_gsc.sql',
+  'drizzle/0003_service_jobs.sql',
 ];
 
 /** Split a SQL file into individual statements */

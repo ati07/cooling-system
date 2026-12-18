@@ -31,6 +31,9 @@ import type {
   UserRecord,
   AuditLogRecord,
   ReportScheduleRecord,
+  ServiceJobRecord,
+  ServiceJobStatus,
+  ServiceJobPaymentStatus,
   PageStatus,
   SearchIntent,
   LeadSource,
@@ -104,6 +107,7 @@ async function loadFromDb(): Promise<PlatformDataset> {
     userRoleRows,
     roleRows,
     gscRows,
+    serviceJobRows,
   ] = await Promise.all([
     db.select().from(schema.companies),
     db.select().from(schema.companyDomains),
@@ -128,6 +132,7 @@ async function loadFromDb(): Promise<PlatformDataset> {
     db.select().from(schema.userCompanyRoles),
     db.select().from(schema.roles),
     db.select().from(schema.searchConsoleMetrics),
+    db.select().from(schema.serviceJobs),
   ]);
 
   // Index helpers
@@ -461,6 +466,28 @@ async function loadFromDb(): Promise<PlatformDataset> {
     syncedAt: ts(g.syncedAt),
   }));
 
+  const serviceJobs: ServiceJobRecord[] = serviceJobRows.map((j) => ({
+    id: j.id,
+    companyId: j.companyId,
+    jobCode: j.jobCode,
+    customerName: j.customerName,
+    customerPhone: j.customerPhone,
+    customerEmail: str(j.customerEmail),
+    customerAddress: j.customerAddress,
+    acBrand: str(j.acBrand),
+    acModel: str(j.acModel),
+    issueDescription: j.issueDescription,
+    servicePerformed: str(j.servicePerformed),
+    technicianName: str(j.technicianName),
+    chargeAmountInr: j.chargeAmountInr,
+    paymentStatus: (j.paymentStatus ?? 'unpaid') as ServiceJobPaymentStatus,
+    jobDate: j.jobDate,
+    status: j.status as ServiceJobStatus,
+    notes: str(j.notes),
+    createdAt: ts(j.createdAt),
+    updatedAt: ts(j.updatedAt),
+  }));
+
   return {
     companies,
     acTypes,
@@ -483,6 +510,7 @@ async function loadFromDb(): Promise<PlatformDataset> {
     users,
     auditLogs,
     reportSchedules,
+    serviceJobs,
   };
 }
 
@@ -1094,6 +1122,57 @@ async function persistMutations(before: PlatformDataset, after: PlatformDataset)
   }
   if (deletedSchedIds.length) {
     tasks.push(db.delete(schema.reportSchedules).where(inArray(schema.reportSchedules.id, deletedSchedIds)));
+  }
+
+  // ── Service Jobs ───────────────────────────────────────────────────────────
+  const { upserted: jobUpserts, deletedIds: deletedJobIds } = diffIds(before.serviceJobs, after.serviceJobs);
+  for (const j of jobUpserts) {
+    tasks.push(
+      db
+        .insert(schema.serviceJobs)
+        .values({
+          id: j.id,
+          companyId: j.companyId,
+          jobCode: j.jobCode,
+          customerName: j.customerName,
+          customerPhone: j.customerPhone,
+          customerEmail: j.customerEmail,
+          customerAddress: j.customerAddress,
+          acBrand: j.acBrand,
+          acModel: j.acModel,
+          issueDescription: j.issueDescription,
+          servicePerformed: j.servicePerformed,
+          technicianName: j.technicianName,
+          chargeAmountInr: j.chargeAmountInr,
+          paymentStatus: j.paymentStatus,
+          jobDate: j.jobDate,
+          status: j.status,
+          notes: j.notes,
+        })
+        .onConflictDoUpdate({
+          target: schema.serviceJobs.id,
+          set: {
+            customerName: j.customerName,
+            customerPhone: j.customerPhone,
+            customerEmail: j.customerEmail,
+            customerAddress: j.customerAddress,
+            acBrand: j.acBrand,
+            acModel: j.acModel,
+            issueDescription: j.issueDescription,
+            servicePerformed: j.servicePerformed,
+            technicianName: j.technicianName,
+            chargeAmountInr: j.chargeAmountInr,
+            paymentStatus: j.paymentStatus,
+            jobDate: j.jobDate,
+            status: j.status,
+            notes: j.notes,
+            updatedAt: new Date(),
+          },
+        })
+    );
+  }
+  if (deletedJobIds.length) {
+    tasks.push(db.delete(schema.serviceJobs).where(inArray(schema.serviceJobs.id, deletedJobIds)));
   }
 
   await Promise.all(tasks);

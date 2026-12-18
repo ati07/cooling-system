@@ -3,26 +3,62 @@
 @plugin "@tailwindcss/typography";
 
 @layer base {
-  :root {
-    --bg-primary: #090B10;
-    --bg-secondary: #121722;
-    --bg-card: #171D29;
-    --accent-primary: #3B82F6;
-    --accent-secondary: #22D3EE;
-    --text-primary: #FFFFFF;
-    --text-secondary: #A1AAB8;
-    --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* ── dark-blue theme (default) ─────────────────────────────────────────── */
+  :root,
+  [data-theme="dark-blue"] {
+    --bg-primary:        #090B10;
+    --bg-secondary:      #121722;
+    --bg-card:           #171D29;
+    --accent-primary:    #3B82F6;
+    --accent-primary-dk: #2563EB;
+    --accent-secondary:  #22D3EE;
+    --text-primary:      #FFFFFF;
+    --text-secondary:    #A1AAB8;
+    --text-muted:        #7D8796;
+    --border-subtle:     rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
+
+  /* ── dark-orange theme ──────────────────────────────────────────────────── */
+  [data-theme="dark-orange"] {
+    --bg-primary:        #0C0A07;
+    --bg-secondary:      #161108;
+    --bg-card:           #1E1710;
+    --accent-primary:    #F97316;
+    --accent-primary-dk: #EA580C;
+    --accent-secondary:  #FBBF24;
+    --text-primary:      #FFFFFF;
+    --text-secondary:    #B8A99A;
+    --text-muted:        #8A7B70;
+    --border-subtle:     rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
+
+  /* ── light-clean theme ──────────────────────────────────────────────────── */
+  [data-theme="light-clean"] {
+    --bg-primary:        #F8FAFC;
+    --bg-secondary:      #FFFFFF;
+    --bg-card:           #FFFFFF;
+    --accent-primary:    #2563EB;
+    --accent-primary-dk: #1D4ED8;
+    --accent-secondary:  #0891B2;
+    --text-primary:      #0F172A;
+    --text-secondary:    #475569;
+    --text-muted:        #94A3B8;
+    --border-subtle:     rgba(0, 0, 0, 0.08);
+    color-scheme: light;
   }
 
   html {
-    background-color: #090B10;
-    color: #FFFFFF;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #090B10;
-    color: #FFFFFF;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     letter-spacing: 0.01em;
     overflow-x: hidden;
@@ -38,9 +74,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;

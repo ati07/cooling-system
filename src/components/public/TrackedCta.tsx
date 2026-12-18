@@ -29,7 +29,7 @@ export function HeroCtaRow({
             pageUrl,
           })
         }
-        className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-dk)] text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
       >
         <CalendarCheck className="w-4 h-4" aria-hidden="true" />
         <span>Book Service</span>
@@ -44,9 +44,9 @@ export function HeroCtaRow({
             pageUrl,
           })
         }
-        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[#171D29] hover:bg-[#1E2636] border border-white/12 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[var(--bg-card)] hover:bg-[#1E2636] border border-white/12 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
       >
-        <Phone className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+        <Phone className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
         <span className="tabular-nums">Call {company.primaryPhone}</span>
       </a>
       <a

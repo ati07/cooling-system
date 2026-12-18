@@ -124,5 +124,6 @@ export async function GET(req: NextRequest) {
     auditLogs: store.auditLogs
       .filter((a) => !a.companyId || effectiveCompanyId === 'all' || a.companyId === effectiveCompanyId)
       .slice(0, 100),
+    serviceJobs: filterByTenant(store.serviceJobs),
   });
 }

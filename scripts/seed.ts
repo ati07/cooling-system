@@ -11,6 +11,7 @@ import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import * as schema from '../src/db/schema';
 import { buildInitialDataset } from '../src/db/seed-data';
+import { TENANT } from '../src/config/tenant.config';
 
 // ── Load .env from project root ───────────────────────────────────────────────
 try {
@@ -38,7 +39,7 @@ if (!DB_URL) {
   process.exit(1);
 }
 
-const COOLCRAFT_ID = '11111111-1111-4111-8111-111111111101';
+const COOLCRAFT_ID = TENANT.companyId;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function chunk<T>(arr: T[], size: number): T[][] {
@@ -71,10 +72,10 @@ async function main() {
   const data = buildInitialDataset();
 
   const company = data.companies.find((c) => c.id === COOLCRAFT_ID);
-  if (!company) throw new Error('CoolCraft company not found in seed data');
+  if (!company) throw new Error(`Tenant company (${COOLCRAFT_ID}) not found in seed data`);
 
   const maskedUrl = DB_URL!.replace(/:[^:@]+@/, ':***@');
-  console.log('\n🌱  ClimaGrid — Seeding CoolCraft Air Systems');
+  console.log(`\n🌱  Seeding ${company.name} — ${company.city}`);
   console.log(`    DB: ${maskedUrl}\n`);
 
   // 1 ── Company ───────────────────────────────────────────────────────────────
