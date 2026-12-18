@@ -4,50 +4,76 @@
 
 @layer base {
 
-  /* ── dark-blue theme (default) ─────────────────────────────────────────── */
+  /* ── light-clean theme (default) ────────────────────────────────────────── */
   :root,
-  [data-theme="dark-blue"] {
+  [data-theme="light-clean"],
+  [data-theme="light"] {
+    --bg-primary:        #F8FAFC;
+    --bg-secondary:      #FFFFFF;
+    --bg-card:           #FFFFFF;
+    --bg-card-hover:     #F1F5F9;
+    --bg-input:          #FFFFFF;
+    --accent-primary:    #6D28D9;
+    --accent-primary-dk: #5B21B6;
+    --accent-secondary:  #7C3AED;
+    --text-primary:      #0F172A;
+    --text-secondary:    #475569;
+    --text-muted:        #64748B;
+    --border-subtle:     rgba(15, 23, 42, 0.09);
+    --border-strong:     rgba(15, 23, 42, 0.16);
+    --surface-hover:     rgba(15, 23, 42, 0.045);
+    --card-shadow:       0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    --status-emerald:    #047857;
+    --status-emerald-hv: #065F46;
+    --status-danger:     #DC2626;
+    color-scheme: light;
+  }
+
+  /* ── dark-blue theme (dark mode toggle target & admin console) ──────────── */
+  [data-theme="dark-blue"],
+  [data-theme="dark"] {
     --bg-primary:        #090B10;
     --bg-secondary:      #121722;
     --bg-card:           #171D29;
-    --accent-primary:    #3B82F6;
-    --accent-primary-dk: #2563EB;
-    --accent-secondary:  #22D3EE;
+    --bg-card-hover:     #1E2636;
+    --bg-input:          #121722;
+    --accent-primary:    #7C3AED;
+    --accent-primary-dk: #6D28D9;
+    --accent-secondary:  #A78BFA;
     --text-primary:      #FFFFFF;
     --text-secondary:    #A1AAB8;
     --text-muted:        #7D8796;
-    --border-subtle:     rgba(255, 255, 255, 0.08);
+    --border-subtle:     rgba(255, 255, 255, 0.09);
+    --border-strong:     rgba(255, 255, 255, 0.16);
+    --surface-hover:     rgba(255, 255, 255, 0.06);
+    --card-shadow:       none;
+    --status-emerald:    #34D399;
+    --status-emerald-hv: #6EE7B7;
+    --status-danger:     #F87171;
     color-scheme: dark;
   }
 
-  /* ── dark-orange theme ──────────────────────────────────────────────────── */
+  /* ── dark-orange theme (optional preset) ────────────────────────────────── */
   [data-theme="dark-orange"] {
     --bg-primary:        #0C0A07;
     --bg-secondary:      #161108;
     --bg-card:           #1E1710;
+    --bg-card-hover:     #281F15;
+    --bg-input:          #161108;
     --accent-primary:    #F97316;
     --accent-primary-dk: #EA580C;
     --accent-secondary:  #FBBF24;
     --text-primary:      #FFFFFF;
     --text-secondary:    #B8A99A;
     --text-muted:        #8A7B70;
-    --border-subtle:     rgba(255, 255, 255, 0.08);
+    --border-subtle:     rgba(255, 255, 255, 0.09);
+    --border-strong:     rgba(255, 255, 255, 0.16);
+    --surface-hover:     rgba(255, 255, 255, 0.06);
+    --card-shadow:       none;
+    --status-emerald:    #34D399;
+    --status-emerald-hv: #6EE7B7;
+    --status-danger:     #F87171;
     color-scheme: dark;
-  }
-
-  /* ── light-clean theme ──────────────────────────────────────────────────── */
-  [data-theme="light-clean"] {
-    --bg-primary:        #F8FAFC;
-    --bg-secondary:      #FFFFFF;
-    --bg-card:           #FFFFFF;
-    --accent-primary:    #2563EB;
-    --accent-primary-dk: #1D4ED8;
-    --accent-secondary:  #0891B2;
-    --text-primary:      #0F172A;
-    --text-secondary:    #475569;
-    --text-muted:        #94A3B8;
-    --border-subtle:     rgba(0, 0, 0, 0.08);
-    color-scheme: light;
   }
 
   html {
@@ -62,6 +88,7 @@
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     letter-spacing: 0.01em;
     overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -81,6 +108,29 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+.theme-card {
+  box-shadow: var(--card-shadow);
+}
+
+.prose-theme {
+  color: var(--text-secondary);
+}
+.prose-theme :where(h1, h2, h3, h4, h5, h6, strong, b) {
+  color: var(--text-primary);
+}
+.prose-theme :where(a) {
+  color: var(--accent-secondary);
+}
+.prose-theme :where(p, li, td, th, blockquote) {
+  color: var(--text-secondary);
+}
+.prose-theme :where(hr, thead, tbody tr) {
+  border-color: var(--border-subtle);
+}
+.prose-theme :where(code) {
+  color: var(--text-primary);
 }
 
 .tabular-nums {

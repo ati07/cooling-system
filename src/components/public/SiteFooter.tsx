@@ -125,7 +125,7 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
                 onClick={() =>
                   trackClientEvent({ companyId: company.id, eventName: 'whatsapp_click', elementName: 'Footer WhatsApp Link' })
                 }
-                className="flex items-center gap-2.5 text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="flex items-center gap-2.5 text-sm text-[var(--status-emerald)] hover:opacity-80 transition-opacity"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp Dispatch</span>

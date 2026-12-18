@@ -75,7 +75,7 @@ export default async function BlogDetailPage({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           <Link
             href="/blog/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-secondary)] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to All Articles</span>
@@ -86,16 +86,16 @@ export default async function BlogDetailPage({
               {post.category} · {post.readingMinutes} min read · Updated{' '}
               {post.updatedAt.slice(0, 10)}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white text-balance">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] text-balance">
               {post.title}
             </h1>
             <p className="text-sm text-[var(--text-secondary)]">
-              Written by <span className="text-white">{post.authorName}</span> · Reviewed by{' '}
-              <span className="text-white">{post.reviewerName}</span>
+              Written by <span className="text-[var(--text-primary)]">{post.authorName}</span> · Reviewed by{' '}
+              <span className="text-[var(--text-primary)]">{post.reviewerName}</span>
             </p>
           </header>
 
-          <div className="relative h-64 sm:h-80 w-full rounded-xl overflow-hidden border border-white/10">
+          <div className="relative h-64 sm:h-80 w-full rounded-xl overflow-hidden border border-[var(--border-strong)]">
             <Image
               src={post.featuredImage || '/images/service-deep-cleaning.jpg'}
               alt={post.title}
@@ -107,12 +107,12 @@ export default async function BlogDetailPage({
             />
           </div>
 
-          <div className="prose prose-invert prose-slate max-w-none prose-headings:font-semibold prose-headings:text-white prose-a:text-[var(--accent-secondary)] prose-p:text-[#CBD5E1] prose-li:text-[#CBD5E1] prose-ul:list-disc prose-ul:pl-5 prose-strong:text-white">
+          <div className="prose prose-theme max-w-none prose-headings:font-semibold prose-headings:text-[var(--text-primary)] prose-a:text-[var(--accent-secondary)] prose-p:text-[var(--text-secondary)] prose-li:text-[var(--text-secondary)] prose-ul:list-disc prose-ul:pl-5 prose-strong:text-[var(--text-primary)]">
             <Markdown>{post.contentMarkdown}</Markdown>
           </div>
 
-          <div className="rounded-xl bg-[var(--bg-card)] border border-white/10 p-6 sm:p-8 space-y-4">
-            <h2 className="text-xl font-bold text-white">Need an On-Site HVAC Check?</h2>
+          <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-6 sm:p-8 space-y-4">
+            <h2 className="text-xl font-bold text-[var(--text-primary)]">Need an On-Site HVAC Check?</h2>
             <p className="text-sm text-[var(--text-secondary)]">
               Book a technician visit or speak directly with {company.name} dispatch in {company.city}.
             </p>
@@ -120,17 +120,17 @@ export default async function BlogDetailPage({
           </div>
 
           {related.length > 0 && (
-            <section className="pt-8 border-t border-white/8 space-y-5">
-              <h2 className="text-xl font-bold text-white">Related Guides</h2>
+            <section className="pt-8 border-t border-[var(--border-subtle)] space-y-5">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">Related Guides</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {related.map((r) => (
                   <Link
                     key={r.id}
                     href={`/blog/${r.slug}/`}
-                    className="rounded-xl bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 p-4 space-y-2 transition-colors"
+                    className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card hover:border-[var(--accent-primary)]/60 p-4 space-y-2 transition-colors"
                   >
                     <p className="text-xs text-[var(--text-muted)]">{r.category}</p>
-                    <h3 className="text-sm font-semibold text-white">{r.title}</h3>
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">{r.title}</h3>
                   </Link>
                 ))}
               </div>

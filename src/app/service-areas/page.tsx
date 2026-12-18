@@ -26,26 +26,26 @@ export default async function ServiceAreasPage() {
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
+      <section className="py-14 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
           <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Lucknow Coverage</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white">{TENANT.pageContent.serviceAreasPageH1}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">{TENANT.pageContent.serviceAreasPageH1}</h1>
           <p className="text-base text-[var(--text-secondary)] max-w-2xl">
             {TENANT.pageContent.serviceAreasPageSubtext}
           </p>
         </div>
       </section>
 
-      <section className="py-14 border-b border-white/8">
+      <section className="py-14 border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {locations.map((loc) => {
             const locLocalities = localities.filter((a) => a.locationId === loc.id);
             const locPages = seoPages.filter((p) => p.locationId === loc.id);
             return (
-              <div key={loc.id} id={loc.slug} className="rounded-xl bg-[var(--bg-card)] border border-white/8 p-6 space-y-4">
+              <div key={loc.id} id={loc.slug} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card p-6 space-y-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-semibold text-white">{loc.city}</h2>
+                    <h2 className="text-lg font-semibold text-[var(--text-primary)]">{loc.city}</h2>
                     <p className="text-xs text-[var(--text-muted)]">{loc.state} · PIN {loc.pinCode}</p>
                   </div>
                   <MapPin className="w-4 h-4 text-[var(--accent-secondary)] shrink-0 mt-1" aria-hidden="true" />
@@ -53,8 +53,8 @@ export default async function ServiceAreasPage() {
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{loc.serviceCoverage}</p>
 
                 {locLocalities.length > 0 && (
-                  <div className="pt-2 border-t border-white/8 text-xs text-[var(--text-secondary)] space-y-1.5">
-                    <span className="text-white font-medium block">Served Localities:</span>
+                  <div className="pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] space-y-1.5">
+                    <span className="text-[var(--text-primary)] font-medium block">Served Localities:</span>
                     <div className="flex flex-wrap gap-1.5">
                       {locLocalities.map((a) => {
                         const areaPage = seoPages.find((p) => p.localityId === a.id);
@@ -62,14 +62,14 @@ export default async function ServiceAreasPage() {
                           <Link
                             key={a.id}
                             href={`/${areaPage.slug}/`}
-                            className="px-2 py-1 rounded bg-[var(--bg-secondary)] border border-white/10 text-[#CBD5E1] hover:border-[var(--accent-primary)] hover:text-white transition-colors"
+                            className="px-2 py-1 rounded bg-[var(--bg-secondary)] border border-[var(--border-strong)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition-colors"
                           >
                             {a.name} ({a.pinCode})
                           </Link>
                         ) : (
                           <span
                             key={a.id}
-                            className="px-2 py-1 rounded bg-[var(--bg-secondary)] border border-white/6 text-[var(--text-secondary)]"
+                            className="px-2 py-1 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
                           >
                             {a.name} ({a.pinCode})
                           </span>
@@ -80,7 +80,7 @@ export default async function ServiceAreasPage() {
                 )}
 
                 {locPages.length > 0 && (
-                  <div className="pt-2 border-t border-white/8 space-y-1.5">
+                  <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
                     <p className="text-[11px] font-medium text-[var(--text-muted)]">
                       Service &amp; Brand Pages ({locPages.length})
                     </p>

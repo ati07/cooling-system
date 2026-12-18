@@ -113,9 +113,9 @@ export function AnalyticsTracker({ companyId }: { companyId: string }) {
     <div
       role="region"
       aria-label="Analytics consent"
-      className="fixed bottom-16 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 md:max-w-sm rounded-xl bg-[#121722]/95 backdrop-blur border border-white/15 p-4 shadow-2xl"
+      className="fixed bottom-16 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 md:max-w-sm rounded-xl bg-[var(--bg-card)]/95 backdrop-blur border border-[var(--border-strong)] p-4 shadow-xl"
     >
-      <p className="text-xs text-[#A1AAB8] leading-relaxed">
+      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
         We use privacy-safe first-party analytics to measure service page quality and response times. No payment or private input data is recorded.
       </p>
       <div className="mt-3 flex items-center gap-2">
@@ -125,7 +125,7 @@ export function AnalyticsTracker({ companyId }: { companyId: string }) {
             window.localStorage.setItem(CONSENT_KEY, 'accepted');
             setConsentState('accepted');
           }}
-          className="px-3 py-1.5 rounded-lg bg-[#3B82F6] text-white text-xs font-medium hover:bg-[#2563EB] transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-white text-xs font-medium hover:bg-[var(--accent-primary-dk)] transition-colors cursor-pointer"
         >
           Allow Analytics
         </button>
@@ -135,7 +135,7 @@ export function AnalyticsTracker({ companyId }: { companyId: string }) {
             window.localStorage.setItem(CONSENT_KEY, 'declined');
             setConsentState('declined');
           }}
-          className="px-3 py-1.5 rounded-lg bg-[#171D29] text-[#A1AAB8] border border-white/10 text-xs hover:text-white transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-strong)] text-xs hover:text-[var(--text-primary)] transition-colors cursor-pointer"
         >
           Opt Out
         </button>

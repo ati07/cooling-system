@@ -42,5 +42,9 @@ export default async function AdminCatchAllPage({
   const googleMapsApiKey =
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || process.env.VITE_GOOGLE_MAPS_API_KEY || '';
 
-  return <AdminWorkspace initialSection={initialSection} googleMapsApiKey={googleMapsApiKey} />;
+  return (
+    <div data-theme="dark-blue">
+      <AdminWorkspace initialSection={initialSection} googleMapsApiKey={googleMapsApiKey} />
+    </div>
+  );
 }

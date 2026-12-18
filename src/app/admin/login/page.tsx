@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-white flex flex-col items-center justify-center p-4">
+    <div data-theme="dark-blue" className="min-h-screen bg-[#090B10] text-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md space-y-6">
         <Link
           href="/"

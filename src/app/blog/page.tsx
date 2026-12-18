@@ -25,10 +25,10 @@ export default async function BlogIndexPage() {
 
   return (
     <PublicShell company={company}>
-      <section className="py-14 border-b border-white/8 bg-[var(--bg-secondary)]">
+      <section className="py-14 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
           <p className="text-xs font-medium text-[var(--accent-secondary)]">{company.name} · Knowledge Base</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white">{TENANT.pageContent.blogPageH1}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">{TENANT.pageContent.blogPageH1}</h1>
           <p className="text-base text-[var(--text-secondary)] max-w-2xl">
             {TENANT.pageContent.blogPageSubtext}
           </p>
@@ -41,7 +41,7 @@ export default async function BlogIndexPage() {
             <Link
               key={post.id}
               href={`/blog/${post.slug}/`}
-              className="group rounded-xl bg-[var(--bg-card)] border border-white/8 hover:border-[var(--accent-primary)]/60 overflow-hidden flex flex-col justify-between transition-colors"
+              className="group rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card hover:border-[var(--accent-primary)]/60 overflow-hidden flex flex-col justify-between transition-colors"
             >
               <div>
                 <div className="relative h-44 w-full bg-[var(--bg-secondary)]">
@@ -57,7 +57,7 @@ export default async function BlogIndexPage() {
                   <p className="text-xs text-[var(--text-muted)]">
                     {post.category} · {post.readingMinutes} min read
                   </p>
-                  <h2 className="text-lg font-semibold text-white group-hover:text-[var(--accent-secondary)] transition-colors">
+                  <h2 className="text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-secondary)] transition-colors">
                     {post.title}
                   </h2>
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
@@ -65,7 +65,7 @@ export default async function BlogIndexPage() {
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-5 pt-3 border-t border-white/8 flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <div className="px-6 pb-5 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
                 <span>By {post.authorName}</span>
                 <span className="inline-flex items-center gap-1 text-[var(--accent-primary)]">
                   Read Guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

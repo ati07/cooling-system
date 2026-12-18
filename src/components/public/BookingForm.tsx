@@ -105,15 +105,15 @@ export function BookingForm({
     return (
       <div className="rounded-xl bg-[var(--bg-card)] border border-emerald-500/30 p-6 sm:p-8 space-y-5">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="w-6 h-6 text-[var(--status-emerald)] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-lg font-semibold text-white">Service Request Confirmed</h3>
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">Service Request Confirmed</h3>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
               Thank you, {submittedResult.customerName}. Your inquiry has been logged for {company.name}.
             </p>
           </div>
         </div>
-        <div className="rounded-lg bg-[var(--bg-secondary)] border border-white/8 p-4 flex items-center justify-between gap-4">
+        <div className="rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] p-4 flex items-center justify-between gap-4">
           <span className="text-xs text-[var(--text-secondary)]">Reference ID</span>
           <span className="font-mono text-sm font-semibold text-[var(--accent-secondary)] tabular-nums">
             {submittedResult.leadCode}
@@ -141,7 +141,7 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-xl bg-[var(--bg-card)] border border-white/10 p-6 sm:p-8 space-y-5"
+      className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] p-6 sm:p-8 space-y-5 theme-card"
     >
       <input type="hidden" {...register('companyId')} />
       <input type="hidden" {...register('source')} />
@@ -156,7 +156,7 @@ export function BookingForm({
           </label>
           <Input id="bf-name" placeholder="e.g. Rajesh Verma" {...register('customerName')} />
           {errors.customerName && (
-            <p className="text-xs text-red-400 mt-1">{errors.customerName.message}</p>
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.customerName.message}</p>
           )}
         </div>
 
@@ -164,9 +164,9 @@ export function BookingForm({
           <label htmlFor="bf-phone" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Mobile Number *
           </label>
-          <Input id="bf-phone" type="tel" placeholder="+91 98390 19280" {...register('phone')} />
+          <Input id="bf-phone" type="tel" placeholder="+91 98204 83120" {...register('phone')} />
           {errors.phone && (
-            <p className="text-xs text-red-400 mt-1">{errors.phone.message}</p>
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.phone.message}</p>
           )}
         </div>
 
@@ -208,15 +208,15 @@ export function BookingForm({
             <label htmlFor="bf-locality" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               Locality
             </label>
-            <Input id="bf-locality" placeholder="e.g. Gomti Nagar" {...register('locality')} />
+            <Input id="bf-locality" placeholder="e.g. Andheri West" {...register('locality')} />
           </div>
           <div>
             <label htmlFor="bf-pin" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
               PIN Code
             </label>
-            <Input id="bf-pin" placeholder="226010" {...register('pinCode')} />
+            <Input id="bf-pin" placeholder="400053" {...register('pinCode')} />
             {errors.pinCode && (
-              <p className="text-xs text-red-400 mt-1">{errors.pinCode.message}</p>
+              <p className="text-xs text-[var(--status-danger)] mt-1">{errors.pinCode.message}</p>
             )}
           </div>
         </div>
@@ -294,7 +294,7 @@ export function BookingForm({
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t border-white/8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
         <div className="max-w-xs">
           <label
             htmlFor="bf-captcha"
@@ -310,7 +310,7 @@ export function BookingForm({
             {...register('captchaChallengeAnswer')}
           />
           {errors.captchaChallengeAnswer && (
-            <p className="text-xs text-red-400 mt-1">{errors.captchaChallengeAnswer.message}</p>
+            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.captchaChallengeAnswer.message}</p>
           )}
         </div>
 
@@ -327,7 +327,7 @@ export function BookingForm({
       </div>
 
       {submitError && (
-        <p role="alert" className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+        <p role="alert" className="text-xs text-[var(--status-danger)] bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
           {submitError}
         </p>
       )}

@@ -44,7 +44,7 @@ export function HeroCtaRow({
             pageUrl,
           })
         }
-        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[var(--bg-card)] hover:bg-[#1E2636] border border-white/12 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0 theme-card"
       >
         <Phone className="w-4 h-4 text-[var(--accent-secondary)]" aria-hidden="true" />
         <span className="tabular-nums">Call {company.primaryPhone}</span>

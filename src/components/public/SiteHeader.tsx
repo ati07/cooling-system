@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, Phone, MessageCircle, X } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
+import { ThemeToggle } from './ThemeToggle';
 
 export function SiteHeader({ company }: { company: CompanyRecord }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,8 +47,9 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
           </Link>
         </nav>
 
-        {/* Zone 3: Contact & CTA */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Zone 3: Contact, Theme Toggle & CTA */}
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <ThemeToggle />
           <a
             href={telHref}
             onClick={() =>
@@ -81,16 +83,19 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-white/5"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <ThemeToggle className="md:hidden" />
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -109,7 +114,7 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
                 key={href}
                 href={href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-white/5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="py-2 px-3 rounded-lg hover:bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {label}
               </Link>

@@ -11,7 +11,7 @@ export function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-white/8 rounded-xl bg-[var(--bg-card)] border border-white/8">
+    <div className="divide-y divide-[var(--border-subtle)] rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -22,7 +22,7 @@ export function FaqAccordion({
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="text-sm sm:text-base font-medium text-white">{item.question}</span>
+              <span className="text-sm sm:text-base font-medium text-[var(--text-primary)]">{item.question}</span>
               <ChevronDown
                 className={`w-4 h-4 text-[var(--text-secondary)] shrink-0 transition-transform duration-150 ${
                   isOpen ? 'rotate-180 text-[var(--accent-secondary)]' : ''

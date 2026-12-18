@@ -3,17 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
   {
     variants: {
       variant: {
-        primary: 'bg-[#3B82F6] text-white hover:bg-[#2563EB] shadow-sm',
+        primary: 'bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-dk)] shadow-sm',
         cyan: 'bg-[#22D3EE] text-[#090B10] font-semibold hover:bg-[#06B6D4]',
         success: 'bg-emerald-600 text-white hover:bg-emerald-500',
-        secondary: 'bg-[#171D29] text-white border border-white/10 hover:bg-[#1E2636]',
-        ghost: 'text-[#A1AAB8] hover:text-white hover:bg-white/5',
+        secondary: 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)]',
+        ghost: 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]',
         danger: 'bg-red-600/90 text-white hover:bg-red-600',
-        outline: 'border border-white/15 bg-transparent text-white hover:bg-white/5',
+        outline: 'border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--surface-hover)]',
       },
       size: {
         sm: 'h-9 px-3 text-xs',
@@ -51,7 +51,7 @@ export function SurfaceCard({
   return (
     <div
       className={cn(
-        'rounded-xl bg-[#171D29] border border-white/8 text-white',
+        'rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] theme-card',
         className
       )}
       {...props}
@@ -68,7 +68,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      'w-full h-10 rounded-lg bg-[#121722] border border-white/10 px-3.5 text-sm text-white placeholder:text-[#6B7688] focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-colors',
+      'w-full h-10 rounded-lg bg-[var(--bg-input)] border border-[var(--border-strong)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-colors',
       className
     )}
     {...props}
@@ -83,7 +83,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'w-full h-10 rounded-lg bg-[#121722] border border-white/10 px-3 text-sm text-white focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-colors',
+      'w-full h-10 rounded-lg bg-[var(--bg-input)] border border-[var(--border-strong)] px-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-colors',
       className
     )}
     {...props}
@@ -100,7 +100,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      'w-full rounded-lg bg-[#121722] border border-white/10 p-3.5 text-sm text-white placeholder:text-[#6B7688] focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-colors',
+      'w-full rounded-lg bg-[var(--bg-input)] border border-[var(--border-strong)] p-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-colors',
       className
     )}
     {...props}
