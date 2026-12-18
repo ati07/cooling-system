@@ -60,7 +60,7 @@ export const TENANT = {
    *   dark-orange → orange/amber accents on warm-dark backgrounds
    *   light-clean → blue accents on white/light backgrounds
    */
-  theme: 'dark-blue' as TenantTheme,
+  theme: 'light-clean' as TenantTheme,
 
   /**
    * primaryColor / secondaryColor override the theme's default accent values.
