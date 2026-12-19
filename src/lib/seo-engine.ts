@@ -214,7 +214,12 @@ export function buildDynamicPageContent(params: {
     ? `Starting at ₹${service.startingPriceInr}`
     : 'Itemized inspection quote';
 
-  const seoTitle = `${h1} | ${company.name}`.slice(0, 68);
+  const shortBrand = company.name.split(/\s+/)[0];
+  const titleArea = locality ? locality.name : city;
+  const rawSeoTitle = `${brandPrefix}${svcName} Service Center in ${titleArea} | ${shortBrand}`;
+  const seoTitle = rawSeoTitle.length <= 60
+    ? rawSeoTitle
+    : `${brandPrefix}${svcName} Service Center in ${titleArea}`.slice(0, 60);
   const metaDescription = `Book ${brandPrefix}${svcName.toLowerCase()} in ${areaLabel}${
     locality?.pinCode ? ` (${locality.pinCode})` : ''
   } with ${company.name}. Verified HVAC technicians, upfront pricing, and warranty. Call ${company.primaryPhone}.`.slice(

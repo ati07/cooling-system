@@ -11,8 +11,8 @@ export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   const { company } = await resolvePublicCompany();
   return {
-    title: `About ${company.name} — Multi-Brand AC Repair & HVAC Specialists`,
-    description: company.description,
+    title: `About ${company.name} | AC Repair & HVAC in ${company.city}`,
+    description: `${company.name} — certified AC repair, foam-jet deep cleaning & R410A gas charging in ${company.city}. Upfront quotes. Call ${company.primaryPhone}.`,
     alternates: { canonical: '/about/' },
   };
 }

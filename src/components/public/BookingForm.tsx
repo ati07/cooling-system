@@ -107,7 +107,7 @@ export function BookingForm({
         <div className="flex items-start gap-3">
           <CheckCircle2 className="w-6 h-6 text-[var(--status-emerald)] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">Service Request Confirmed</h3>
+            <p className="text-lg font-semibold text-[var(--text-primary)]">Service Request Confirmed</p>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
               Thank you, {submittedResult.customerName}. Your inquiry has been logged for {company.name}.
             </p>

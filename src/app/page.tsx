@@ -26,7 +26,7 @@ export const revalidate = 3600;
 export async function generateMetadata() {
   return {
     alternates: { canonical: TENANT.siteUrl },
-    title: `${TENANT.companyName} — AC Repair, Service & Installation in ${TENANT.city}`,
+    title: `AC Repair & Service in ${TENANT.city} | ${TENANT.companyName}`,
     description: `${TENANT.companyName} provides same-day AC repair, deep cleaning, gas refill & installation across all Lucknow localities. Starting ₹349. Call ${TENANT.primaryPhone}.`,
   };
 }

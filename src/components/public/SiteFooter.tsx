@@ -16,7 +16,7 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[var(--border-subtle)]">
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-[var(--text-primary)]">{company.name}</h3>
+            <p className="text-lg font-bold text-[var(--text-primary)]">{company.name}</p>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{company.description}</p>
             <div className="space-y-2 text-xs text-[var(--text-secondary)]">
               <p className="flex items-start gap-2">
@@ -36,7 +36,7 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-4">Core AC Services</h4>
+            <p className="text-sm font-semibold text-[var(--text-primary)] mb-4">Core AC Services</p>
             <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
               {[
                 { href: '/ac-repair/', label: 'AC Repair' },
@@ -58,9 +58,9 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-4">
+            <p className="text-sm font-semibold text-[var(--text-primary)] mb-4">
               {company.city} Service Areas
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
               <li>
                 <Link
@@ -106,7 +106,7 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
           </div>
 
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-[var(--text-primary)]">Direct Contact</h4>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Direct Contact</p>
             <div className="space-y-2.5">
               <a
                 href={telHref}

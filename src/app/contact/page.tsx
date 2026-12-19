@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   const { company } = await resolvePublicCompany();
   return {
-    title: `Contact ${company.name} — Phone, WhatsApp & Service Inquiry`,
+    title: `Contact ${company.name} | Phone & WhatsApp in ${company.city}`,
     description: `Call ${company.primaryPhone}, chat on WhatsApp, or submit an AC service inquiry to ${company.name} in ${company.city}.`,
     alternates: { canonical: '/contact/' },
   };
