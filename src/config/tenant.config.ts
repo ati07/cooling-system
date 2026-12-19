@@ -50,8 +50,8 @@ export const TENANT = {
 
   // ── Domain & SEO ──────────────────────────────────────────────────────────
   /** Production domain(s). Used by DB seed and company resolver. */
-  domains: ['coolcraftair.in', 'www.coolcraftair.in', 'localhost'],
-  siteUrl: 'https://coolcraftair.in',
+  domains: ['cooling-system.vercel.app', 'localhost'],
+  siteUrl: 'https://cooling-system.vercel.app',
 
   // ── Local SEO & Schema signals ────────────────────────────────────────────
   /** Star rating for aggregateRating schema. Update as real GBP reviews grow. */
