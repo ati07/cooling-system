@@ -17,6 +17,7 @@ import { HeroCtaRow } from '@/components/public/TrackedCta';
 import { BookingForm } from '@/components/public/BookingForm';
 import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
+import { TENANT } from '@/config/tenant.config';
 
 export const revalidate = 3600;
 
@@ -36,7 +37,7 @@ export async function generateMetadata({
 
   const { company } = await resolvePublicCompany();
   const store = await readStore();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
 
   const seoPage = store.pages.find(
     (p) => p.companyId === company.id && p.slug === rawSlug && p.status === 'published'
@@ -109,7 +110,7 @@ export default async function FlatSeoOrServicePage({
   const mappedServiceSlug = SERVICE_ALIAS_MAP[rawSlug] || rawSlug;
   const { company } = await resolvePublicCompany();
   const store = await readStore();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
 
   // 1. Check 301 Redirects
   const redirectMatch = store.redirects.find(

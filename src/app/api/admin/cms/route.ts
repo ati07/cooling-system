@@ -18,6 +18,7 @@ import {
   validateSeoSlug,
 } from '@/lib/seo-engine';
 import { seoKeywordSchema, seoPageCreateSchema } from '@/lib/validation';
+import { TENANT } from '@/config/tenant.config';
 import type {
   SearchIntent,
   SeoKeywordRecord,
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
     }
 
     const nowIso = new Date().toISOString();
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
 
     if (entity === 'seo_page') {
       const store = await readStore();

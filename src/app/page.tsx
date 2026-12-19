@@ -50,7 +50,7 @@ export default async function HomePage() {
   const residentialTypes = acTypes.filter((t) => t.category === 'residential');
   const commercialTypes = acTypes.filter((t) => t.category === 'commercial');
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
   const schemas = buildPageJsonLd({
     siteUrl,
     company,

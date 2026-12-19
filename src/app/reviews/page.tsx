@@ -21,7 +21,7 @@ export default async function ReviewsPage() {
   const { company } = await resolvePublicCompany();
   const store = await readStore();
   const reviews = store.testimonials.filter((r) => r.companyId === company.id && r.isPublished);
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl).replace(/\/+$/, '');
 
   const avgRating = reviews.length > 0
     ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)

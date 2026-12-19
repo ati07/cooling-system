@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
+import { sql } from 'drizzle-orm';
 import * as schema from '../src/db/schema';
 import { buildInitialDataset } from '../src/db/seed-data';
 import { TENANT } from '../src/config/tenant.config';
@@ -309,7 +310,20 @@ async function main() {
           revisionNumber: p.revisionNumber,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.pages.id,
+        set: {
+          title: sql`excluded.title`,
+          h1: sql`excluded.h1`,
+          summary: sql`excluded.summary`,
+          bodyMarkdown: sql`excluded.body_markdown`,
+          aeoAnswers: sql`excluded.aeo_answers`,
+          status: sql`excluded.status`,
+          noindex: sql`excluded.noindex`,
+          revisionNumber: sql`excluded.revision_number`,
+          updatedAt: new Date(),
+        },
+      });
   });
 
   // 10 ── Page SEO ─────────────────────────────────────────────────────────────
@@ -335,7 +349,22 @@ async function main() {
           schemaTypes: p.schemaTypes,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.pageSeo.pageId,
+        set: {
+          seoTitle: sql`excluded.seo_title`,
+          metaDescription: sql`excluded.meta_description`,
+          focusKeyword: sql`excluded.focus_keyword`,
+          secondaryKeywords: sql`excluded.secondary_keywords`,
+          relatedKeywords: sql`excluded.related_keywords`,
+          searchIntent: sql`excluded.search_intent`,
+          canonicalUrl: sql`excluded.canonical_url`,
+          ogTitle: sql`excluded.og_title`,
+          ogDescription: sql`excluded.og_description`,
+          ogImage: sql`excluded.og_image`,
+          robotsDirective: sql`excluded.robots_directive`,
+        },
+      });
   });
 
   // 11 ── SEO keywords ─────────────────────────────────────────────────────────

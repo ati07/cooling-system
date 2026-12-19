@@ -45,7 +45,7 @@ export default async function AcRepairChargesLucknowPage() {
     .filter((s) => s.companyId === company.id && s.isPublished && s.startingPriceInr !== null)
     .sort((a, b) => (a.startingPriceInr ?? 0) - (b.startingPriceInr ?? 0));
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl).replace(/\/+$/, '');
 
   const priceListSchema = {
     '@context': 'https://schema.org',

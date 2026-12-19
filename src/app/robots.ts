@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { TENANT } from '@/config/tenant.config';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000').replace(
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl).replace(
     /\/+$/,
     ''
   );

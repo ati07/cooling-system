@@ -9,6 +9,7 @@ import { resolvePublicCompany } from '@/lib/company-resolver';
 import { PublicShell } from '@/components/public/PublicShell';
 import { HeroCtaRow } from '@/components/public/TrackedCta';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
+import { TENANT } from '@/config/tenant.config';
 
 export const revalidate = 3600;
 
@@ -55,7 +56,7 @@ export default async function BlogDetailPage({
     .filter((b) => b.companyId === company.id && b.status === 'published' && b.slug !== post.slug)
     .slice(0, 3);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',

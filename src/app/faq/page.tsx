@@ -5,6 +5,7 @@ import { buildPageJsonLd } from '@/lib/seo-engine';
 import { PublicShell } from '@/components/public/PublicShell';
 import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
+import { TENANT } from '@/config/tenant.config';
 
 export const revalidate = 3600;
 
@@ -21,7 +22,7 @@ export default async function FaqPage() {
   const { company } = await resolvePublicCompany();
   const store = await readStore();
   const faqs = store.faqs.filter((f) => f.companyId === company.id && f.isPublished);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'http://localhost:3000';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl;
   const schemas = buildPageJsonLd({
     siteUrl,
     company,
