@@ -72,8 +72,9 @@ export async function generateMetadata({
   );
   if (service) {
     const canonical = buildCanonicalUrl(siteUrl, rawSlug);
-    const title = `${service.name} Services — Same-Day Technicians | ${company.name}`;
-    const description = `${service.shortDescription} Book ${service.name} with ${company.name} across ${company.city} and nearby service centers.`;
+    const title = `${service.name} in ${company.city} | ${company.name}`.slice(0, 60);
+    const priceHint = service.startingPriceInr ? ` From ₹${service.startingPriceInr}.` : '';
+    const description = `${service.shortDescription} Book ${service.name} in ${company.city}.${priceHint} Call ${company.primaryPhone}.`.slice(0, 155);
     return {
       title,
       description,
