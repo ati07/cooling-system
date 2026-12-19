@@ -157,7 +157,7 @@ export interface SeoPageRecord {
   id: string;
   companyId: string;
   slug: string;
-  pageType: 'core' | 'service' | 'city_service' | 'brand_service_city' | 'locality_service';
+  pageType: 'core' | 'service' | 'city_service' | 'brand_service_city' | 'locality_service' | 'brand_locality';
   title: string;
   h1: string;
   summary: string;

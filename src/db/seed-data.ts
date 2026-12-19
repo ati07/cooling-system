@@ -327,14 +327,63 @@ function slugify(input: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-const BLOG_TOPICS = [
+const BLOG_TOPICS: Array<{
+  slug: string;
+  title: string;
+  category: string;
+  readingMinutes: number;
+  excerpt: string;
+  image: string;
+  content?: string;
+}> = [
   {
     slug: 'how-often-should-you-service-your-ac',
-    title: 'How Often Should You Service Your AC? Seasonal Schedule Explained',
+    title: 'How Often Should You Service Your AC in Lucknow? Seasonal Schedule Explained',
     category: 'Maintenance Guides',
     readingMinutes: 5,
-    excerpt: 'Learn why bi-annual wet servicing protects compressor life, cuts power bills by up to 15%, and prevents mid-summer breakdowns.',
+    excerpt: 'Lucknow\'s extreme summer heat and post-monsoon humidity make bi-annual AC servicing essential. Here\'s the right schedule to protect your compressor and cut electricity bills.',
     image: '/images/service-deep-cleaning.jpg',
+    content: `## How Often Should You Service Your AC in Lucknow?
+
+Lucknow's climate is particularly hard on air conditioners. Temperatures routinely cross 44°C in May–June, and the post-monsoon period (September–October) adds high humidity that promotes mold growth inside the indoor unit. This makes servicing frequency a genuinely important question — not a sales pitch.
+
+### The Short Answer: Twice a Year
+
+For residential split and window ACs in Lucknow, bi-annual servicing is the standard recommendation:
+
+1. **Pre-summer service (March–April)**: Before peak load season. This clears the evaporator coil of winter dust, flushes the drain line before monsoon flooding risk, and ensures the compressor is running at the correct refrigerant pressure.
+2. **Post-monsoon service (October–November)**: After 4+ months of continuous operation. The blower wheel accumulates biofilm during humid months; leaving it dirty over winter causes foul odors the following season.
+
+### What Happens When You Skip Servicing
+
+- **Clogged evaporator fins** reduce airflow by 20–40%, forcing the compressor to work harder. This translates to 15–25% higher electricity bills.
+- **Blocked drain pipes** cause indoor water dripping — a common complaint during July–August in Lucknow.
+- **Dirty condenser coils** (outdoor unit) raise discharge temperatures and can trip the compressor thermal overload protector on hot days.
+- **Mold and bacteria** in the indoor unit circulate through the room air. This matters especially in homes with young children or allergy-prone residents.
+
+### What a Proper Service Includes
+
+A genuine AC service is not just a filter wash. A thorough service by a qualified technician should cover:
+
+| Step | Purpose |
+|---|---|
+| Air filter and louver cleaning | Restore unrestricted airflow |
+| Evaporator coil foam wash | Remove mold and dust from fins |
+| Blower wheel sanitization | Eliminate biofilm and odor sources |
+| Condensate drain flush | Prevent indoor water leakage |
+| Outdoor condenser coil wash | Maintain heat rejection efficiency |
+| Refrigerant pressure check | Confirm no silent leak |
+| Electrical connections tighten | Prevent loose contact faults |
+
+### Foam-Jet Deep Cleaning vs Standard Service
+
+If your AC has not been serviced for over 12 months or is emitting musty odors, a standard service may not be sufficient. A **foam-jet deep cleaning** uses a waterproof jacket and high-pressure hydro-jet to reach deep into the cross-flow blower blades — areas a standard brush service cannot clean. Starting at ₹699 per unit.
+
+### Signs Your AC Needs Servicing Now
+
+Don't wait for the scheduled cycle if you notice: reduced airflow from the vents, musty or sour smell when the AC starts, water dripping from the indoor unit, or a noticeable rise in your monthly electricity bill.
+
+Call **CoolCraft Air Systems** on +91-9876543210 to schedule a service visit across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, and all major Lucknow localities.`,
   },
   {
     slug: 'split-ac-vs-window-ac',
@@ -346,11 +395,64 @@ const BLOG_TOPICS = [
   },
   {
     slug: 'signs-your-ac-needs-repair',
-    title: '7 Early Warning Signs Your AC Needs Immediate Professional Repair',
+    title: '7 Signs Your AC Needs Immediate Repair — Lucknow Tech Guide',
     category: 'Troubleshooting',
     readingMinutes: 4,
-    excerpt: 'From ice formation on copper lines to warm airflow and tripping MCBs, identify critical AC symptoms before compressor damage occurs.',
+    excerpt: 'From ice on copper lines to tripping MCBs, Lucknow technicians explain the 7 critical AC warning signs that need a professional before they cause compressor damage.',
     image: '/images/hero-ac-technician.jpg',
+    content: `## 7 Signs Your AC Needs Immediate Repair in Lucknow
+
+Lucknow's peak summer (April–June) is when AC faults go from inconvenient to expensive. A compressor replacement can cost ₹8,000–₹18,000, while catching a fault early often costs ₹349–₹1,500. Here are the 7 signs that mean you need a technician today — not next week.
+
+### 1. Warm Air Despite the AC Running
+
+If the AC is running but only blowing warm or mildly cool air, the most likely causes are:
+- **Low refrigerant pressure** from a copper line or valve leak
+- **Dirty evaporator coil** severely restricting heat exchange
+- **Faulty run capacitor** reducing compressor speed
+
+A simple suction pressure reading takes 10 minutes and identifies the root cause.
+
+### 2. Ice Forming on the Copper Lines or Indoor Unit
+
+Ice on the suction line or indoor unit indicates the evaporator is operating below the dew point — caused by very low refrigerant (from a leak), a heavily clogged filter, or a frozen drain blocking airflow. Running the AC in this state causes liquid refrigerant to return to the compressor, potentially damaging the valves.
+
+**Action**: Switch to fan-only mode, let ice melt for 30–60 minutes, then call a technician. Do not restart cooling mode until the fault is diagnosed.
+
+### 3. Water Dripping from the Indoor Unit
+
+Indoor water dripping is common in Lucknow during the monsoon months (July–August). The usual cause is a blocked condensate drain pipe due to algae or dust. It can also indicate a cracked drain tray or a frozen coil melting faster than the drain can carry.
+
+A pressurized drain flush takes 15 minutes and usually resolves it completely.
+
+### 4. MCB Tripping or Frequent Electrical Faults
+
+If your AC trips the MCB (miniature circuit breaker) repeatedly, it indicates an electrical fault: a shorted capacitor, compressor drawing excess current, or loose wiring causing ground fault. Continuing to reset and restart without fixing the root cause risks PCB and compressor damage.
+
+### 5. Grinding, Rattling, or Clicking Sounds
+
+New sounds from your AC are always a warning:
+- **Grinding**: Fan motor bearing wear (indoor or outdoor unit)
+- **Rattling**: Loose sheet metal, fan blade, or debris in the blower
+- **Clicking at startup**: Stuck relay or capacitor not firing
+
+None of these are "normal aging" sounds — they all worsen quickly.
+
+### 6. Foul or Musty Smell When AC Starts
+
+A musty smell means mold or bacteria growth in the evaporator or blower. In Lucknow's humid monsoon months, moisture trapped in a dirty blower wheel becomes a breeding ground. This is a health concern, not just a maintenance issue.
+
+A foam-jet deep cleaning (₹699) eliminates the source, not just the symptom.
+
+### 7. AC Running Non-Stop Without Reaching Set Temperature
+
+An AC that runs continuously without reaching your thermostat setting — say 25°C — has a reduced cooling capacity. This is typically caused by: low refrigerant, heavily fouled evaporator or condenser, oversized space (wrong tonnage), or a compressor losing compression efficiency.
+
+If left running, it increases electricity consumption by 30–50% while delivering less than half the expected cooling.
+
+---
+
+**Get a free diagnostic estimate**: Call CoolCraft Air Systems at +91-9876543210 for same-day technician dispatch across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, Jankipuram, Mahanagar, and all Lucknow localities.`,
   },
   {
     slug: 'how-ac-gas-refilling-works',
@@ -601,6 +703,35 @@ function buildCitySeoTemplates(company: CompanyRecord): CityTpl[] {
     );
   }
 
+  // ── Brand × locality repair pages (top 5 brands × top 7 localities) ─
+  // These long-tail pages capture high-intent "<Brand> AC repair in <Locality>" queries.
+  const topBrandSlugs = ['voltas', 'daikin', 'lg', 'samsung', 'hitachi'];
+  const topLocalities = localities.slice(0, 7);
+  for (const brand of brandMeta.filter((b) => topBrandSlugs.includes(b.slug))) {
+    for (const locality of topLocalities) {
+      const lSlug = slugify(locality.name);
+      tpls.push({
+        slug: `${brand.slug}-ac-repair-service-center-${lSlug}-${cSlug}`,
+        pageType: 'brand_locality',
+        h1: `${brand.name} AC Repair Service Center in ${locality.name}, ${city}`,
+        serviceSlug: 'ac-repair',
+        citySlug: cSlug,
+        brandSlug: brand.slug,
+        localitySlug: lSlug,
+        primaryKeyword: `${brand.name} AC repair ${locality.name} ${city}`,
+        secondaryKeywords: [
+          `${brand.name} AC service ${locality.name}`,
+          `${brand.name} split AC repair near ${locality.name}`,
+        ],
+        relatedKeywords: [
+          `${brand.name} inverter AC repair ${locality.name}`,
+          `${brand.name} AC technician ${locality.name}`,
+        ],
+        searchIntent: 'brand_service',
+      });
+    }
+  }
+
   return tpls;
 }
 
@@ -673,7 +804,7 @@ export function buildInitialDataset(): PlatformDataset {
       });
     }
 
-    // 4. Locations & Localities (all 12 cities)
+    // 4. Locations & Localities
     for (const loc of CITIES_BASE) {
       const lSlug = slugify(loc.city);
       const locId = mkid(`${company.id}:loc:${lSlug}`);
@@ -871,6 +1002,76 @@ export function buildInitialDataset(): PlatformDataset {
         question: 'How can I book or reschedule an AC technician visit?',
         answer: `You can submit our online booking form, call ${company.primaryPhone}, or message us on WhatsApp for same-day and next-day time slots.`,
       },
+      {
+        category: 'Pricing & Warranty',
+        question: 'What is the starting price for AC repair in Lucknow?',
+        answer: `AC repair starts at ₹349 for a standard fault diagnosis and fix. The technician will share a written cost breakdown before proceeding. Call ${company.primaryPhone} to confirm current rates.`,
+      },
+      {
+        category: 'Servicing',
+        question: 'How often should I service my AC in Lucknow?',
+        answer: 'In Lucknow\'s climate, a bi-annual service schedule is recommended — once before summer (March–April) and once after the monsoon season (October). This prevents dust and mold buildup in the evaporator, keeps the drain line clear, and lowers power consumption.',
+      },
+      {
+        category: 'Technical',
+        question: 'Why is my AC running but not cooling properly?',
+        answer: 'The most common causes of poor AC cooling are: clogged air filter or evaporator fins blocking airflow, low refrigerant pressure from a leak, weak run capacitor reducing compressor speed, or a dirty condenser coil outdoors. A technician can diagnose the exact cause in 20–30 minutes.',
+      },
+      {
+        category: 'Technical',
+        question: 'What causes an AC to drip water from the indoor unit?',
+        answer: 'Indoor water dripping is usually caused by a blocked drain pipe (most common), a cracked condensate tray, frozen evaporator coils due to low refrigerant or clogged filter, or improper drain gradient. We clear the blockage with pressurized flushing and check drain slope.',
+      },
+      {
+        category: 'Installation',
+        question: 'What is the difference between a 1-ton and 1.5-ton AC — which one do I need?',
+        answer: 'As a rule of thumb, a 1-ton AC is sufficient for rooms up to 100–120 sq ft, while a 1.5-ton unit suits 150–180 sq ft. Actual selection depends on ceiling height, sun exposure, and occupancy. Our technicians can advise on the right capacity before installation.',
+      },
+      {
+        category: 'Gas Refilling',
+        question: 'What type of refrigerant does my AC use — R32, R410A, or R22?',
+        answer: 'Most ACs manufactured after 2016 use R32 (single-component, eco-friendly) or R410A (blend, higher pressure). Older units from before 2010 often use R22. The refrigerant type is printed on a sticker on the outdoor unit. Using the wrong refrigerant causes compressor damage.',
+      },
+      {
+        category: 'Commercial',
+        question: 'Do you service commercial ACs like cassette units and VRF systems?',
+        answer: `Yes. ${company.name} services cassette, ductable, tower, and VRF/VRV commercial AC systems for offices, clinics, hotels, and retail. We offer Annual Maintenance Contracts (AMC) with priority dispatch and scheduled servicing.`,
+      },
+      {
+        category: 'Pricing & Warranty',
+        question: 'Is there a warranty on AC repair and service work?',
+        answer: 'Yes. All repair work carries a 30-day workmanship warranty. Gas refilling comes with a 90-day refrigerant seal warranty. PCB and compressor repairs carry 90-day warranties. Warranty covers the same fault only — not new or unrelated issues.',
+      },
+      {
+        category: 'Technical',
+        question: 'What does an AC PCB repair involve and when is it needed?',
+        answer: 'An AC PCB (printed circuit board) repair involves component-level testing of IPM modules, SMPS transformers, communication relays, and bridge rectifiers. It is needed when the AC shows error codes on the display, fails to start, or trips frequently without a compressor or fan motor fault.',
+      },
+      {
+        category: 'Installation',
+        question: 'What is copper pipe vacuuming during AC installation and why does it matter?',
+        answer: 'Vacuuming (also called evacuation) uses a vacuum pump to remove all moisture and air from the copper refrigerant lines before the refrigerant is released. Skipping this step leaves moisture in the system which reacts with refrigerant to form acid, corroding the compressor from inside.',
+      },
+      {
+        category: 'Booking',
+        question: 'What areas of Lucknow do you cover for AC repair?',
+        answer: `${company.name} covers all major localities in Lucknow including Gomti Nagar, Indira Nagar, Aliganj, Hazratganj, Jankipuram, Mahanagar, Alambagh, Rajajipuram, Vikas Nagar, and Ashiyana. Same-day service is available for most areas.`,
+      },
+      {
+        category: 'Commercial',
+        question: 'What is an AC Annual Maintenance Contract (AMC) and what does it include?',
+        answer: 'An AMC is a yearly service agreement that includes 2–4 scheduled preventive servicing visits, priority breakdown dispatch with a 4-hour SLA, free inspection calls, and transparent parts billing. AMCs reduce emergency repair costs and extend equipment life.',
+      },
+      {
+        category: 'Technical',
+        question: 'How do I know if my AC compressor needs replacement?',
+        answer: 'Signs of a failing compressor include: AC not cooling despite correct gas pressure, loud knocking or grinding sounds from the outdoor unit, compressor tripping on the MCB, megameter readings below 20 MΩ, or compressor winding resistance out of spec. We confirm with a megameter and clamp meter before recommending a swap.',
+      },
+      {
+        category: 'Pricing & Warranty',
+        question: 'Are there any hidden charges in your AC service?',
+        answer: `No. ${company.name} shares a written estimate after physical diagnosis — you approve before work begins. The estimate includes labour, gas, and parts separately. Inspection charges are ₹149 and waived when you proceed with the service.`,
+      },
     ];
     companyFaqs.forEach((f, idx) => {
       faqs.push({
@@ -937,7 +1138,11 @@ export function buildInitialDataset(): PlatformDataset {
         slug: b.slug,
         title: b.title,
         excerpt: b.excerpt,
-        contentMarkdown: `## ${b.title}\n\n${b.excerpt}\n\n### Practical Engineering Summary\nRegular preventive inspections keep evaporator heat exchange clean, reduce compressor discharge temperatures, and avoid sudden mid-season failures.\n\n### Key Inspection Steps\n1. Measure return-air vs supply-air temperature split (target 8°C–11°C delta).\n2. Verify condensate drain pitch and clear algae accumulation.\n3. Check outdoor fan motor bearings, electrical lugs, and compressor amperage.\n4. Confirm R32/R410A standing and suction pressures match ambient load.\n\nNeed an on-site check in ${company.city}? Call **${company.primaryPhone}** or schedule a technician visit online.`,
+        contentMarkdown: b.content
+          ? b.content
+              .replace(/\+91-9876543210/g, company.primaryPhone)
+              .replace(/CoolCraft Air Systems/g, company.name)
+          : `## ${b.title}\n\n${b.excerpt}\n\n### Practical Engineering Summary\nRegular preventive inspections keep evaporator heat exchange clean, reduce compressor discharge temperatures, and avoid sudden mid-season failures.\n\n### Key Inspection Steps\n1. Measure return-air vs supply-air temperature split (target 8°C–11°C delta).\n2. Verify condensate drain pitch and clear algae accumulation.\n3. Check outdoor fan motor bearings, electrical lugs, and compressor amperage.\n4. Confirm R32/R410A standing and suction pressures match ambient load.\n\nNeed an on-site check in ${company.city}? Call **${company.primaryPhone}** or schedule a technician visit online.`,
         authorName: 'Siddharth Kulkarni',
         reviewerName: 'Lead HVAC Engineer, Technical Desk',
         category: b.category,

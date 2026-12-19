@@ -18,7 +18,7 @@ import { BookingForm } from '@/components/public/BookingForm';
 import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 const SERVICE_ALIAS_MAP: Record<string, string> = {
   'ac-general-service': 'ac-general-servicing',

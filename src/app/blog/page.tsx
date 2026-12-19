@@ -7,7 +7,7 @@ import { resolvePublicCompany } from '@/lib/company-resolver';
 import { TENANT } from '@/config/tenant.config';
 import { PublicShell } from '@/components/public/PublicShell';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { company } = await resolvePublicCompany();

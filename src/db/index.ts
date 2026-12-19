@@ -72,7 +72,7 @@ interface StoreCache {
 declare global {
   var _climaStoreCache: StoreCache | undefined;
 }
-const CACHE_TTL = 30_000;
+const CACHE_TTL = process.env.NODE_ENV === 'development' ? 0 : 30_000;
 
 function invalidateCache() {
   globalThis._climaStoreCache = undefined;

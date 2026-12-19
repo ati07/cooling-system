@@ -5,7 +5,7 @@ import { resolvePublicCompany } from '@/lib/company-resolver';
 import { PublicShell } from '@/components/public/PublicShell';
 import { BookingForm } from '@/components/public/BookingForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { company } = await resolvePublicCompany();

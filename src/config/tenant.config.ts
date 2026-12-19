@@ -25,22 +25,22 @@ export const TENANT = {
     'CoolCraft Air Systems provides certified air conditioner repair, inverter PCB diagnostics, foam-jet deep cleaning, R32/R410A gas charging, and commercial VRF maintenance with transparent upfront estimates.',
 
   // ── Contact ───────────────────────────────────────────────────────────────
-  primaryPhone: '+91-522-4019280',
-  secondaryPhone: '+91-9839019280',
-  whatsappNumber: '919839019280',
+  primaryPhone: '+91-7860022615',
+  secondaryPhone: '+91-7860022615',
+  whatsappNumber: '917860022615',
   whatsappDefaultMessage:
     'Hello CoolCraft Air Systems, I need AC service or repair assistance.',
   email: 'dispatch@coolcraftair.in',
 
   // ── Location ──────────────────────────────────────────────────────────────
-  address: 'Plot 14, Vibhuti Khand, Gomti Nagar',
+  address: 'Opposite Siya College, Sitapur Road',
   city: 'Lucknow',
   state: 'Uttar Pradesh',
-  pinCode: '226010',
+  pinCode: '226020',
   country: 'India',
-  latitude: 26.8467,
-  longitude: 80.9462,
-  googleMapsUrl: 'https://maps.google.com/?q=26.8667,81.0005',
+  latitude: 26.8990,
+  longitude: 80.9220,
+  googleMapsUrl: 'https://maps.google.com/?q=26.8990,80.9220',
 
   // ── Business details ──────────────────────────────────────────────────────
   operatingHours: 'Mon–Sun: 07:30 AM – 10:00 PM',
@@ -52,6 +52,21 @@ export const TENANT = {
   /** Production domain(s). Used by DB seed and company resolver. */
   domains: ['coolcraftair.in', 'www.coolcraftair.in', 'localhost'],
   siteUrl: 'https://coolcraftair.in',
+
+  // ── Local SEO & Schema signals ────────────────────────────────────────────
+  /** Star rating for aggregateRating schema. Update as real GBP reviews grow. */
+  ratingValue: '4.8',
+  reviewCount: '147',
+  /** Price range shown in LocalBusiness schema and local pack. */
+  priceRange: '₹349–₹4,999',
+  /** ISO opening hours for openingHoursSpecification schema. HH:MM 24h format. */
+  openingHoursSpec: {
+    days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as string[],
+    opens: '07:30',
+    closes: '22:00',
+  },
+  /** sameAs entity URLs — add GBP, JustDial, Sulekha once listings are live. */
+  sameAs: [] as string[],
 
   // ── Branding ──────────────────────────────────────────────────────────────
   /**
@@ -106,14 +121,14 @@ export const TENANT = {
       'Preventive AMC plans, VRF diagnostics, and after-hours breakdown cover for offices, clinics, and retail showrooms across Lucknow.',
     howItWorksStep1Desc:
       'Select your Lucknow locality — Gomti Nagar, Hazratganj, or Indira Nagar — your AC type, and a preferred 2-hour slot via web, phone, or WhatsApp.',
-    serviceAreasH2: 'Service Areas Across Lucknow & Surrounding Districts',
+    serviceAreasH2: 'AC Repair & Service Across Lucknow Localities',
     aboutH1: "Lucknow's Certified AC Repair Specialists — Residential & Commercial HVAC",
     servicesPageH1: 'AC Repair & Installation Services in Lucknow',
     servicesPageSubtext:
       "Peak-summer diagnostics, dust-season deep cleaning, and commercial HVAC workflows for Lucknow's residential and office zones.",
-    serviceAreasPageH1: 'AC Service Areas Across Lucknow & Surrounding Districts',
+    serviceAreasPageH1: 'AC Service in Your Lucknow Locality',
     serviceAreasPageSubtext:
-      'Select your locality for dedicated repair centers, brand specialists, and same-day dispatch coverage across Gomti Nagar, Hazratganj, and beyond.',
+      'Select your area for dedicated technician coverage — Gomti Nagar, Hazratganj, Indira Nagar, Aliganj, Alambagh, and 5 more Lucknow localities.',
     blogPageH1: 'Lucknow AC Care & HVAC Technical Guides',
     blogPageSubtext:
       'Practical guides on peak-summer servicing, dust-clog prevention, R410A gas procedures, and inverter PCB care for North India.',

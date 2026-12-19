@@ -8,6 +8,7 @@ import type {
   SeoPageRecord,
   ServiceRecord,
 } from '@/lib/types';
+import { TENANT } from '@/config/tenant.config';
 
 export function normalizeSlug(raw: string): string {
   return raw
@@ -310,10 +311,16 @@ export function buildPageJsonLd(params: {
   locality?: LocalityRecord | null;
   breadcrumbs: Array<{ name: string; path: string }>;
   faqs?: Array<{ question: string; answer: string }>;
+  aggregateRating?: { ratingValue: number; reviewCount: number };
 }): Record<string, unknown>[] {
-  const { siteUrl, company, page, service, brand, location, locality, breadcrumbs, faqs } = params;
+  const { siteUrl, company, page, service, brand, location, locality, breadcrumbs, faqs, aggregateRating } = params;
   const base = siteUrl.replace(/\/+$/, '');
   const schemas: Record<string, unknown>[] = [];
+
+  const rating = aggregateRating ?? {
+    ratingValue: parseFloat(TENANT.ratingValue),
+    reviewCount: parseInt(TENANT.reviewCount, 10),
+  };
 
   const organization: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -331,6 +338,7 @@ export function buildPageJsonLd(params: {
       postalCode: company.pinCode,
       addressCountry: company.country,
     },
+    ...(TENANT.sameAs.length > 0 ? { sameAs: TENANT.sameAs } : {}),
   };
   schemas.push(organization);
 
@@ -338,12 +346,14 @@ export function buildPageJsonLd(params: {
     ? `${locality.name}, ${location.city}`
     : location?.city || company.city;
 
+  const pageUrl = page ? resolveCanonicalUrl(base, page.canonicalUrl, page.slug) : base;
+
   const hvacBusiness: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'HVACBusiness',
     '@id': `${base}/#business`,
     name: company.name,
-    url: page ? resolveCanonicalUrl(base, page.canonicalUrl, page.slug) : base,
+    url: pageUrl,
     telephone: company.primaryPhone,
     email: company.email,
     parentOrganization: { '@id': `${base}/#organization` },
@@ -355,23 +365,45 @@ export function buildPageJsonLd(params: {
       postalCode: locality?.pinCode || location?.pinCode || company.pinCode,
       addressCountry: company.country,
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: company.latitude,
+      longitude: company.longitude,
+    },
     openingHours: company.operatingHours,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: TENANT.openingHoursSpec.days,
+      opens: TENANT.openingHoursSpec.opens,
+      closes: TENANT.openingHoursSpec.closes,
+    },
+    priceRange: TENANT.priceRange,
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: String(rating.ratingValue),
+      reviewCount: String(rating.reviewCount),
+      bestRating: '5',
+      worstRating: '1',
+    },
     areaServed: locality
-      ? {
-          '@type': 'Place',
-          name: areaServedName,
-        }
+      ? { '@type': 'Place', name: areaServedName }
       : location
-      ? {
-          '@type': 'City',
-          name: location.city,
-        }
-      : {
-          '@type': 'Country',
-          name: company.country,
-        },
+      ? { '@type': 'City', name: location.city }
+      : { '@type': 'Country', name: company.country },
   };
   schemas.push(hvacBusiness);
+
+  // Speakable — marks content suitable for AI assistant citation
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': pageUrl,
+    url: pageUrl,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '.page-summary', '.faq-answer', 'article p:first-child'],
+    },
+  });
 
   if (service || page) {
     const serviceSchema: Record<string, unknown> = {

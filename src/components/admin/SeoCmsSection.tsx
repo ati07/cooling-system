@@ -76,10 +76,12 @@ export function SeoCmsSection({
   const scopedPages = pages.filter((p) => p.companyId === targetCompanyId);
   const scopedRedirects = redirects.filter((r) => r.companyId === targetCompanyId);
 
+  const defaultCitySlug = scopedLocations[0]?.slug || '';
+
   // SEO URL Generator state
   const [selBrand, setSelBrand] = useState('');
   const [selService, setSelService] = useState(scopedServices[0]?.slug || 'ac-repair');
-  const [selCity, setSelCity] = useState(scopedLocations[0]?.slug || 'lucknow');
+  const [selCity, setSelCity] = useState(defaultCitySlug);
   const [selLocality, setSelLocality] = useState('');
   const [customSlug, setCustomSlug] = useState('');
   const [pageTitle, setPageTitle] = useState('');
@@ -140,7 +142,7 @@ export function SeoCmsSection({
       generateFlatSeoSlug({
         brandSlug: selBrand || null,
         serviceSlug: selService || 'ac-repair',
-        citySlug: selCity || 'lucknow',
+        citySlug: selCity || defaultCitySlug,
         localitySlug: selLocality || null,
       }),
     [selBrand, selService, selCity, selLocality]
@@ -1119,7 +1121,7 @@ export function SeoCmsSection({
           <div className="divide-y divide-white/6">
             {displayedLocalities.map((area) => {
               const cityName = cityLookup.get(area.locationId) || '';
-              const locSlug = scopedLocations.find((l) => l.id === area.locationId)?.slug || 'lucknow';
+              const locSlug = scopedLocations.find((l) => l.id === area.locationId)?.slug || defaultCitySlug;
               const expectedPageSlug = generateFlatSeoSlug({
                 serviceSlug: 'ac-repair',
                 citySlug: locSlug,
@@ -1331,7 +1333,7 @@ export function SeoCmsSection({
               <div>
                 <p className="text-sm font-medium text-white">{b.name}</p>
                 <p className="text-[#A1AAB8] mt-0.5">
-                  /{b.slug}-ac-repair-service-center-lucknow/ ·{' '}
+                  /{b.slug}-ac-repair-service-center-{defaultCitySlug}/ ·{' '}
                   {b.officialAuthorized ? 'Authorized Service Partner' : 'Independent Multi-Brand Specialist'}
                 </p>
               </div>

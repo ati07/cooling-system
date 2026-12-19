@@ -6,7 +6,7 @@ import { PublicShell } from '@/components/public/PublicShell';
 import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { company } = await resolvePublicCompany();

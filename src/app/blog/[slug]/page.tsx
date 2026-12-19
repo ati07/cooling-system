@@ -10,7 +10,7 @@ import { PublicShell } from '@/components/public/PublicShell';
 import { HeroCtaRow } from '@/components/public/TrackedCta';
 import { JsonLdScript } from '@/components/public/JsonLdScript';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
