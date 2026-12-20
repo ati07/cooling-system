@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     title: `${TENANT.companyName} — AC Repair & Service in ${TENANT.city}`,
     description: TENANT.tagline,
   },
+  verification: {
+    google: 'google6d28a3e771dbb6c2',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
