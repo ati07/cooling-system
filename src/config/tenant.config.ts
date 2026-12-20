@@ -50,8 +50,8 @@ export const TENANT = {
 
   // ── Domain & SEO ──────────────────────────────────────────────────────────
   /** Production domain(s). Used by DB seed and company resolver. */
-  domains: ['cooling-system.vercel.app', 'localhost'],
-  siteUrl: 'https://cooling-system.vercel.app',
+  domains: ['airzento.in', 'www.airzento.in', 'cooling-system.vercel.app', 'localhost'],
+  siteUrl: 'https://airzento.in',
 
   // ── Local SEO & Schema signals ────────────────────────────────────────────
   /** Star rating for aggregateRating schema. Update as real GBP reviews grow. */

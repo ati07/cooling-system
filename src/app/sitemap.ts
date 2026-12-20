@@ -3,7 +3,7 @@ import { readStore } from '@/db';
 import { resolvePublicCompany } from '@/lib/company-resolver';
 import { TENANT } from '@/config/tenant.config';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { company } = await resolvePublicCompany();
@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/faq/',
     '/reviews/',
     '/service-areas/',
+    '/ac-repair-charges-lucknow/',
     '/blog/',
   ].map((path) => ({
     url: `${baseUrl}${path}`,
