@@ -304,18 +304,48 @@ const CITIES_BASE: Array<{
     lat: 26.8467,
     lng: 80.9462,
     coverage:
-      'Gomti Nagar, Indira Nagar, Aliganj, Hazratganj, Jankipuram, Mahanagar, Alambagh, Rajajipuram, Vikas Nagar, Ashiyana',
+      'Gomti Nagar, Gomti Nagar Extension, Indira Nagar, Aliganj, Hazratganj, Jankipuram, Mahanagar, Alambagh, Rajajipuram, Vikas Nagar, Ashiyana, Chowk, Aminabad, Lalbagh, Charbagh, Nishatganj, Sarojini Nagar, Transport Nagar, Telibagh, Sultanpur Road, Sushant Golf City, Vrindavan Colony, Chinhat, Kapoorthala, Naka Hindola, Khadra, Madiyav, Hussainganj, Qaiserbagh, Thakurganj, Wazirganj, Sitapur Road, Faizabad Road, Hardoi Road, Kanpur Road, Raibareli Road, Kursi Road, Patrakarpuram, Naubasta',
     localities: [
-      { name: 'Gomti Nagar', pinCode: '226010' },
-      { name: 'Indira Nagar', pinCode: '226016' },
-      { name: 'Aliganj', pinCode: '226024' },
-      { name: 'Hazratganj', pinCode: '226001' },
-      { name: 'Jankipuram', pinCode: '226021' },
-      { name: 'Mahanagar', pinCode: '226006' },
-      { name: 'Alambagh', pinCode: '226005' },
-      { name: 'Rajajipuram', pinCode: '226017' },
-      { name: 'Vikas Nagar', pinCode: '226022' },
-      { name: 'Ashiyana', pinCode: '226012' },
+      { name: 'Gomti Nagar',           pinCode: '226010' },
+      { name: 'Gomti Nagar Extension', pinCode: '226010' },
+      { name: 'Indira Nagar',          pinCode: '226016' },
+      { name: 'Aliganj',               pinCode: '226024' },
+      { name: 'Hazratganj',            pinCode: '226001' },
+      { name: 'Jankipuram',            pinCode: '226021' },
+      { name: 'Mahanagar',             pinCode: '226006' },
+      { name: 'Alambagh',              pinCode: '226005' },
+      { name: 'Rajajipuram',           pinCode: '226017' },
+      { name: 'Vikas Nagar',           pinCode: '226022' },
+      { name: 'Ashiyana',              pinCode: '226012' },
+      { name: 'Chowk',                 pinCode: '226003' },
+      { name: 'Aminabad',              pinCode: '226018' },
+      { name: 'Lalbagh',               pinCode: '226001' },
+      { name: 'Charbagh',              pinCode: '226004' },
+      { name: 'Nishatganj',            pinCode: '226006' },
+      { name: 'Sarojini Nagar',        pinCode: '226008' },
+      { name: 'Transport Nagar',       pinCode: '226012' },
+      { name: 'Telibagh',              pinCode: '226025' },
+      { name: 'Sultanpur Road',        pinCode: '226030' },
+      { name: 'Sushant Golf City',     pinCode: '226030' },
+      { name: 'Vrindavan Colony',      pinCode: '226029' },
+      { name: 'Chinhat',               pinCode: '226021' },
+      { name: 'Kapoorthala',           pinCode: '226024' },
+      { name: 'Naka Hindola',          pinCode: '226018' },
+      { name: 'Khadra',                pinCode: '226023' },
+      { name: 'Madiyav',               pinCode: '226016' },
+      { name: 'Hussainganj',           pinCode: '226001' },
+      { name: 'Qaiserbagh',            pinCode: '226001' },
+      { name: 'Thakurganj',            pinCode: '226003' },
+      { name: 'Wazirganj',             pinCode: '226001' },
+      { name: 'Sitapur Road',          pinCode: '226020' },
+      { name: 'Faizabad Road',         pinCode: '226007' },
+      { name: 'Hardoi Road',           pinCode: '226007' },
+      { name: 'Kanpur Road',           pinCode: '226012' },
+      { name: 'Raibareli Road',        pinCode: '226025' },
+      { name: 'Kursi Road',            pinCode: '226021' },
+      { name: 'Sector B Sitapur Road', pinCode: '226020' },
+      { name: 'Patrakarpuram',         pinCode: '226010' },
+      { name: 'Naubasta',              pinCode: '226018' },
     ],
   },
 ];
@@ -383,7 +413,7 @@ If your AC has not been serviced for over 12 months or is emitting musty odors, 
 
 Don't wait for the scheduled cycle if you notice: reduced airflow from the vents, musty or sour smell when the AC starts, water dripping from the indoor unit, or a noticeable rise in your monthly electricity bill.
 
-Call **CoolCraft Air Systems** on +91-9876543210 to schedule a service visit across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, and all major Lucknow localities.`,
+Call **AirZento** on +91-9876543210 to schedule a service visit across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, and all major Lucknow localities.`,
   },
   {
     slug: 'split-ac-vs-window-ac',
@@ -452,7 +482,7 @@ If left running, it increases electricity consumption by 30–50% while deliveri
 
 ---
 
-**Get a free diagnostic estimate**: Call CoolCraft Air Systems at +91-9876543210 for same-day technician dispatch across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, Jankipuram, Mahanagar, and all Lucknow localities.`,
+**Get a free diagnostic estimate**: Call AirZento at +91-9876543210 for same-day technician dispatch across Gomti Nagar, Indira Nagar, Hazratganj, Aliganj, Jankipuram, Mahanagar, and all Lucknow localities.`,
   },
   {
     slug: 'how-ac-gas-refilling-works',
@@ -1141,7 +1171,7 @@ export function buildInitialDataset(): PlatformDataset {
         contentMarkdown: b.content
           ? b.content
               .replace(/\+91-9876543210/g, company.primaryPhone)
-              .replace(/CoolCraft Air Systems/g, company.name)
+              .replace(/AirZento/g, company.name)
           : `## ${b.title}\n\n${b.excerpt}\n\n### Practical Engineering Summary\nRegular preventive inspections keep evaporator heat exchange clean, reduce compressor discharge temperatures, and avoid sudden mid-season failures.\n\n### Key Inspection Steps\n1. Measure return-air vs supply-air temperature split (target 8°C–11°C delta).\n2. Verify condensate drain pitch and clear algae accumulation.\n3. Check outdoor fan motor bearings, electrical lugs, and compressor amperage.\n4. Confirm R32/R410A standing and suction pressures match ambient load.\n\nNeed an on-site check in ${company.city}? Call **${company.primaryPhone}** or schedule a technician visit online.`,
         authorName: 'Siddharth Kulkarni',
         reviewerName: 'Lead HVAC Engineer, Technical Desk',
@@ -1538,7 +1568,7 @@ export function buildInitialDataset(): PlatformDataset {
       id: `notif-${idx}`,
       companyId: l.companyId,
       leadId: id,
-      recipient: 'dispatch@coolcraftair.in',
+      recipient: 'info@airzento.in',
       subject: `New Service Inquiry ${l.code} — ${l.service} (${l.city})`,
       provider: process.env.RESEND_API_KEY ? 'resend' : 'queued-local',
       status: process.env.RESEND_API_KEY ? 'sent' : 'unconfigured',
@@ -1561,7 +1591,7 @@ export function buildInitialDataset(): PlatformDataset {
     searchConsoleMetrics: [],
     redirects: [
       {
-        id: mkid('coolcraft:redir:1'),
+        id: mkid('airzento:redir:1'),
         companyId: COMPANY_IDS.tenant,
         fromSlug: 'ac-service-lucknow',
         toSlug: 'air-condition-service-center-lucknow',
@@ -1569,7 +1599,7 @@ export function buildInitialDataset(): PlatformDataset {
         createdAt: daysAgoIso(30),
       },
       {
-        id: mkid('coolcraft:redir:2'),
+        id: mkid('airzento:redir:2'),
         companyId: COMPANY_IDS.tenant,
         fromSlug: 'ac-deep-cleaning-service-center-lucknow',
         toSlug: 'ac-cleaning-service-center-lucknow',
@@ -1600,11 +1630,11 @@ export function buildInitialDataset(): PlatformDataset {
     ],
     reportSchedules: [
       {
-        id: mkid('coolcraft:sched:1'),
+        id: mkid('airzento:sched:1'),
         companyId: COMPANY_IDS.tenant,
         reportType: 'Weekly Leads & Conversion Summary',
         frequency: 'weekly',
-        recipientEmail: 'dispatch@coolcraftair.in',
+        recipientEmail: 'info@airzento.in',
         format: 'pdf',
         isActive: true,
         createdAt: daysAgoIso(10),

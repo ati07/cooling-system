@@ -32,6 +32,11 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description: TENANT.description,
+  icons: {
+    icon: '/Logo.png',
+    shortcut: '/Logo.png',
+    apple: '/Logo.png',
+  },
   openGraph: {
     title: `${TENANT.companyName} — AC Repair & Service in ${TENANT.city}`,
     description: TENANT.description,
@@ -58,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('coolcraft-theme');if(t==='dark-blue'||t==='light-clean'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('airzento-theme');if(t==='dark-blue'||t==='light-clean'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}`,
           }}
         />
       </head>

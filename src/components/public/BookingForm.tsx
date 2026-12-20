@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, MessageCircle, Loader2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Loader2 } from 'lucide-react';
 import { bookingFormSchema, type BookingFormValues } from '@/lib/validation';
 import { Button, Input, Select, Textarea } from '@/components/ui/primitives';
 import type { AcTypeRecord, BrandRecord, CompanyRecord, LocationRecord, ServiceRecord } from '@/lib/types';
@@ -147,6 +147,11 @@ export function BookingForm({
       <input type="hidden" {...register('source')} />
       <input type="hidden" {...register('landingPage')} />
       <input type="hidden" {...register('captchaExpected')} />
+      <input type="hidden" {...register('captchaChallengeAnswer')} value={challenge.expected} />
+      <input type="hidden" {...register('phone')} />
+      <input type="hidden" {...register('email')} />
+      <input type="hidden" {...register('preferredDate')} />
+      <input type="hidden" {...register('preferredTime')} />
       <input type="text" tabIndex={-1} autoComplete="off" className="hidden" {...register('honeypot')} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -161,30 +166,10 @@ export function BookingForm({
         </div>
 
         <div>
-          <label htmlFor="bf-phone" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Mobile Number *
-          </label>
-          <Input id="bf-phone" type="tel" placeholder="+91 98204 83120" {...register('phone')} />
-          {errors.phone && (
-            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.phone.message}</p>
-          )}
-        </div>
-
-        <div>
           <label htmlFor="bf-whatsapp" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            WhatsApp Number
+            WhatsApp Number *
           </label>
-          <Input id="bf-whatsapp" type="tel" placeholder="Same as mobile if blank" {...register('whatsapp')} />
-        </div>
-
-        <div>
-          <label htmlFor="bf-email" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Email Address
-          </label>
-          <Input id="bf-email" type="email" placeholder="you@example.com" {...register('email')} />
-          {errors.email && (
-            <p className="text-xs text-red-400 mt-1">{errors.email.message}</p>
-          )}
+          <Input id="bf-whatsapp" type="tel" placeholder="+91 98204 83120" {...register('whatsapp')} />
         </div>
 
         <div>
@@ -262,24 +247,6 @@ export function BookingForm({
           </div>
         </div>
 
-        <div>
-          <label htmlFor="bf-date" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Preferred Date
-          </label>
-          <Input id="bf-date" type="date" {...register('preferredDate')} />
-        </div>
-
-        <div>
-          <label htmlFor="bf-time" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Preferred Time Slot
-          </label>
-          <Select id="bf-time" {...register('preferredTime')}>
-            <option value="09:00 AM – 11:00 AM">09:00 AM – 11:00 AM</option>
-            <option value="11:00 AM – 01:00 PM">11:00 AM – 01:00 PM</option>
-            <option value="02:00 PM – 05:00 PM">02:00 PM – 05:00 PM</option>
-            <option value="05:00 PM – 08:00 PM">05:00 PM – 08:00 PM</option>
-          </Select>
-        </div>
       </div>
 
       <div>
@@ -294,27 +261,8 @@ export function BookingForm({
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
-        <div className="max-w-xs">
-          <label
-            htmlFor="bf-captcha"
-            className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] mb-1.5"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
-            <span>Security Check: What is {challenge.a} + {challenge.b}? *</span>
-          </label>
-          <Input
-            id="bf-captcha"
-            placeholder="Enter sum"
-            className="w-36"
-            {...register('captchaChallengeAnswer')}
-          />
-          {errors.captchaChallengeAnswer && (
-            <p className="text-xs text-[var(--status-danger)] mt-1">{errors.captchaChallengeAnswer.message}</p>
-          )}
-        </div>
-
-        <Button type="submit" size="lg" disabled={isSubmitting}>
+      <div className="pt-2 border-t border-[var(--border-subtle)]">
+        <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
           {isSubmitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

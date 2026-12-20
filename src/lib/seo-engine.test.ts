@@ -80,12 +80,12 @@ test('rejects duplicate or reserved slugs and builds trailing-slash canonical UR
   const ok = validateSeoSlug('lg-ac-repair-service-center-pune', existing);
   assert.equal(ok.valid, true);
   assert.equal(
-    buildCanonicalUrl('https://coolcraftair.in/', ok.normalized),
-    'https://coolcraftair.in/lg-ac-repair-service-center-pune/'
+    buildCanonicalUrl('https://airzento.in/', ok.normalized),
+    'https://airzento.in/lg-ac-repair-service-center-pune/'
   );
   assert.equal(
-    resolveCanonicalUrl('https://coolcraftair.in', '/custom-path', 'fallback-slug'),
-    'https://coolcraftair.in/custom-path/'
+    resolveCanonicalUrl('https://airzento.in', '/custom-path', 'fallback-slug'),
+    'https://airzento.in/custom-path/'
   );
 });
 
@@ -143,8 +143,8 @@ test('validates JSON-LD structure includes Organization, HVACBusiness, Breadcrum
 
   const company: CompanyRecord = {
     id: 'comp-1',
-    name: 'CoolCraft Air Systems',
-    slug: 'coolcraft',
+    name: 'AirZento',
+    slug: 'airzento',
     tagline: '',
     logoUrl: '',
     faviconUrl: '',
@@ -153,7 +153,7 @@ test('validates JSON-LD structure includes Organization, HVACBusiness, Breadcrum
     secondaryPhone: '',
     whatsappNumber: '919839019280',
     whatsappDefaultMessage: '',
-    email: 'dispatch@coolcraftair.in',
+    email: 'info@airzento.in',
     address: 'Plot 14, Vibhuti Khand',
     city: 'Lucknow',
     state: 'Uttar Pradesh',
@@ -176,7 +176,7 @@ test('validates JSON-LD structure includes Organization, HVACBusiness, Breadcrum
   };
 
   const withoutFaq = buildPageJsonLd({
-    siteUrl: 'https://coolcraftair.in',
+    siteUrl: 'https://airzento.in',
     company,
     breadcrumbs: [{ name: 'Home', path: '/' }],
     faqs: [],
@@ -186,7 +186,7 @@ test('validates JSON-LD structure includes Organization, HVACBusiness, Breadcrum
   assert.equal(withoutFaq.some((s) => s['@type'] === 'FAQPage'), false);
 
   const withFaq = buildPageJsonLd({
-    siteUrl: 'https://coolcraftair.in',
+    siteUrl: 'https://airzento.in',
     company,
     breadcrumbs: [{ name: 'Home', path: '/' }],
     faqs: [{ question: 'Cost?', answer: 'Starts at 349' }],

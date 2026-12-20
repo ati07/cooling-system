@@ -6,7 +6,9 @@ export const bookingFormSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^[+\d][\d\s-]{8,16}$/, 'Enter a valid 10–15 digit phone number'),
+    .regex(/^([+\d][\d\s-]{8,16})?$/, 'Enter a valid 10–15 digit phone number')
+    .optional()
+    .default(''),
   whatsapp: z.string().trim().max(20).optional().default(''),
   email: z
     .string()

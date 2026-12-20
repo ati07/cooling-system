@@ -13,9 +13,9 @@
     --bg-card:           #FFFFFF;
     --bg-card-hover:     #F1F5F9;
     --bg-input:          #FFFFFF;
-    --accent-primary:    #6D28D9;
-    --accent-primary-dk: #5B21B6;
-    --accent-secondary:  #7C3AED;
+    --accent-primary:    #1A3A8F;
+    --accent-primary-dk: #0D2461;
+    --accent-secondary:  #00AEEF;
     --text-primary:      #0F172A;
     --text-secondary:    #475569;
     --text-muted:        #64748B;
@@ -37,9 +37,9 @@
     --bg-card:           #171D29;
     --bg-card-hover:     #1E2636;
     --bg-input:          #121722;
-    --accent-primary:    #7C3AED;
-    --accent-primary-dk: #6D28D9;
-    --accent-secondary:  #A78BFA;
+    --accent-primary:    #00AEEF;
+    --accent-primary-dk: #0090C8;
+    --accent-secondary:  #5DD4F7;
     --text-primary:      #FFFFFF;
     --text-secondary:    #A1AAB8;
     --text-muted:        #7D8796;

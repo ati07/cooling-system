@@ -18,19 +18,19 @@ export const TENANT = {
   // ── Identity ──────────────────────────────────────────────────────────────
   /** Stable UUID for this deployment's company in the DB. Never change after first seed. */
   companyId: '11111111-1111-4111-8111-111111111101',
-  companyName: 'CoolCraft Air Systems',
-  slug: 'coolcraft',
+  companyName: 'AirZento',
+  slug: 'airzento',
   tagline: 'Precision Residential & Commercial AC Care Across North India',
   description:
-    'CoolCraft Air Systems provides certified air conditioner repair, inverter PCB diagnostics, foam-jet deep cleaning, R32/R410A gas charging, and commercial VRF maintenance with transparent upfront estimates.',
+    'AirZento provides certified air conditioner repair, inverter PCB diagnostics, foam-jet deep cleaning, R32/R410A gas charging, and commercial VRF maintenance with transparent upfront estimates.',
 
   // ── Contact ───────────────────────────────────────────────────────────────
   primaryPhone: '+91-7860022615',
   secondaryPhone: '+91-7860022615',
   whatsappNumber: '917860022615',
   whatsappDefaultMessage:
-    'Hello CoolCraft Air Systems, I need AC service or repair assistance.',
-  email: 'dispatch@coolcraftair.in',
+    'Hello AirZento, I need AC service or repair assistance.',
+  email: 'info@airzento.in',
 
   // ── Location ──────────────────────────────────────────────────────────────
   address: 'Opposite Siya College, Sitapur Road',
@@ -82,12 +82,12 @@ export const TENANT = {
    * Set to '' to use the theme's built-in defaults.
    * Example: set primaryColor: '#7C3AED' for a purple-branded city.
    */
-  primaryColor: '',
-  secondaryColor: '',
+  primaryColor: '#1A3A8F',
+  secondaryColor: '#00AEEF',
 
   /** Relative paths under /public, or absolute URLs. Leave empty to show text wordmark. */
-  logoUrl: '',
-  faviconUrl: '',
+  logoUrl: '/big-logo.png',
+  faviconUrl: '/Logo.png',
 
   // ── City-specific page copy (keeps duplicate content off identical templates) ──
   pageContent: {

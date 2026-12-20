@@ -1,4 +1,4 @@
-# SEO Plan — CoolCraft Air Systems · Lucknow
+# SEO Plan — AirZento · Lucknow
 **Goal:** Rank #1 on Google for AC repair/service keywords in Lucknow and trigger AI Overviews.
 **Last updated:** 2026-12-19
 
@@ -327,12 +327,12 @@ Every SEO landing page must follow these rules:
 - Max 60 characters
 - Format: `{Keyword} | {CompanyName}`
 - Must include the city name and primary service
-- Example: `AC Repair Service Center Lucknow | CoolCraft Air Systems`
+- Example: `AC Repair Service Center Lucknow | AirZento`
 
 ### Meta description
 - Max 160 characters
 - Must include: service, city, USP (same-day / upfront pricing), phone or CTA
-- Example: `Book AC repair in Lucknow with CoolCraft Air Systems. Same-day technician, ₹349 onwards, 30-day warranty. Call +91-522-XXXXXXX.`
+- Example: `Book AC repair in Lucknow with AirZento. Same-day technician, ₹349 onwards, 30-day warranty. Call +91-522-XXXXXXX.`
 
 ### H1 tag
 - One per page, exactly matching the target keyword
@@ -340,7 +340,7 @@ Every SEO landing page must follow these rules:
 
 ### H2/H3 structure
 - H2 must include semantic variations of the keyword (not exact repeat)
-- Example H2: "Why Lucknow Homes Trust CoolCraft for Split AC Repair"
+- Example H2: "Why Lucknow Homes Trust AirZento for Split AC Repair"
 - H3 for sub-sections: price table, checklist, coverage area
 
 ### Body content minimum
@@ -359,7 +359,7 @@ Every SEO landing page must follow these rules:
 ### Image alt text
 Every service image must have descriptive alt text:
 - Format: `{Service} in {Locality/City} — {CompanyName}`
-- Example: `AC repair in Gomti Nagar Lucknow — CoolCraft Air Systems technician`
+- Example: `AC repair in Gomti Nagar Lucknow — AirZento technician`
 
 ---
 
@@ -369,11 +369,11 @@ Local SEO is the #1 lever for ranking in Lucknow. The Local Pack (map results) a
 
 ### Step 1 — Google Business Profile (GBP) — MUST DO FIRST
 1. Create or claim profile at `business.google.com`
-2. Business name: `CoolCraft Air Systems`
+2. Business name: `AirZento`
 3. Category: **HVAC Contractor** (primary) + **Air Conditioning Contractor** (secondary)
 4. Address: exact address from `tenant.config.ts`
 5. Phone: `+91-522-XXXXXXX`
-6. Website: `https://coolcraftair.in`
+6. Website: `https://airzento.in`
 7. Hours: Mon–Sun 8:00 AM – 9:30 PM
 8. Upload 5+ photos: office, technicians at work, branded vehicle if any
 9. Write a 750-character business description with keywords
@@ -382,7 +382,7 @@ Local SEO is the #1 lever for ranking in Lucknow. The Local Pack (map results) a
 
 ### Step 2 — NAP Consistency (Name, Address, Phone)
 Every citation across the web must use the **exact same** NAP:
-- Name: `CoolCraft Air Systems` (not "Coolcraft" or "Cool Craft")
+- Name: `AirZento` (not "Coolcraft" or "Cool Craft")
 - Address: `{full address}, Lucknow, Uttar Pradesh 226XXX`
 - Phone: `+91-522-XXXXXXX` (consistent format everywhere)
 
@@ -428,8 +428,8 @@ Google's AI Overviews (formerly SGE) extract answers from pages that demonstrate
 ### Rule 1 — Direct answers in the first 100 words
 AI models extract the first clear answer they find. Every SEO page and FAQ entry must lead with a direct, complete sentence answer.
 
-**Wrong**: "AC repair services are available at CoolCraft Air Systems for residents of Lucknow."
-**Right**: "AC repair in Lucknow starts at ₹349. CoolCraft Air Systems dispatches verified technicians to Gomti Nagar, Hazratganj, Indira Nagar, and all 10 Lucknow localities, Monday–Sunday 8 AM to 9:30 PM."
+**Wrong**: "AC repair services are available at AirZento for residents of Lucknow."
+**Right**: "AC repair in Lucknow starts at ₹349. AirZento dispatches verified technicians to Gomti Nagar, Hazratganj, Indira Nagar, and all 10 Lucknow localities, Monday–Sunday 8 AM to 9:30 PM."
 
 ### Rule 2 — FAQPage schema with 5+ answers per page
 Already in place. Ensure every question-answer pair:
@@ -459,7 +459,7 @@ Google evaluates the **author/business behind the content**. Signals to add:
 Add `speakable` JSON-LD to the homepage and key service pages pointing to the H1 and summary paragraph. This is a direct signal to AI models that the content is answer-ready.
 
 ### Rule 6 — Entity recognition
-Google needs to associate "CoolCraft Air Systems" as an entity with the concept of "AC repair in Lucknow". Build entity signals:
+Google needs to associate "AirZento" as an entity with the concept of "AC repair in Lucknow". Build entity signals:
 - Use the full business name in H1 areas, About page, and schema
 - Add Wikipedia-style entity anchors in schema (`@id` with stable URL)
 - Get cited in JustDial, Sulekha, and IndiaMart (these are authoritative Indian local entities)
@@ -555,9 +555,9 @@ Google's Core Web Vitals (CWV) are a confirmed ranking factor. Current risk: `fo
 
 ### Step 1 — Google Search Console (do immediately)
 1. Go to `search.google.com/search-console`
-2. Add property: `https://coolcraftair.in` (once domain is registered)
+2. Add property: `https://airzento.in` (once domain is registered)
 3. Verify via DNS TXT record or HTML file
-4. Submit sitemap: `https://coolcraftair.in/sitemap.xml`
+4. Submit sitemap: `https://airzento.in/sitemap.xml`
 5. Monitor: index coverage, crawl errors, page experience signals
 
 ### Step 2 — Google Analytics 4
@@ -595,7 +595,7 @@ Every month, check:
 ## 13. Execution Roadmap
 
 ### Week 1 — Foundation (before launch)
-- [ ] Register domain `coolcraftair.in`
+- [ ] Register domain `airzento.in`
 - [ ] Fix `lang="en-IN"` in layout.tsx
 - [ ] Add homepage canonical tag
 - [ ] Add `aggregateRating` + `geo` + `priceRange` to HVACBusiness schema
@@ -641,7 +641,7 @@ Every month, check:
 | Change | File | Priority | Status |
 |---|---|---|---|
 | `lang="en-IN"` | `src/app/layout.tsx` | P1 | ✅ Done |
-| Fix theme localStorage key (`coolcraft-theme`) | `src/app/layout.tsx` | P1 | ✅ Done |
+| Fix theme localStorage key (`airzento-theme`) | `src/app/layout.tsx` | P1 | ✅ Done |
 | OG `locale: en_IN` | `src/app/layout.tsx` | P1 | ✅ Done |
 | GA4 tracking script (conditional on `NEXT_PUBLIC_GA_MEASUREMENT_ID`) | `src/app/layout.tsx` | P1 | ✅ Done |
 | Homepage canonical + explicit metadata | `src/app/page.tsx` | P1 | ✅ Done |

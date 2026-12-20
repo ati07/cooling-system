@@ -1,5 +1,5 @@
 /**
- * Seed script — pushes CoolCraft Air Systems data into Neon PostgreSQL.
+ * Seed script — pushes AirZento data into Neon PostgreSQL.
  * Run after `npm run db:push` (schema migration).
  *
  * Usage:  npm run db:seed
@@ -281,7 +281,10 @@ async function main() {
           isPublished: a.isPublished,
         }))
       )
-      .onConflictDoNothing();
+      .onConflictDoUpdate({
+        target: schema.localities.id,
+        set: { name: sql`excluded.name`, pinCode: sql`excluded.pin_code`, isPublished: sql`excluded.is_published` },
+      });
   });
 
   // 9 ── Pages ─────────────────────────────────────────────────────────────────

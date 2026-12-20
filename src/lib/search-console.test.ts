@@ -5,8 +5,8 @@ import { parseSearchConsoleCsv, summarizeSearchConsoleMetrics } from './search-c
 test('parses genuine Google Search Console CSV exports and computes weighted averages', () => {
   const csv = [
     'Top queries,Top pages,Clicks,Impressions,CTR,Position',
-    '"AC repair in Lucknow",https://coolcraftair.in/ac-repair-service-center-lucknow/,42,800,5.25%,4.2',
-    '"Daikin AC repair in Lucknow",https://coolcraftair.in/daikin-ac-repair-service-center-lucknow/,18,200,9.00%,2.8',
+    '"AC repair in Lucknow",https://airzento.in/ac-repair-service-center-lucknow/,42,800,5.25%,4.2',
+    '"Daikin AC repair in Lucknow",https://airzento.in/daikin-ac-repair-service-center-lucknow/,18,200,9.00%,2.8',
   ].join('\n');
 
   const rows = parseSearchConsoleCsv(csv, 'comp-1');

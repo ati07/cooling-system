@@ -481,7 +481,7 @@ export function SeoCmsSection({
   }
 
   if (tab === 'seo') {
-    const serpHost = activeCompany?.domains[0] || 'coolcraftair.in';
+    const serpHost = activeCompany?.domains[0] || 'airzento.in';
     const serpPath = (edCanonical || `/${edSlug}/`).replace(/^https?:\/\/[^/]+/, '');
 
     return (
