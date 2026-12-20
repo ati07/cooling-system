@@ -72,7 +72,7 @@ export default async function ReviewsPage() {
           {reviews.map((rev) => (
             <div key={rev.id} className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] theme-card p-6 flex flex-col justify-between gap-5">
               <div className="space-y-3">
-                <div className="flex items-center gap-1 text-amber-500">
+                <div role="img" className="flex items-center gap-1 text-amber-500" aria-label={`${rev.rating} out of 5 stars`}>
                   {Array.from({ length: rev.rating }).map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-500" aria-hidden="true" />
                   ))}
