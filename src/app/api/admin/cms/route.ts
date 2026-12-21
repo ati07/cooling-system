@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
+import { revalidatePath } from 'next/cache';
 import {
   deleteSeoKeywordFromNeon,
   mutateStore,
@@ -589,6 +590,9 @@ export async function POST(req: NextRequest) {
         }
         return null;
       });
+      revalidatePath('/');
+      revalidatePath('/services/');
+      revalidatePath('/ac-repair-charges-lucknow/');
       return NextResponse.json({ ok: true, item: updated });
     }
 
