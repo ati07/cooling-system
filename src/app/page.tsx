@@ -388,7 +388,7 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            {localities.map((locality) => {
+            {localities.slice(0, 20).map((locality) => {
               const localityPage = seoPages.find(
                 (p) => p.localityId === locality.id && p.slug.startsWith('ac-repair')
               );
