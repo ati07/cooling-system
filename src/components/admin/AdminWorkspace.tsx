@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Activity,
   BarChart3,
+  Bell,
   Building2,
   FileText,
   Globe,
@@ -16,6 +17,8 @@ import {
   Map as MapIcon,
   MapPin,
   Menu,
+  MessageCircle,
+  Phone,
   Radio,
   Settings,
   Shield,
@@ -194,6 +197,8 @@ export function AdminWorkspace({
   const [sseConnected, setSseConnected] = useState(false);
   const [liveEvents, setLiveEvents] = useState<ActivityEventRecord[]>([]);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [notifications, setNotifications] = useState<ActivityEventRecord[]>([]);
+  const [notifOpen, setNotifOpen] = useState(false);
 
   const [reloadTick, setReloadTick] = useState(0);
 
@@ -254,6 +259,9 @@ export function AdminWorkspace({
       try {
         const evt = JSON.parse(msg.data) as ActivityEventRecord;
         setLiveEvents((prev) => [evt, ...prev].slice(0, 250));
+        if (evt.eventName === 'phone_click' || evt.eventName === 'whatsapp_click') {
+          setNotifications((prev) => [evt, ...prev].slice(0, 20));
+        }
       } catch {
         // Ignore parse error
       }
@@ -405,6 +413,69 @@ export function AdminWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {/* Notification Bell */}
+            <div className="relative">
+              <button
+                type="button"
+                aria-label={`Notifications (${notifications.length} unread)`}
+                onClick={() => setNotifOpen((p) => !p)}
+                className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#171D29] border border-white/10 text-[#A1AAB8] hover:text-white cursor-pointer"
+              >
+                <Bell className="w-4 h-4" aria-hidden="true" />
+                {notifications.length > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                    {notifications.length > 9 ? '9+' : notifications.length}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 top-11 w-80 bg-[#171D29] border border-white/10 rounded-xl shadow-2xl z-50 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-white/8 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-white">Intent Notifications</span>
+                    <button
+                      type="button"
+                      onClick={() => { setNotifications([]); setNotifOpen(false); }}
+                      className="text-[10px] text-[#7D8796] hover:text-white cursor-pointer"
+                    >
+                      Clear all
+                    </button>
+                  </div>
+                  {notifications.length === 0 ? (
+                    <p className="px-4 py-6 text-center text-xs text-[#7D8796]">No new notifications</p>
+                  ) : (
+                    <ul className="max-h-80 overflow-y-auto divide-y divide-white/6">
+                      {notifications.map((n) => (
+                        <li key={n.id} className="px-4 py-3 flex items-start gap-3 hover:bg-white/[0.03]">
+                          <span className={`mt-0.5 shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${n.eventName === 'whatsapp_click' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-blue-600/20 text-blue-400'}`}>
+                            {n.eventName === 'whatsapp_click'
+                              ? <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                              : <Phone className="w-3.5 h-3.5" aria-hidden="true" />}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium text-white">
+                              {n.eventName === 'whatsapp_click' ? 'WhatsApp Click' : 'Call Click'}
+                            </p>
+                            <p className="text-[11px] text-[#A1AAB8] truncate">{n.city}, {n.state} · {n.device}</p>
+                            <p className="text-[11px] text-[#7D8796]">{new Date(n.occurredAt).toLocaleTimeString()}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="px-4 py-2.5 border-t border-white/8">
+                    <button
+                      type="button"
+                      onClick={() => { selectTab('activity-logs'); setNotifOpen(false); }}
+                      className="text-[11px] text-[#22D3EE] hover:underline cursor-pointer"
+                    >
+                      View all in Activity Logs →
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
             {data && (
               <Select
                 aria-label="Filter by Company Tenant"
