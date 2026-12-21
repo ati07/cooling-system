@@ -79,6 +79,15 @@ export async function POST(req: NextRequest) {
     const store = await readStore();
     const ua = req.headers.get('user-agent') || '';
     const { device, browser, os } = parseUserAgent(ua);
+
+    // Vercel IP geolocation headers (populated automatically on Vercel)
+    const ipCity = req.headers.get('x-vercel-ip-city')
+      ? decodeURIComponent(req.headers.get('x-vercel-ip-city')!)
+      : null;
+    const ipRegion = req.headers.get('x-vercel-ip-country-region') || null;
+    const ipCountry = req.headers.get('x-vercel-ip-country') || null;
+    const ipLat = req.headers.get('x-vercel-ip-latitude');
+    const ipLng = req.headers.get('x-vercel-ip-longitude');
     const nowIso = new Date().toISOString();
 
     const created: ActivityEventRecord[] = [];
@@ -97,11 +106,11 @@ export async function POST(req: NextRequest) {
 
         const visitorId = (item.visitorId || 'anon-' + crypto.randomUUID().slice(0, 8)).slice(0, 64);
         const sessionToken = (item.sessionId || 'sess-' + crypto.randomUUID().slice(0, 8)).slice(0, 64);
-        const city = (item.city || company.city || 'Lucknow').slice(0, 80);
-        const state = (item.state || company.state || 'Uttar Pradesh').slice(0, 80);
-        const country = (item.country || company.country || 'India').slice(0, 80);
-        const lat = typeof item.latitude === 'number' ? item.latitude : company.latitude;
-        const lng = typeof item.longitude === 'number' ? item.longitude : company.longitude;
+        const city = (ipCity || item.city || company.city || 'Lucknow').slice(0, 80);
+        const state = (ipRegion || item.state || company.state || 'Uttar Pradesh').slice(0, 80);
+        const country = (ipCountry || item.country || company.country || 'India').slice(0, 80);
+        const lat = ipLat ? parseFloat(ipLat) : (typeof item.latitude === 'number' ? item.latitude : company.latitude);
+        const lng = ipLng ? parseFloat(ipLng) : (typeof item.longitude === 'number' ? item.longitude : company.longitude);
         const referrer = (item.referrer || 'direct').slice(0, 250);
         const trafficSource = inferTrafficSource(referrer);
         const pageUrl = (item.pageUrl || '/').slice(0, 300);
