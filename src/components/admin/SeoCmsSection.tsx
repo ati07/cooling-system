@@ -90,6 +90,9 @@ export function SeoCmsSection({
   const [seoError, setSeoError] = useState('');
   const [seoSavedMsg, setSeoSavedMsg] = useState('');
 
+  const [editingPriceId, setEditingPriceId] = useState<string | null>(null);
+  const [editingPriceVal, setEditingPriceVal] = useState('');
+
   // SEO Page table filter & Editor state
   const [pageSearch, setPageSearch] = useState('');
   const [pageTypeFilter, setPageTypeFilter] = useState('all');
@@ -1279,8 +1282,67 @@ export function SeoCmsSection({
             <div key={s.id} className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
                 <p className="text-sm font-medium text-white">{s.name}</p>
-                <p className="text-[#A1AAB8] mt-0.5">
-                  /{s.slug}/ · {s.startingPriceInr ? `₹${s.startingPriceInr}` : 'Quote'} · {s.estimatedDuration}
+                <p className="text-[#A1AAB8] mt-0.5 flex items-center gap-2 flex-wrap">
+                  <span>/{s.slug}/</span>
+                  <span>·</span>
+                  {editingPriceId === s.id ? (
+                    <span className="inline-flex items-center gap-1">
+                      <span className="text-[#A1AAB8]">₹</span>
+                      <Input
+                        type="number"
+                        value={editingPriceVal}
+                        onChange={(e) => setEditingPriceVal(e.target.value)}
+                        onKeyDown={async (e) => {
+                          if (e.key === 'Enter') {
+                            await fetch('/api/admin/cms', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                entity: 'service',
+                                action: 'update',
+                                companyId: s.companyId,
+                                payload: { id: s.id, startingPriceInr: editingPriceVal ? Number(editingPriceVal) : null },
+                              }),
+                            });
+                            setEditingPriceId(null);
+                            onChanged();
+                          }
+                          if (e.key === 'Escape') setEditingPriceId(null);
+                        }}
+                        autoFocus
+                        className="h-6 w-20 text-xs py-0"
+                      />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await fetch('/api/admin/cms', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              entity: 'service',
+                              action: 'update',
+                              companyId: s.companyId,
+                              payload: { id: s.id, startingPriceInr: editingPriceVal ? Number(editingPriceVal) : null },
+                            }),
+                          });
+                          setEditingPriceId(null);
+                          onChanged();
+                        }}
+                        className="text-emerald-400 hover:text-emerald-300 text-xs cursor-pointer"
+                      >Save</button>
+                      <button type="button" onClick={() => setEditingPriceId(null)} className="text-[#7D8796] hover:text-white text-xs cursor-pointer">Cancel</button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => { setEditingPriceId(s.id); setEditingPriceVal(s.startingPriceInr ? String(s.startingPriceInr) : ''); }}
+                      className="text-[#22D3EE] hover:underline cursor-pointer"
+                    >
+                      {s.startingPriceInr ? `₹${s.startingPriceInr}` : 'Set price'}
+                    </button>
+                  )}
+                  <span>·</span>
+                  <span>{s.estimatedDuration}</span>
                 </p>
               </div>
               <div className="flex items-center gap-3">
