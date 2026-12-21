@@ -51,6 +51,15 @@ export function trackClientEvent(params: {
         keepalive: true,
       }).catch(() => {});
     }
+
+    // Forward to GTM / GA4
+    if (Array.isArray((window as any).dataLayer)) {
+      (window as any).dataLayer.push({
+        event: params.eventName,
+        element_name: params.elementName,
+        page_url: payload.pageUrl,
+      });
+    }
   } catch {
     // Ignore storage/network restrictions
   }
