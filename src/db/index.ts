@@ -7,7 +7,7 @@
 import crypto from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { eq, inArray } from 'drizzle-orm';
+import { eq, inArray, desc } from 'drizzle-orm';
 import * as schema from './schema';
 import type {
   PlatformDataset,
@@ -108,6 +108,7 @@ async function loadFromDb(): Promise<PlatformDataset> {
     roleRows,
     gscRows,
     serviceJobRows,
+    activityEventRows,
   ] = await Promise.all([
     db.select().from(schema.companies),
     db.select().from(schema.companyDomains),
@@ -133,6 +134,9 @@ async function loadFromDb(): Promise<PlatformDataset> {
     db.select().from(schema.roles),
     db.select().from(schema.searchConsoleMetrics),
     db.select().from(schema.serviceJobs),
+    db.select().from(schema.activityEvents)
+      .orderBy(desc(schema.activityEvents.occurredAt))
+      .limit(500),
   ]);
 
   // Index helpers
@@ -503,7 +507,28 @@ async function loadFromDb(): Promise<PlatformDataset> {
     testimonials,
     blogPosts,
     sessions: [],
-    events: [],
+    events: activityEventRows.map((e) => ({
+      id: e.id,
+      companyId: e.companyId,
+      visitorId: e.visitorId ?? 'anon',
+      sessionId: e.sessionId ?? '',
+      leadId: e.leadId ?? null,
+      eventName: e.eventName as import('@/lib/types').ActivityEventName,
+      pageUrl: e.pageUrl,
+      pageTitle: e.pageTitle ?? '',
+      elementName: e.elementName ?? '',
+      referrer: e.referrer ?? 'direct',
+      trafficSource: e.trafficSource ?? 'Direct',
+      device: e.device ?? 'Desktop',
+      browser: e.browser ?? 'Chrome',
+      os: e.os ?? 'Windows',
+      city: e.city ?? 'Lucknow',
+      state: e.state ?? 'Uttar Pradesh',
+      country: e.country ?? 'India',
+      latitude: e.latitude ?? 0,
+      longitude: e.longitude ?? 0,
+      occurredAt: e.occurredAt instanceof Date ? e.occurredAt.toISOString() : String(e.occurredAt),
+    })),
     leads,
     emailNotifications: [],
     notificationTemplates,

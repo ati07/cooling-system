@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
-import { mutateStore, readStore } from '@/db';
+import { mutateStore, readStore, getNeonDb } from '@/db';
+import * as schema from '@/db/schema';
 import { publishActivityEvent } from '@/lib/realtime-bus';
 import type { ActivityEventName, ActivityEventRecord } from '@/lib/types';
 
@@ -186,6 +187,38 @@ export async function POST(req: NextRequest) {
         created.push(evt);
       }
     });
+
+    // Persist intent events directly to Neon (fire-and-forget, non-blocking)
+    const intentEvents = created.filter((e) =>
+      ['phone_click', 'whatsapp_click', 'form_submit', 'booking_cta'].includes(e.eventName)
+    );
+    if (intentEvents.length) {
+      const db = getNeonDb();
+      db.insert(schema.activityEvents)
+        .values(
+          intentEvents.map((e) => ({
+            id: e.id,
+            companyId: e.companyId,
+            eventName: e.eventName,
+            pageUrl: e.pageUrl,
+            pageTitle: e.pageTitle,
+            elementName: e.elementName,
+            referrer: e.referrer,
+            trafficSource: e.trafficSource,
+            device: e.device,
+            browser: e.browser,
+            os: e.os,
+            city: e.city,
+            state: e.state,
+            country: e.country,
+            latitude: e.latitude ?? null,
+            longitude: e.longitude ?? null,
+            occurredAt: new Date(e.occurredAt),
+          }))
+        )
+        .onConflictDoNothing()
+        .catch(() => {});
+    }
 
     for (const evt of created) {
       publishActivityEvent(evt);
