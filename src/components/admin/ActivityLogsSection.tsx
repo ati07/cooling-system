@@ -17,7 +17,7 @@ export function ActivityLogsSection({
   authToken?: string;
 }) {
   const [search, setSearch] = useState('');
-  const [eventFilter, setEventFilter] = useState('all');
+  const [eventFilter, setEventFilter] = useState('intent');
   const [pageIndex, setPageIndex] = useState(0);
   const [selectedVisitorId, setSelectedVisitorId] = useState<string | null>(null);
 
@@ -26,7 +26,9 @@ export function ActivityLogsSection({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return events.filter((e) => {
-      if (eventFilter !== 'all' && e.eventName !== eventFilter) return false;
+      const INTENT_EVENTS = new Set(['phone_click', 'whatsapp_click', 'form_submit', 'booking_cta']);
+      if (eventFilter === 'intent' && !INTENT_EVENTS.has(e.eventName)) return false;
+      if (eventFilter !== 'all' && eventFilter !== 'intent' && e.eventName !== eventFilter) return false;
       if (!q) return true;
       return (
         e.visitorId.toLowerCase().includes(q) ||
@@ -92,12 +94,13 @@ export function ActivityLogsSection({
             }}
             className="w-44 h-9 text-xs"
           >
+            <option value="intent">Call · WhatsApp · Form</option>
             <option value="all">All Activities</option>
-            <option value="page_view">Page View</option>
             <option value="phone_click">Phone Click</option>
             <option value="whatsapp_click">WhatsApp Click</option>
             <option value="booking_cta">Booking CTA</option>
             <option value="form_submit">Form Submit</option>
+            <option value="page_view">Page View</option>
             <option value="scroll_milestone">Scroll Milestone</option>
           </Select>
         </div>
