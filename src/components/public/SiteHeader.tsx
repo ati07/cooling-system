@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Menu, Phone, MessageCircle, X } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
@@ -10,6 +11,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 export function SiteHeader({ company }: { company: CompanyRecord }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
   const telHref = `tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`;
   const waHref = `https://wa.me/${company.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     company.whatsappDefaultMessage
@@ -35,21 +37,28 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]"
         >
-          <Link href="/services/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-            Services
-          </Link>
-          <Link href="/service-areas/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-            Service Areas
-          </Link>
-          <Link href="/reviews/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-            Reviews
-          </Link>
-          <Link href="/blog/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-            Blog
-          </Link>
-          <Link href="/contact/" className="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0">
-            Contact
-          </Link>
+          {[
+            { href: '/services/', label: 'Services' },
+            { href: '/service-areas/', label: 'Service Areas' },
+            { href: '/reviews/', label: 'Reviews' },
+            { href: '/blog/', label: 'Blog' },
+            { href: '/contact/', label: 'Contact' },
+          ].map(({ href, label }) => {
+            const isActive = pathname === href || pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`transition-colors whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'text-[var(--accent-primary)] font-semibold'
+                    : 'hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Contact, Theme Toggle & CTA */}
@@ -114,16 +123,23 @@ export function SiteHeader({ company }: { company: CompanyRecord }) {
               { href: '/reviews/', label: 'Reviews' },
               { href: '/blog/', label: 'Blog' },
               { href: '/contact/', label: 'Contact' },
-            ].map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2 px-3 rounded-lg hover:bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                {label}
-              </Link>
-            ))}
+            ].map(({ href, label }) => {
+              const isActive = pathname === href || pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-2 px-3 rounded-lg transition-colors ${
+                    isActive
+                      ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] font-semibold'
+                      : 'hover:bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
             <Link
               href="/book-service/"
               onClick={() => setMobileOpen(false)}
