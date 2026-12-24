@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Phone, MessageCircle, Mail, MapPin, Clock } from 'lucide-react';
 import type { CompanyRecord } from '@/lib/types';
 import { trackClientEvent } from './AnalyticsTracker';
 
 export function SiteFooter({ company }: { company: CompanyRecord }) {
+  const pathname = usePathname();
   const telHref = `tel:${company.primaryPhone.replace(/[^\d+]/g, '')}`;
   const waHref = `https://wa.me/${company.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     company.whatsappDefaultMessage
@@ -58,7 +60,14 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
                 { href: '/ac-amc/', label: 'Annual Maintenance (AMC)' },
               ].map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-[var(--text-primary)] transition-colors">
+                  <Link
+                    href={href}
+                    className={`transition-colors ${
+                      pathname === href
+                        ? 'text-[var(--accent-primary)] font-semibold'
+                        : 'hover:text-[var(--text-primary)]'
+                    }`}
+                  >
                     {label}
                   </Link>
                 </li>
@@ -158,10 +167,24 @@ export function SiteFooter({ company }: { company: CompanyRecord }) {
             © {new Date().getFullYear()} {company.name}. Independent multi-brand HVAC repair &amp; maintenance.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/about/" className="hover:text-[var(--text-primary)] transition-colors">About</Link>
-            <Link href="/faq/" className="hover:text-[var(--text-primary)] transition-colors">FAQs</Link>
-            <Link href="/blog/" className="hover:text-[var(--text-primary)] transition-colors">Blog</Link>
-            <Link href="/admin" className="hover:text-[var(--text-primary)] transition-colors">Admin Portal</Link>
+            {[
+              { href: '/about/', label: 'About' },
+              { href: '/faq/', label: 'FAQs' },
+              { href: '/blog/', label: 'Blog' },
+              { href: '/admin', label: 'Admin Portal' },
+            ].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={`transition-colors ${
+                  pathname === href || pathname.startsWith(href)
+                    ? 'text-[var(--accent-primary)] font-semibold'
+                    : 'hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

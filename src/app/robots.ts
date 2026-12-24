@@ -1,11 +1,18 @@
+import { headers } from 'next/headers';
 import type { MetadataRoute } from 'next';
 import { TENANT } from '@/config/tenant.config';
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || TENANT.siteUrl).replace(
-    /\/+$/,
-    ''
-  );
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const headersList = await headers();
+  const host = headersList.get('host') ?? '';
+
+  // Block the Vercel deployment URL — only airzento.in should be indexed
+  if (host.includes('vercel.app')) {
+    return {
+      rules: { userAgent: '*', disallow: '/' },
+    };
+  }
+
   return {
     rules: [
       {
@@ -14,6 +21,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/', '/api/'],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${TENANT.siteUrl}/sitemap.xml`,
   };
 }
