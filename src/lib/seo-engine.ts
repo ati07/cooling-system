@@ -383,6 +383,7 @@ export function buildPageJsonLd(params: {
       closes: TENANT.openingHoursSpec.closes,
     },
     priceRange: TENANT.priceRange,
+    hasMap: TENANT.googleMapsUrl,
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: String(rating.ratingValue),
@@ -392,9 +393,7 @@ export function buildPageJsonLd(params: {
     },
     areaServed: locality
       ? { '@type': 'Place', name: areaServedName }
-      : location
-      ? { '@type': 'City', name: location.city }
-      : { '@type': 'Country', name: company.country },
+      : { '@type': 'City', name: location?.city || company.city },
   };
   schemas.push(hvacBusiness);
 

@@ -66,7 +66,7 @@ export const TENANT = {
     closes: '22:00',
   },
   /** sameAs entity URLs — add GBP, JustDial, Sulekha once listings are live. */
-  sameAs: [] as string[],
+  sameAs: ['https://maps.app.goo.gl/NcCgaLfgmpZuJR4V8'] as string[],
 
   // ── Branding ──────────────────────────────────────────────────────────────
   /**
