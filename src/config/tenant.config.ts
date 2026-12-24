@@ -56,7 +56,7 @@ export const TENANT = {
   // ── Local SEO & Schema signals ────────────────────────────────────────────
   /** Star rating for aggregateRating schema. Update as real GBP reviews grow. */
   ratingValue: '4.8',
-  reviewCount: '147',
+  reviewCount: '5',
   /** Price range shown in LocalBusiness schema and local pack. */
   priceRange: '₹349–₹4,999',
   /** ISO opening hours for openingHoursSpecification schema. HH:MM 24h format. */
