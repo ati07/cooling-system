@@ -110,6 +110,24 @@
   }
 }
 
+@keyframes nav-progress {
+  0%   { width: 0% }
+  15%  { width: 20% }
+  40%  { width: 50% }
+  70%  { width: 72% }
+  100% { width: 86% }
+}
+
+.nav-progress-loading {
+  animation: nav-progress 3s ease-in-out forwards;
+}
+
+.nav-progress-done {
+  width: 100% !important;
+  opacity: 0;
+  transition: width 150ms ease-out, opacity 300ms ease-in 150ms;
+}
+
 .theme-card {
   box-shadow: var(--card-shadow);
 }

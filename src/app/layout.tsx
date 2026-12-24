@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import { TENANT } from '@/config/tenant.config';
+import { NavigationProgress } from '@/components/public/NavigationProgress';
 import './globals.css';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <NavigationProgress />
         {children}
       </body>
     </html>
