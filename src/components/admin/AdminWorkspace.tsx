@@ -14,12 +14,10 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
-  Map as MapIcon,
   MapPin,
   Menu,
   MessageCircle,
   Phone,
-  Radio,
   Settings,
   Shield,
   Tag,
@@ -57,7 +55,6 @@ import type { DateFilterPreset, DashboardMetricsSummary } from '@/lib/analytics-
 import type { SearchConsoleSummary } from '@/lib/search-console';
 import { Button, Input, Select } from '@/components/ui/primitives';
 import { OverviewSection, type CompanyComparisonRow } from './OverviewSection';
-import { VisitorMapSection } from './VisitorMapSection';
 import { ActivityLogsSection } from './ActivityLogsSection';
 import { LeadsCrmSection } from './LeadsCrmSection';
 import { CompaniesSection } from './CompaniesSection';
@@ -66,12 +63,9 @@ import { SeoKeywordManager } from './SeoKeywordManager';
 import { SearchConsoleSection } from './SearchConsoleSection';
 import { CommsSystemSection, type SafeUserItem } from './CommsSystemSection';
 import { ServiceJobsSection } from './ServiceJobsSection';
-import { GMP_QUOTA_EXCEEDED_EVENT, installGmpQuotaListeners } from '@/lib/gmp-quota';
 
 export type AdminTabKey =
   | 'overview'
-  | 'live-visitors'
-  | 'visitor-map'
   | 'activity-logs'
   | 'reports'
   | 'companies'
@@ -133,8 +127,6 @@ const NAV_GROUPS: Array<{
     title: 'Dashboard',
     items: [
       { key: 'overview', label: 'Overview', icon: LayoutDashboard },
-      { key: 'live-visitors', label: 'Live Visitors', icon: Radio },
-      { key: 'visitor-map', label: 'Visitor Map', icon: MapIcon },
       { key: 'activity-logs', label: 'Activity Logs', icon: Activity },
       { key: 'reports', label: 'Reports & Exports', icon: BarChart3 },
     ],
@@ -175,10 +167,8 @@ const NAV_GROUPS: Array<{
 
 export function AdminWorkspace({
   initialSection = 'overview',
-  googleMapsApiKey = '',
 }: {
   initialSection?: AdminTabKey;
-  googleMapsApiKey?: string;
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTabKey>(initialSection);
@@ -196,7 +186,6 @@ export function AdminWorkspace({
   const [loading, setLoading] = useState(true);
   const [sseConnected, setSseConnected] = useState(false);
   const [liveEvents, setLiveEvents] = useState<ActivityEventRecord[]>([]);
-  const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [notifications, setNotifications] = useState<ActivityEventRecord[]>([]);
   const [notifOpen, setNotifOpen] = useState(false);
 
@@ -273,15 +262,6 @@ export function AdminWorkspace({
     };
   }, [companyFilter]);
 
-  // Listen for Google Maps Platform demo quota exhaustion at top-level context
-  useEffect(() => {
-    installGmpQuotaListeners();
-    const handleQuotaExceeded = () => setQuotaExceeded(true);
-    window.addEventListener(GMP_QUOTA_EXCEEDED_EVENT, handleQuotaExceeded);
-    return () => {
-      window.removeEventListener(GMP_QUOTA_EXCEEDED_EVENT, handleQuotaExceeded);
-    };
-  }, []);
 
   async function handleLogout() {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -366,26 +346,6 @@ export function AdminWorkspace({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
-        {quotaExceeded && (
-          <div
-            role="alert"
-            className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm"
-          >
-            <span>
-              Google Maps Platform quota reached. If you are the app owner, visit{' '}
-              <a
-                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline font-semibold text-amber-950 hover:text-amber-800"
-              >
-                maps developer site
-              </a>{' '}
-              for instructions to update your account.
-            </span>
-          </div>
-        )}
-
         {/* Top Bar */}
         <header className="min-h-16 bg-[#121722]/90 backdrop-blur border-b border-white/8 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -568,48 +528,6 @@ export function AdminWorkspace({
                   showAllComparison={companyFilter === 'all'}
                   searchConsoleConfigured={data.searchConsoleConfigured}
                   searchConsoleSummary={data.searchConsoleSummary}
-                />
-              )}
-
-              {activeTab === 'live-visitors' && (
-                <div className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="rounded-xl bg-[#171D29] border border-white/8 p-5">
-                      <p className="text-xs text-[#A1AAB8]">Active Sessions Now</p>
-                      <p className="font-mono text-2xl font-bold text-emerald-400 tabular-nums mt-1">
-                        {data.metrics.activeVisitors}
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-[#171D29] border border-white/8 p-5">
-                      <p className="text-xs text-[#A1AAB8]">Live Event Stream Buffer</p>
-                      <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
-                        {liveEvents.length}
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-[#171D29] border border-white/8 p-5">
-                      <p className="text-xs text-[#A1AAB8]">Stream Connection</p>
-                      <p className="text-base font-semibold text-[#22D3EE] mt-1.5">
-                        {sseConnected ? 'Connected (SSE)' : 'Reconnecting...'}
-                      </p>
-                    </div>
-                  </div>
-                  <ActivityLogsSection
-                    events={liveEvents}
-                    companies={data.companies}
-                    effectiveCompanyId={data.effectiveCompanyId}
-                  />
-                </div>
-              )}
-
-              {activeTab === 'visitor-map' && (
-                <VisitorMapSection
-                  sessions={data.sessions}
-                  events={liveEvents}
-                  leads={data.leads}
-                  locations={data.locations}
-                  hasGoogleMapsKey={Boolean(googleMapsApiKey || health?.integrations?.googleMaps)}
-                  googleMapsApiKey={googleMapsApiKey}
-                  quotaExceeded={quotaExceeded}
                 />
               )}
 

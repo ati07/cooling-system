@@ -6,8 +6,6 @@ export const dynamic = 'force-dynamic';
 
 const VALID_SECTIONS = new Set<AdminTabKey>([
   'overview',
-  'live-visitors',
-  'visitor-map',
   'activity-logs',
   'reports',
   'companies',
@@ -20,6 +18,7 @@ const VALID_SECTIONS = new Set<AdminTabKey>([
   'blog',
   'faqs',
   'leads',
+  'service-jobs',
   'communications',
   'users',
   'system',
@@ -39,12 +38,9 @@ export default async function AdminCatchAllPage({
   const rawTab = (section?.[0] || 'overview') as AdminTabKey;
   const initialSection: AdminTabKey = VALID_SECTIONS.has(rawTab) ? rawTab : 'overview';
 
-  const googleMapsApiKey =
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || process.env.VITE_GOOGLE_MAPS_API_KEY || '';
-
   return (
     <div data-theme="dark-blue">
-      <AdminWorkspace initialSection={initialSection} googleMapsApiKey={googleMapsApiKey} />
+      <AdminWorkspace initialSection={initialSection} />
     </div>
   );
 }
