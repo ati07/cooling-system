@@ -10,13 +10,16 @@ export function NavigationProgress() {
   const [barState, setBarState] = useState<BarState>('idle');
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Route changed → complete bar + clear link highlight
   useEffect(() => {
+    document.querySelectorAll('.nav-link-active').forEach(el => el.classList.remove('nav-link-active'));
     setBarState(prev => (prev === 'idle' ? 'idle' : 'done'));
     if (resetTimer.current) clearTimeout(resetTimer.current);
     resetTimer.current = setTimeout(() => setBarState('idle'), 500);
     return () => { if (resetTimer.current) clearTimeout(resetTimer.current); };
   }, [pathname]);
 
+  // Click on internal link → start bar + highlight the clicked link
   useEffect(() => {
     const start = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest('a[href]');
@@ -30,6 +33,8 @@ export function NavigationProgress() {
         href.startsWith('mailto:') ||
         href.startsWith('#')
       ) return;
+      document.querySelectorAll('.nav-link-active').forEach(el => el.classList.remove('nav-link-active'));
+      a.classList.add('nav-link-active');
       setBarState('loading');
     };
     document.addEventListener('click', start);
